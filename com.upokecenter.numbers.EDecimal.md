@@ -145,7 +145,6 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
          boolean signaling,
          boolean negative,
          EContext ctx)`<br>
- Creates a not-a-number arbitrary-precision decimal number.
 * `EDecimal Divide(EDecimal divisor)`<br>
  Divides this object by another decimal number and returns the result.
 * `EDecimal Divide(EDecimal divisor,
@@ -632,29 +631,6 @@ Creates a not-a-number arbitrary-precision decimal number.
 
 ### CreateNaN
     public static EDecimal CreateNaN(EInteger diag, boolean signaling, boolean negative, EContext ctx)
-Creates a not-a-number arbitrary-precision decimal number.
-
-**Parameters:**
-
-* <code>diag</code> - A number to use as diagnostic information associated with this
- object. If none is needed, should be zero.
-
-* <code>signaling</code> - Whether the return value will be signaling (true) or quiet
- (false).
-
-* <code>negative</code> - Whether the return value is negative.
-
-* <code>ctx</code> - A context object for arbitrary-precision arithmetic settings.
-
-**Returns:**
-
-* An arbitrary-precision decimal number.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>diag</code> is null or
- is less than 0.
-
 ### FromString
     public static EDecimal FromString(String str)
 Creates a decimal number from a string that represents a number. See
@@ -735,16 +711,17 @@ Creates a decimal number from a string that represents a number. See
  optional plus sign ("+" , U+002B) or minus sign ("-", U+002D) (if '-'
  , the value is negative.)</li> <li>One or more digits, with a single
  optional decimal point after the first digit and before the last
- digit.</li> <li>Optionally, "E+"/"e+" (positive exponent) or
- "E-"/"e-" (negative exponent) plus one or more digits specifying the
- exponent.</li></ul> <p>The string can also be "-INF", "-Infinity",
- "Infinity", "INF" , quiet NaN ("NaN" /"-NaN") followed by any number
- of digits, or signaling NaN ("sNaN" /"-sNaN") followed by any number
- of digits, all in any combination of upper and lower case.</p> <p>All
- characters mentioned above are the corresponding characters in the
- Basic Latin range. In particular, the digits must be the basic digits
- 0 to 9 (U + 0030 to U + 0039). The string is not allowed to contain white
- space characters, including spaces.</p>
+ digit.</li> <li>Optionally, "E"/"e" followed by an optional "+"
+ (positive exponent) or "-" (negative exponent) and followed by one or
+ more digits specifying the exponent.</li></ul> <p>The string can also
+ be "-INF", "-Infinity", "Infinity", "INF" , quiet NaN ("NaN" /"-NaN")
+ followed by any number of digits, or signaling NaN ("sNaN" /"-sNaN")
+ followed by any number of digits, all in any combination of upper and
+ lower case.</p> <p>All characters mentioned above are the
+ corresponding characters in the Basic Latin range. In particular, the
+ digits must be the basic digits 0 to 9 (U + 0030 to U + 0039). The string
+ is not allowed to contain white space characters, including
+ spaces.</p>
 
 **Parameters:**
 
