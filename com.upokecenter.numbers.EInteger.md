@@ -15,15 +15,21 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
 * `EInteger Add(EInteger bigintAugend)`<br>
  Adds this object and another object.
 * `int AsInt32Checked()`<br>
- Converts this object's value to a 32-bit signed integer, throwing an
- exception if it can't fit.
+ Deprecated.
+Renamed to ToInt32Checked.
+ Renamed to ToInt32Checked.
 * `int AsInt32Unchecked()`<br>
- Converts this object's value to a 32-bit signed integer.
+ Deprecated.
+Renamed to ToInt32Unchecked.
+ Renamed to ToInt32Unchecked.
 * `long AsInt64Checked()`<br>
- Converts this object's value to a 64-bit signed integer, throwing an
- exception if it can't fit.
+ Deprecated.
+Renamed to ToInt64Checked.
+ Renamed to ToInt64Checked.
 * `long AsInt64Unchecked()`<br>
- Converts this object's value to a 64-bit signed integer.
+ Deprecated.
+Renamed to ToInt64Unchecked.
+ Renamed to ToInt64Unchecked.
 * `boolean CanFitInInt32()`<br>
  Returns whether this object's value can fit in a 32-bit signed integer.
 * `int compareTo(EInteger other)`<br>
@@ -122,6 +128,10 @@ An arbitrary-precision integer. <p>Instances of this class are immutable, so
  integer.
 * `byte[] ToBytes(boolean littleEndian)`<br>
  Returns a byte array of this integer's value.
+* `int ToInt32Checked()`<br>
+* `int ToInt32Unchecked()`<br>
+* `long ToInt64Checked()`<br>
+* `long ToInt64Unchecked()`<br>
 * `String ToRadixString(int radix)`<br>
  Generates a string representing the value of this object, in the given
  radix.
@@ -161,6 +171,14 @@ Gets a value indicating whether this value is even.
 **Returns:**
 
 * True if this value is even; otherwise, false.
+
+### isPowerOfTwo
+    public final boolean isPowerOfTwo()
+Gets a value indicating whether this object&#x27;s value is a power of two.
+
+**Returns:**
+
+* True if this object's value is a power of two; otherwise, false.
 
 ### isZero
     public final boolean isZero()
@@ -393,9 +411,8 @@ Adds this object and another object.
  null.
 
 ### AsInt32Checked
-    public int AsInt32Checked()
-Converts this object's value to a 32-bit signed integer, throwing an
- exception if it can't fit.
+    @Deprecated public int AsInt32Checked()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToInt32Checked.</span>
 
 **Returns:**
 
@@ -407,27 +424,33 @@ Converts this object's value to a 32-bit signed integer, throwing an
  32-bit signed integer.
 
 ### AsInt32Unchecked
-    public int AsInt32Unchecked()
-Converts this object's value to a 32-bit signed integer. If the value can't
- fit in a 32-bit integer, returns the lower 32 bits of this object's
- two's complement representation (in which case the return value might
- have a different sign than this object's value).
+    @Deprecated public int AsInt32Unchecked()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToInt32Unchecked.</span>
 
 **Returns:**
 
 * A 32-bit signed integer.
 
-### GetSignedBitLength
-    public int GetSignedBitLength()
-Finds the minimum number of bits needed to represent this object&#x27;s
- value, except for its sign. If the value is negative, finds the
- number of bits in a value equal to this object's absolute value minus
- 1.
+### AsInt64Checked
+    @Deprecated public long AsInt64Checked()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToInt64Checked.</span>
 
 **Returns:**
 
-* The number of bits in this object's value. Returns 0 if this
- object's value is 0 or negative 1.
+* A 64-bit signed integer.
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is too big to fit a
+ 64-bit signed integer.
+
+### AsInt64Unchecked
+    @Deprecated public long AsInt64Unchecked()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToInt64Unchecked.</span>
+
+**Returns:**
+
+* A 64-bit signed integer.
 
 ### CanFitInInt32
     public boolean CanFitInInt32()
@@ -454,14 +477,6 @@ Compares an arbitrary-precision integer with this instance.
 
 * Zero if the values are equal; a negative number if this instance is
  less, or a positive number if this instance is greater.
-
-### isPowerOfTwo
-    public final boolean isPowerOfTwo()
-Gets a value indicating whether this object&#x27;s value is a power of two.
-
-**Returns:**
-
-* True if this object's value is a power of two; otherwise, false.
 
 ### Divide
     public EInteger Divide(EInteger bigintDivisor)
@@ -552,6 +567,45 @@ Gets the lowest set bit in this number's absolute value. (This will also be
 * The lowest bit set in the number, starting at 0. Returns -1 if this
  value is 0 or odd.
 
+### GetSignedBit
+    public boolean GetSignedBit(int index)
+Returns whether a bit is set in the two's-complement representation of this
+ object's value.
+
+**Parameters:**
+
+* <code>index</code> - Zero based index of the bit to test. 0 means the least
+ significant bit.
+
+**Returns:**
+
+* True if a bit is set in the two's-complement representation of this
+ object's value; otherwise, false.
+
+### GetSignedBitLength
+    public int GetSignedBitLength()
+Finds the minimum number of bits needed to represent this object&#x27;s
+ value, except for its sign. If the value is negative, finds the
+ number of bits in a value equal to this object's absolute value minus
+ 1.
+
+**Returns:**
+
+* The number of bits in this object's value. Returns 0 if this
+ object's value is 0 or negative 1.
+
+### GetUnsignedBit
+    public boolean GetUnsignedBit(int n)
+Not documented yet.
+
+**Parameters:**
+
+* <code>n</code> - A 32-bit signed integer.
+
+**Returns:**
+
+* A Boolean object.
+
 ### GetUnsignedBitLength
     public int GetUnsignedBitLength()
 Finds the minimum number of bits needed to represent this object&#x27;s
@@ -561,31 +615,6 @@ Finds the minimum number of bits needed to represent this object&#x27;s
 
 * The number of bits in this object's value. Returns 0 if this
  object's value is 0, and returns 1 if the value is negative 1.
-
-### AsInt64Checked
-    public long AsInt64Checked()
-Converts this object's value to a 64-bit signed integer, throwing an
- exception if it can't fit.
-
-**Returns:**
-
-* A 64-bit signed integer.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - This object's value is too big to fit a
- 64-bit signed integer.
-
-### AsInt64Unchecked
-    public long AsInt64Unchecked()
-Converts this object's value to a 64-bit signed integer. If the value can't
- fit in a 64-bit integer, returns the lower 64 bits of this object's
- two's complement representation (in which case the return value might
- have a different sign than this object's value).
-
-**Returns:**
-
-* A 64-bit signed integer.
 
 ### Mod
     public EInteger Mod(EInteger divisor)
@@ -781,21 +810,6 @@ Subtracts an arbitrary-precision integer from this arbitrary-precision
 * <code>NullPointerException</code> - The parameter <code>subtrahend</code> is
  null.
 
-### GetSignedBit
-    public boolean GetSignedBit(int index)
-Returns whether a bit is set in the two's-complement representation of this
- object's value.
-
-**Parameters:**
-
-* <code>index</code> - Zero based index of the bit to test. 0 means the least
- significant bit.
-
-**Returns:**
-
-* True if a bit is set in the two's-complement representation of this
- object's value; otherwise, false.
-
 ### ToBytes
     public byte[] ToBytes(boolean littleEndian)
 Returns a byte array of this integer&#x27;s value. The byte array will take
@@ -817,6 +831,14 @@ Returns a byte array of this integer&#x27;s value. The byte array will take
 * A byte array. If this value is 0, returns a byte array with the
  single element 0.
 
+### ToInt32Checked
+    public int ToInt32Checked()
+### ToInt32Unchecked
+    public int ToInt32Unchecked()
+### ToInt64Checked
+    public long ToInt64Checked()
+### ToInt64Unchecked
+    public long ToInt64Unchecked()
 ### ToRadixString
     public String ToRadixString(int radix)
 Generates a string representing the value of this object, in the given
@@ -856,15 +878,3 @@ Converts this object to a text string in base 10.
 * A string representation of this object. If negative, the string will
  begin with a minus sign ("-", U+002D). The string will use the basic
  digits 0 to 9 (U + 0030 to U + 0039).
-
-### GetUnsignedBit
-    public boolean GetUnsignedBit(int n)
-Not documented yet.
-
-**Parameters:**
-
-* <code>n</code> - A 32-bit signed integer.
-
-**Returns:**
-
-* A Boolean object.

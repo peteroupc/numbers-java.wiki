@@ -415,6 +415,10 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  decimal's ToEngineeringString method.
 * `EDecimal ToExtendedDecimal()`<br>
  Not documented yet.
+* `int ToInt32Checked()`<br>
+* `int ToInt32Unchecked()`<br>
+* `long ToInt64Checked()`<br>
+* `long ToInt64Unchecked()`<br>
 * `String ToPlainString()`<br>
  Converts this value to a string, but without exponential notation.
 * `float ToSingle()`<br>
@@ -851,6 +855,34 @@ Not documented yet.
 **Returns:**
 
 * An EDecimal object.
+
+### ToInt32Checked
+    public int ToInt32Checked()
+
+**Returns:**
+
+* A 32-bit signed integer.
+
+### ToInt32Unchecked
+    public int ToInt32Unchecked()
+
+**Returns:**
+
+* A 32-bit signed integer.
+
+### ToInt64Checked
+    public long ToInt64Checked()
+
+**Returns:**
+
+* A 64-bit signed integer.
+
+### ToInt64Unchecked
+    public long ToInt64Unchecked()
+
+**Returns:**
+
+* A 64-bit signed integer.
 
 ### toString
     public String toString()

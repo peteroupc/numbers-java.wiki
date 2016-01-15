@@ -421,6 +421,9 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
                EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to a
  new exponent if necessary.
+* `EDecimal RoundToExponent(EInteger exponent,
+               ERounding rounding)`<br>
+ Not documented yet.
 * `EDecimal RoundToExponent(int exponentSmall)`<br>
  Not documented yet.
 * `EDecimal RoundToExponent(int exponentSmall,
@@ -436,9 +439,6 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  Returns a decimal number with the same value as this object but rounded to
  the given exponent, and signals an invalid operation if the result
  would be inexact.
-* `EDecimal RoundToExponentExact(EInteger exponent,
-                    ERounding rounding)`<br>
- Not documented yet.
 * `EDecimal RoundToExponentExact(int exponentSmall,
                     EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to
@@ -486,6 +486,10 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  multiple of 3.
 * `EFloat ToExtendedFloat()`<br>
  Creates a binary floating-point number from this object's value.
+* `int ToInt32Checked()`<br>
+* `int ToInt32Unchecked()`<br>
+* `long ToInt64Checked()`<br>
+* `long ToInt64Unchecked()`<br>
 * `String ToPlainString()`<br>
  Converts this value to a string, but without using exponential notation.
 * `float ToSingle()`<br>
@@ -497,32 +501,32 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
 
 ## Field Details
 
-### One
-    public static final EDecimal One
-Represents the number 1.
-### Zero
-    public static final EDecimal Zero
-Represents the number 0.
-### NegativeZero
-    public static final EDecimal NegativeZero
-Represents the number negative zero.
-### Ten
-    public static final EDecimal Ten
-Represents the number 10.
 ### NaN
     public static final EDecimal NaN
 A not-a-number value.
+### NegativeInfinity
+    public static final EDecimal NegativeInfinity
+Negative infinity, less than any other number.
+### NegativeZero
+    public static final EDecimal NegativeZero
+Represents the number negative zero.
+### One
+    public static final EDecimal One
+Represents the number 1.
+### PositiveInfinity
+    public static final EDecimal PositiveInfinity
+Positive infinity, greater than any other number.
 ### SignalingNaN
     public static final EDecimal SignalingNaN
 A not-a-number value that signals an invalid operation flag when it&#x27;s
  passed as an argument to any arithmetic operation in
  arbitrary-precision decimal.
-### PositiveInfinity
-    public static final EDecimal PositiveInfinity
-Positive infinity, greater than any other number.
-### NegativeInfinity
-    public static final EDecimal NegativeInfinity
-Negative infinity, less than any other number.
+### Ten
+    public static final EDecimal Ten
+Represents the number 10.
+### Zero
+    public static final EDecimal Zero
+Represents the number 0.
 ## Method Details
 
 ### getExponent
@@ -535,13 +539,32 @@ Gets this object&#x27;s exponent. This object&#x27;s value will be an
 * This object's exponent. This object's value will be an integer if
  the exponent is positive or zero.
 
-### getUnsignedMantissa
-    public final EInteger getUnsignedMantissa()
-Gets the absolute value of this object&#x27;s un-scaled value.
+### isFinite
+    public final boolean isFinite()
+Gets a value indicating whether this object is finite (not infinity or NaN).
 
 **Returns:**
 
-* The absolute value of this object's un-scaled value.
+* True if this object is finite (not infinity or NaN); otherwise,
+ false.
+
+### isNegative
+    public final boolean isNegative()
+Gets a value indicating whether this object is negative, including negative
+ zero.
+
+**Returns:**
+
+* True if this object is negative, including negative zero; otherwise,
+ false.
+
+### isZero
+    public final boolean isZero()
+Gets a value indicating whether this object&#x27;s value equals 0.
+
+**Returns:**
+
+* True if this object's value equals 0; otherwise, false.
 
 ### getMantissa
     public final EInteger getMantissa()
@@ -552,49 +575,21 @@ Gets this object&#x27;s un-scaled value.
 * This object's un-scaled value. Will be negative if this object's
  value is negative (including a negative NaN).
 
-### equals
-    public boolean equals(EDecimal other)
-Determines whether this object&#x27;s mantissa and exponent are equal to
- those of another object.
-
-**Parameters:**
-
-* <code>other</code> - An arbitrary-precision decimal number.
+### signum
+    public final int signum()
+Gets this value&#x27;s sign: -1 if negative; 1 if positive; 0 if zero.
 
 **Returns:**
 
-* True if this object's mantissa and exponent are equal to those of
- another object; otherwise, false.
+* This value's sign: -1 if negative; 1 if positive; 0 if zero.
 
-### equals
-    public boolean equals(Object obj)
-Determines whether this object&#x27;s mantissa and exponent are equal to
- those of another object and that other object is an
- arbitrary-precision decimal number.
-
-**Overrides:**
-
-* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
-
-**Parameters:**
-
-* <code>obj</code> - An arbitrary object.
+### getUnsignedMantissa
+    public final EInteger getUnsignedMantissa()
+Gets the absolute value of this object&#x27;s un-scaled value.
 
 **Returns:**
 
-* True if the objects are equal; otherwise, false.
-
-### hashCode
-    public int hashCode()
-Calculates this object&#x27;s hash code.
-
-**Overrides:**
-
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
-
-**Returns:**
-
-* This object's hash code.
+* The absolute value of this object's un-scaled value.
 
 ### Create
     public static EDecimal Create(int mantissaSmall, int exponentSmall)
@@ -649,6 +644,107 @@ Creates a not-a-number arbitrary-precision decimal number.
 
 ### CreateNaN
     public static EDecimal CreateNaN(EInteger diag, boolean signaling, boolean negative, EContext ctx)
+### FromDouble
+    public static EDecimal FromDouble(double dbl)
+Creates a decimal number from a 64-bit binary floating-point number. This
+ method computes the exact value of the floating point number, not an
+ approximation, as is often the case by converting the floating point
+ number to a string first. Remember, though, that the exact value of a
+ 64-bit binary floating-point number is not always the value that
+ results when passing a literal decimal number (for example, calling
+ <code>ExtendedDecimal.FromDouble(0.1f)</code>), since not all decimal
+ numbers can be converted to exact binary numbers (in the example
+ given, the resulting arbitrary-precision decimal will be the value of
+ the closest "double" to 0.1, not 0.1 exactly). To create an
+ arbitrary-precision decimal number from a decimal number, use
+ FromString instead in most cases (for example:
+ <code>ExtendedDecimal.FromString("0.1")</code>).
+
+**Parameters:**
+
+* <code>dbl</code> - A 64-bit floating-point number.
+
+**Returns:**
+
+* A decimal number with the same value as <code>dbl</code>.
+
+### FromEInteger
+    public static EDecimal FromEInteger(EInteger bigint)
+Converts an arbitrary-precision integer to an arbitrary precision decimal.
+
+**Parameters:**
+
+* <code>bigint</code> - An arbitrary-precision integer.
+
+**Returns:**
+
+* An arbitrary-precision decimal number with the exponent set to 0.
+
+### FromExtendedFloat
+    public static EDecimal FromExtendedFloat(EFloat bigfloat)
+Creates a decimal number from an arbitrary-precision binary floating-point
+ number.
+
+**Parameters:**
+
+* <code>bigfloat</code> - An arbitrary-precision binary floating-point number.
+
+**Returns:**
+
+* An arbitrary-precision decimal number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigfloat</code> is null.
+
+### FromInt32
+    public static EDecimal FromInt32(int valueSmaller)
+Creates a decimal number from a 32-bit signed integer.
+
+**Parameters:**
+
+* <code>valueSmaller</code> - A 32-bit signed integer.
+
+**Returns:**
+
+* An arbitrary-precision decimal number with the exponent set to 0.
+
+### FromInt64
+    public static EDecimal FromInt64(long valueSmall)
+Creates a decimal number from a 64-bit signed integer.
+
+**Parameters:**
+
+* <code>valueSmall</code> - A 64-bit signed integer.
+
+**Returns:**
+
+* An arbitrary-precision decimal number with the exponent set to 0.
+
+### FromSingle
+    public static EDecimal FromSingle(float flt)
+Creates a decimal number from a 32-bit binary floating-point number. This
+ method computes the exact value of the floating point number, not an
+ approximation, as is often the case by converting the floating point
+ number to a string first. Remember, though, that the exact value of a
+ 32-bit binary floating-point number is not always the value that
+ results when passing a literal decimal number (for example, calling
+ <code>ExtendedDecimal.FromSingle(0.1f)</code>), since not all decimal
+ numbers can be converted to exact binary numbers (in the example
+ given, the resulting arbitrary-precision decimal will be the the
+ value of the closest "float" to 0.1, not 0.1 exactly). To create an
+ arbitrary-precision decimal number from a decimal number, use
+ FromString instead in most cases (for example:
+ <code>ExtendedDecimal.FromString("0.1")</code>).
+
+**Parameters:**
+
+* <code>flt</code> - A 32-bit floating-point number.
+
+**Returns:**
+
+* A decimal number with the same value as <code>flt</code>.
+
 ### FromString
     public static EDecimal FromString(String str)
 Creates a decimal number from a string that represents a number. See
@@ -767,6 +863,246 @@ Creates a decimal number from a string that represents a number. See
 * <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
  formatted number string.
 
+### Max
+    public static EDecimal Max(EDecimal first, EDecimal second, EContext ctx)
+Gets the greater value between two decimal numbers.
+
+**Parameters:**
+
+* <code>first</code> - The first value to compare.
+
+* <code>second</code> - The second value to compare.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
+
+**Returns:**
+
+* The larger value of the two objects.
+
+### Max
+    public static EDecimal Max(EDecimal first, EDecimal second)
+Gets the greater value between two decimal numbers.
+
+**Parameters:**
+
+* <code>first</code> - An arbitrary-precision decimal number.
+
+* <code>second</code> - Another arbitrary-precision decimal number.
+
+**Returns:**
+
+* The larger value of the two objects.
+
+### MaxMagnitude
+    public static EDecimal MaxMagnitude(EDecimal first, EDecimal second, EContext ctx)
+Gets the greater value between two values, ignoring their signs. If the
+ absolute values are equal, has the same effect as Max.
+
+**Parameters:**
+
+* <code>first</code> - The first value to compare.
+
+* <code>second</code> - The second value to compare.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
+
+**Returns:**
+
+* An arbitrary-precision decimal number.
+
+### MaxMagnitude
+    public static EDecimal MaxMagnitude(EDecimal first, EDecimal second)
+Gets the greater value between two values, ignoring their signs. If the
+ absolute values are equal, has the same effect as Max.
+
+**Parameters:**
+
+* <code>first</code> - The first value to compare.
+
+* <code>second</code> - The second value to compare.
+
+**Returns:**
+
+* An arbitrary-precision decimal number.
+
+### Min
+    public static EDecimal Min(EDecimal first, EDecimal second, EContext ctx)
+Gets the lesser value between two decimal numbers.
+
+**Parameters:**
+
+* <code>first</code> - The first value to compare.
+
+* <code>second</code> - The second value to compare.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
+
+**Returns:**
+
+* The smaller value of the two objects.
+
+### Min
+    public static EDecimal Min(EDecimal first, EDecimal second)
+Gets the lesser value between two decimal numbers.
+
+**Parameters:**
+
+* <code>first</code> - The first value to compare.
+
+* <code>second</code> - The second value to compare.
+
+**Returns:**
+
+* The smaller value of the two objects.
+
+### MinMagnitude
+    public static EDecimal MinMagnitude(EDecimal first, EDecimal second, EContext ctx)
+Gets the lesser value between two values, ignoring their signs. If the
+ absolute values are equal, has the same effect as Min.
+
+**Parameters:**
+
+* <code>first</code> - The first value to compare.
+
+* <code>second</code> - The second value to compare.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
+
+**Returns:**
+
+* An arbitrary-precision decimal number.
+
+### MinMagnitude
+    public static EDecimal MinMagnitude(EDecimal first, EDecimal second)
+Gets the lesser value between two values, ignoring their signs. If the
+ absolute values are equal, has the same effect as Min.
+
+**Parameters:**
+
+* <code>first</code> - The first value to compare.
+
+* <code>second</code> - The second value to compare.
+
+**Returns:**
+
+* An arbitrary-precision decimal number.
+
+### PI
+    public static EDecimal PI(EContext ctx)
+Finds the constant &#x3c0;.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as &#x3c0; can never be represented exactly.</i>
+
+**Returns:**
+
+* π rounded to the given precision. Signals FlagInvalid and returns
+ not-a-number (NaN) if the parameter <code>ctx</code> is null or the
+ precision is unlimited (the context's Precision property is 0).
+
+### Abs
+    public EDecimal Abs()
+Gets the absolute value of this object.
+
+**Returns:**
+
+* An arbitrary-precision decimal number.
+
+### Abs
+    public EDecimal Abs(EContext context)
+Finds the absolute value of this object (if it&#x27;s negative, it becomes
+ positive).
+
+**Parameters:**
+
+* <code>context</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true,
+ will also store the flags resulting from the operation (the flags are
+ in addition to the pre-existing flags). Can be null, in which case
+ the precision is unlimited and no rounding is needed.
+
+**Returns:**
+
+* The absolute value of this object.
+
+### Add
+    public EDecimal Add(EDecimal otherValue)
+Adds this object and another decimal number and returns the result.
+
+**Parameters:**
+
+* <code>otherValue</code> - An arbitrary-precision decimal number.
+
+**Returns:**
+
+* The sum of the two objects.
+
+### Add
+    public EDecimal Add(EDecimal otherValue, EContext ctx)
+Finds the sum of this object and another object. The result&#x27;s exponent
+ is set to the lower of the exponents of the two operands.
+
+**Parameters:**
+
+* <code>otherValue</code> - The number to add to.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and no rounding is needed.
+
+**Returns:**
+
+* The sum of thisValue and the other object.
+
+### compareTo
+    public int compareTo(EDecimal other)
+Compares the mathematical values of this object and another object,
+ accepting NaN values. <p>This method is not consistent with the
+ Equals method because two different numbers with the same
+ mathematical value, but different exponents, will compare as
+ equal.</p> <p>In this method, negative zero and positive zero are
+ considered equal.</p> <p>If this object or the other object is a
+ quiet NaN or signaling NaN, this method will not trigger an error.
+ Instead, NaN will compare greater than any other number, including
+ infinity. Two different NaN values will be considered equal.</p>
+
+**Specified by:**
+
+* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;EDecimal&gt;</code>
+
+**Parameters:**
+
+* <code>other</code> - An arbitrary-precision decimal number.
+
+**Returns:**
+
+* Less than 0 if this object's value is less than the other value, or
+ greater than 0 if this object's value is greater than the other value
+ or if <code>other</code> is null, or 0 if both values are equal.
+
 ### CompareToBinary
     public int CompareToBinary(EFloat other)
 Compares an arbitrary-precision binary float with this instance.
@@ -783,314 +1119,51 @@ Compares an arbitrary-precision binary float with this instance.
  (even signaling NaN) and the other isn't, or if the other value is
  null.
 
-### ToEInteger
-    public EInteger ToEInteger()
-Converts this value to an arbitrary-precision integer. Any fractional part
- in this value will be discarded when converting to an
- arbitrary-precision integer.
-
-**Returns:**
-
-* An arbitrary-precision integer.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
-
-### ToEIntegerExact
-    public EInteger ToEIntegerExact()
-Converts this value to an arbitrary-precision integer, checking whether the
- fractional part of the integer would be lost.
-
-**Returns:**
-
-* An arbitrary-precision integer.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
-
-* <code>ArithmeticException</code> - This object's value is not an exact integer.
-
-### ToExtendedFloat
-    public EFloat ToExtendedFloat()
-Creates a binary floating-point number from this object&#x27;s value. Note
- that if the binary floating-point number contains a negative
- exponent, the resulting value might not be exact. However, the
- resulting binary float will contain enough precision to accurately
- convert it to a 32-bit or 64-bit floating point number (float or
- double).
-
-**Returns:**
-
-* An arbitrary-precision binary float.
-
-### ToSingle
-    public float ToSingle()
-Converts this value to a 32-bit floating-point number. The half-even
- rounding mode is used. <p>If this value is a NaN, sets the high bit
- of the 32-bit floating point number's mantissa for a quiet NaN, and
- clears it for a signaling NaN. Then the next highest bit of the
- mantissa is cleared for a quiet NaN, and set for a signaling NaN.
- Then the other bits of the mantissa are set to the lowest bits of
- this object's unsigned mantissa.</p>
-
-**Returns:**
-
-* The closest 32-bit floating-point number to this value. The return
- value can be positive infinity or negative infinity if this value
- exceeds the range of a 32-bit floating point number.
-
-### ToDouble
-    public double ToDouble()
-Converts this value to a 64-bit floating-point number. The half-even
- rounding mode is used. <p>If this value is a NaN, sets the high bit
- of the 64-bit floating point number's mantissa for a quiet NaN, and
- clears it for a signaling NaN. Then the next highest bit of the
- mantissa is cleared for a quiet NaN, and set for a signaling NaN.
- Then the other bits of the mantissa are set to the lowest bits of
- this object's unsigned mantissa.</p>
-
-**Returns:**
-
-* The closest 64-bit floating-point number to this value. The return
- value can be positive infinity or negative infinity if this value
- exceeds the range of a 64-bit floating point number.
-
-### FromSingle
-    public static EDecimal FromSingle(float flt)
-Creates a decimal number from a 32-bit binary floating-point number. This
- method computes the exact value of the floating point number, not an
- approximation, as is often the case by converting the floating point
- number to a string first. Remember, though, that the exact value of a
- 32-bit binary floating-point number is not always the value that
- results when passing a literal decimal number (for example, calling
- <code>ExtendedDecimal.FromSingle(0.1f)</code>), since not all decimal
- numbers can be converted to exact binary numbers (in the example
- given, the resulting arbitrary-precision decimal will be the the
- value of the closest "float" to 0.1, not 0.1 exactly). To create an
- arbitrary-precision decimal number from a decimal number, use
- FromString instead in most cases (for example:
- <code>ExtendedDecimal.FromString("0.1")</code>).
+### CompareToSignal
+    public EDecimal CompareToSignal(EDecimal other, EContext ctx)
+Compares the mathematical values of this object and another object, treating
+ quiet NaN as signaling. <p>In this method, negative zero and positive
+ zero are considered equal.</p> <p>If this object or the other object
+ is a quiet NaN or signaling NaN, this method will return a quiet NaN
+ and will signal a FlagInvalid flag.</p>
 
 **Parameters:**
 
-* <code>flt</code> - A 32-bit floating-point number.
+* <code>other</code> - An arbitrary-precision decimal number.
+
+* <code>ctx</code> - A precision context. The precision, rounding, and exponent range
+ are ignored. If HasFlags of the context is true, will store the flags
+ resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null.
 
 **Returns:**
 
-* A decimal number with the same value as <code>flt</code>.
+* Quiet NaN if this object or the other object is NaN, or 0 if both
+ objects have the same value, or -1 if this object is less than the
+ other value, or 1 if this object is greater.
 
-### FromEInteger
-    public static EDecimal FromEInteger(EInteger bigint)
-Converts an arbitrary-precision integer to an arbitrary precision decimal.
+### CompareToWithContext
+    public EDecimal CompareToWithContext(EDecimal other, EContext ctx)
+Compares the mathematical values of this object and another object. <p>In
+ this method, negative zero and positive zero are considered
+ equal.</p> <p>If this object or the other object is a quiet NaN or
+ signaling NaN, this method returns a quiet NaN, and will signal a
+ FlagInvalid flag if either is a signaling NaN.</p>
 
 **Parameters:**
 
-* <code>bigint</code> - An arbitrary-precision integer.
+* <code>other</code> - An arbitrary-precision decimal number.
+
+* <code>ctx</code> - A precision context. The precision, rounding, and exponent range
+ are ignored. If HasFlags of the context is true, will store the flags
+ resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null.
 
 **Returns:**
 
-* An arbitrary-precision decimal number with the exponent set to 0.
-
-### FromInt64
-    public static EDecimal FromInt64(long valueSmall)
-Creates a decimal number from a 64-bit signed integer.
-
-**Parameters:**
-
-* <code>valueSmall</code> - A 64-bit signed integer.
-
-**Returns:**
-
-* An arbitrary-precision decimal number with the exponent set to 0.
-
-### FromInt32
-    public static EDecimal FromInt32(int valueSmaller)
-Creates a decimal number from a 32-bit signed integer.
-
-**Parameters:**
-
-* <code>valueSmaller</code> - A 32-bit signed integer.
-
-**Returns:**
-
-* An arbitrary-precision decimal number with the exponent set to 0.
-
-### FromDouble
-    public static EDecimal FromDouble(double dbl)
-Creates a decimal number from a 64-bit binary floating-point number. This
- method computes the exact value of the floating point number, not an
- approximation, as is often the case by converting the floating point
- number to a string first. Remember, though, that the exact value of a
- 64-bit binary floating-point number is not always the value that
- results when passing a literal decimal number (for example, calling
- <code>ExtendedDecimal.FromDouble(0.1f)</code>), since not all decimal
- numbers can be converted to exact binary numbers (in the example
- given, the resulting arbitrary-precision decimal will be the value of
- the closest "double" to 0.1, not 0.1 exactly). To create an
- arbitrary-precision decimal number from a decimal number, use
- FromString instead in most cases (for example:
- <code>ExtendedDecimal.FromString("0.1")</code>).
-
-**Parameters:**
-
-* <code>dbl</code> - A 64-bit floating-point number.
-
-**Returns:**
-
-* A decimal number with the same value as <code>dbl</code>.
-
-### FromExtendedFloat
-    public static EDecimal FromExtendedFloat(EFloat bigfloat)
-Creates a decimal number from an arbitrary-precision binary floating-point
- number.
-
-**Parameters:**
-
-* <code>bigfloat</code> - An arbitrary-precision binary floating-point number.
-
-**Returns:**
-
-* An arbitrary-precision decimal number.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>bigfloat</code> is null.
-
-### toString
-    public String toString()
-Converts this value to a string. Returns a value compatible with this
- class's FromString method.
-
-**Overrides:**
-
-* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
-
-**Returns:**
-
-* A string representation of this object.
-
-### ToEngineeringString
-    public String ToEngineeringString()
-Same as toString(), except that when an exponent is used it will be a
- multiple of 3.
-
-**Returns:**
-
-* A text string.
-
-### ToPlainString
-    public String ToPlainString()
-Converts this value to a string, but without using exponential notation.
-
-**Returns:**
-
-* A text string.
-
-### IsNegativeInfinity
-    public boolean IsNegativeInfinity()
-Returns whether this object is negative infinity.
-
-**Returns:**
-
-* True if this object is negative infinity; otherwise, false.
-
-### IsPositiveInfinity
-    public boolean IsPositiveInfinity()
-Returns whether this object is positive infinity.
-
-**Returns:**
-
-* True if this object is positive infinity; otherwise, false.
-
-### IsNaN
-    public boolean IsNaN()
-Gets a value indicating whether this object is not a number (NaN).
-
-**Returns:**
-
-* True if this object is not a number (NaN); otherwise, false.
-
-### IsInfinity
-    public boolean IsInfinity()
-Gets a value indicating whether this object is positive or negative
- infinity.
-
-**Returns:**
-
-* True if this object is positive or negative infinity; otherwise,
- false.
-
-### isFinite
-    public final boolean isFinite()
-Gets a value indicating whether this object is finite (not infinity or NaN).
-
-**Returns:**
-
-* True if this object is finite (not infinity or NaN); otherwise,
- false.
-
-### isNegative
-    public final boolean isNegative()
-Gets a value indicating whether this object is negative, including negative
- zero.
-
-**Returns:**
-
-* True if this object is negative, including negative zero; otherwise,
- false.
-
-### IsQuietNaN
-    public boolean IsQuietNaN()
-Gets a value indicating whether this object is a quiet not-a-number value.
-
-**Returns:**
-
-* True if this object is a quiet not-a-number value; otherwise, false.
-
-### IsSignalingNaN
-    public boolean IsSignalingNaN()
-Gets a value indicating whether this object is a signaling not-a-number
- value.
-
-**Returns:**
-
-* True if this object is a signaling not-a-number value; otherwise,
- false.
-
-### signum
-    public final int signum()
-Gets this value&#x27;s sign: -1 if negative; 1 if positive; 0 if zero.
-
-**Returns:**
-
-* This value's sign: -1 if negative; 1 if positive; 0 if zero.
-
-### isZero
-    public final boolean isZero()
-Gets a value indicating whether this object&#x27;s value equals 0.
-
-**Returns:**
-
-* True if this object's value equals 0; otherwise, false.
-
-### Abs
-    public EDecimal Abs()
-Gets the absolute value of this object.
-
-**Returns:**
-
-* An arbitrary-precision decimal number.
-
-### Negate
-    public EDecimal Negate()
-Gets an object with the same value as this one, but with the sign reversed.
-
-**Returns:**
-
-* An arbitrary-precision decimal number. If this value is positive
- zero, returns positive zero.
+* Quiet NaN if this object or the other object is NaN, or 0 if both
+ objects have the same value, or -1 if this object is less than the
+ other value, or 1 if this object is greater.
 
 ### Divide
     public EDecimal Divide(EDecimal divisor)
@@ -1108,32 +1181,37 @@ Divides this object by another decimal number and returns the result. When
  divisor and the dividend are 0. Returns NaN if the result can't be
  exact because it would have a nonterminating decimal expansion.
 
-### DivideToSameExponent
-    public EDecimal DivideToSameExponent(EDecimal divisor, ERounding rounding)
-Divides this object by another decimal number and returns a result with the
- same exponent as this object (the dividend).
+### Divide
+    public EDecimal Divide(EDecimal divisor, EContext ctx)
+Divides this arbitrary-precision decimal number by another
+ arbitrary-precision decimal number. The preferred exponent for the
+ result is this object&#x27;s exponent minus the divisor&#x27;s
+ exponent.
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
-* <code>rounding</code> - The rounding mode to use if the result must be scaled down
- to have the same exponent as this value.
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and no rounding is needed.
 
 **Returns:**
 
-* The quotient of the two numbers. Signals FlagDivideByZero and
+* The quotient of the two objects. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
- the dividend are 0. Signals FlagInvalid and returns not-a-number
- (NaN) if the rounding mode is ERounding.None and the result is not
- exact.
+ the dividend are 0; or, either <code>ctx</code> is null or <code>ctx</code> 's
+ precision is 0, and the result would have a nonterminating decimal
+ expansion; or, the rounding mode is ERounding.None and the result is
+ not exact.
 
-### DivideToIntegerNaturalScale
-    public EDecimal DivideToIntegerNaturalScale(EDecimal divisor)
-Divides two arbitrary-precision decimal numbers, and returns the integer
- part of the result, rounded down, with the preferred exponent set to
- this value&#x27;s exponent minus the divisor&#x27;s exponent.
+### DivideAndRemainderNaturalScale
+    public EDecimal[] DivideAndRemainderNaturalScale(EDecimal divisor)
+Calculates the quotient and remainder using the DivideToIntegerNaturalScale
+ and the formula in RemainderNaturalScale.
 
 **Parameters:**
 
@@ -1141,58 +1219,23 @@ Divides two arbitrary-precision decimal numbers, and returns the integer
 
 **Returns:**
 
-* The integer part of the quotient of the two objects. Signals
- FlagDivideByZero and returns infinity if the divisor is 0 and the
- dividend is nonzero. Signals FlagInvalid and returns not-a-number
- (NaN) if the divisor and the dividend are 0.
+* A 2 element array consisting of the quotient and remainder in that
+ order.
 
-### Reduce
-    public EDecimal Reduce(EContext ctx)
-Removes trailing zeros from this object&#x27;s mantissa. For example, 1.00
- becomes 1. <p>If this object's value is 0, changes the exponent to
- 0.</p>
+### DivideAndRemainderNaturalScale
+    public EDecimal[] DivideAndRemainderNaturalScale(EDecimal divisor, EContext ctx)
+Calculates the quotient and remainder using the DivideToIntegerNaturalScale
+ and the formula in RemainderNaturalScale.
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- precision is unlimited and rounding isn't needed.
-
-**Returns:**
-
-* This value with trailing zeros removed. Note that if the result has
- a very high exponent and the context says to clamp high exponents,
- there may still be some trailing zeros in the mantissa.
-
-### RemainderNaturalScale
-    public EDecimal RemainderNaturalScale(EDecimal divisor)
-Calculates the remainder of a number by the formula "this" - (("this" /
- "divisor") * "divisor").
-
-**Parameters:**
-
-* <code>divisor</code> - The number to divide by.
-
-**Returns:**
-
-* An arbitrary-precision decimal number.
-
-### RemainderNaturalScale
-    public EDecimal RemainderNaturalScale(EDecimal divisor, EContext ctx)
-Calculates the remainder of a number by the formula "this" - (("this" /
- "divisor") * "divisor").
-
-**Parameters:**
-
-* <code>divisor</code> - The number to divide by.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
 * <code>ctx</code> - A precision context object to control the precision, rounding,
  and exponent range of the result. This context will be used only in
  the division portion of the remainder calculation; as a result, it's
- possible for the return value to have a higher precision than given
- in this context. Flags will be set on the given context only if the
+ possible for the remainder to have a higher precision than given in
+ this context. Flags will be set on the given context only if the
  context's HasFlags is true and the integer part of the division
  result doesn't fit the precision and exponent range without rounding.
  Can be null, in which the precision is unlimited and no additional
@@ -1201,7 +1244,8 @@ Calculates the remainder of a number by the formula "this" - (("this" /
 
 **Returns:**
 
-* An arbitrary-precision decimal number.
+* A 2 element array consisting of the quotient and remainder in that
+ order.
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, long desiredExponentSmall, EContext ctx)
@@ -1253,33 +1297,6 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
 **Returns:**
 
 * An EDecimal object.
-
-### Divide
-    public EDecimal Divide(EDecimal divisor, EContext ctx)
-Divides this arbitrary-precision decimal number by another
- arbitrary-precision decimal number. The preferred exponent for the
- result is this object&#x27;s exponent minus the divisor&#x27;s
- exponent.
-
-**Parameters:**
-
-* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- precision is unlimited and no rounding is needed.
-
-**Returns:**
-
-* The quotient of the two objects. Signals FlagDivideByZero and
- returns infinity if the divisor is 0 and the dividend is nonzero.
- Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
- the dividend are 0; or, either <code>ctx</code> is null or <code>ctx</code> 's
- precision is 0, and the result would have a nonterminating decimal
- expansion; or, the rounding mode is ERounding.None and the result is
- not exact.
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, long desiredExponentSmall, ERounding rounding)
@@ -1424,115 +1441,22 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
  Returns NaN if the rounding mode is ERounding.None and the result is
  not exact.
 
-### Abs
-    public EDecimal Abs(EContext context)
-Finds the absolute value of this object (if it&#x27;s negative, it becomes
- positive).
+### DivideToIntegerNaturalScale
+    public EDecimal DivideToIntegerNaturalScale(EDecimal divisor)
+Divides two arbitrary-precision decimal numbers, and returns the integer
+ part of the result, rounded down, with the preferred exponent set to
+ this value&#x27;s exponent minus the divisor&#x27;s exponent.
 
 **Parameters:**
 
-* <code>context</code> - A precision context to control precision, rounding, and
- exponent range of the result. If HasFlags of the context is true,
- will also store the flags resulting from the operation (the flags are
- in addition to the pre-existing flags). Can be null, in which case
- the precision is unlimited and no rounding is needed.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
 **Returns:**
 
-* The absolute value of this object.
-
-### Negate
-    public EDecimal Negate(EContext context)
-Returns a decimal number with the same value as this object but with the
- sign reversed.
-
-**Parameters:**
-
-* <code>context</code> - A precision context to control precision, rounding, and
- exponent range of the result. If HasFlags of the context is true,
- will also store the flags resulting from the operation (the flags are
- in addition to the pre-existing flags). Can be null, in which case
- the precision is unlimited and rounding isn't needed.
-
-**Returns:**
-
-* An arbitrary-precision decimal number. If this value is positive
- zero, returns positive zero.
-
-### Add
-    public EDecimal Add(EDecimal otherValue)
-Adds this object and another decimal number and returns the result.
-
-**Parameters:**
-
-* <code>otherValue</code> - An arbitrary-precision decimal number.
-
-**Returns:**
-
-* The sum of the two objects.
-
-### Subtract
-    public EDecimal Subtract(EDecimal otherValue)
-Subtracts an arbitrary-precision decimal number from this instance and
- returns the result.
-
-**Parameters:**
-
-* <code>otherValue</code> - The number to subtract from this instance's value.
-
-**Returns:**
-
-* The difference of the two objects.
-
-### Subtract
-    public EDecimal Subtract(EDecimal otherValue, EContext ctx)
-Subtracts an arbitrary-precision decimal number from this instance.
-
-**Parameters:**
-
-* <code>otherValue</code> - The number to subtract from this instance's value.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- precision is unlimited and no rounding is needed.
-
-**Returns:**
-
-* The difference of the two objects.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
- null.
-
-### Multiply
-    public EDecimal Multiply(EDecimal otherValue)
-Multiplies two decimal numbers. The resulting exponent will be the sum of
- the exponents of the two decimal numbers.
-
-**Parameters:**
-
-* <code>otherValue</code> - Another decimal number.
-
-**Returns:**
-
-* The product of the two decimal numbers.
-
-### MultiplyAndAdd
-    public EDecimal MultiplyAndAdd(EDecimal multiplicand, EDecimal augend)
-Multiplies by one decimal number, and then adds another decimal number.
-
-**Parameters:**
-
-* <code>multiplicand</code> - The value to multiply.
-
-* <code>augend</code> - The value to add.
-
-**Returns:**
-
-* The result this * <code>multiplicand</code> + <code>augend</code>.
+* The integer part of the quotient of the two objects. Signals
+ FlagDivideByZero and returns infinity if the divisor is 0 and the
+ dividend is nonzero. Signals FlagInvalid and returns not-a-number
+ (NaN) if the divisor and the dividend are 0.
 
 ### DivideToIntegerNaturalScale
     public EDecimal DivideToIntegerNaturalScale(EDecimal divisor, EContext ctx)
@@ -1585,66 +1509,450 @@ Divides this object by another object, and returns the integer part of the
  returns not-a-number (NaN) if the divisor and the dividend are 0, or
  if the result doesn't fit the given precision.
 
-### Remainder
-    public EDecimal Remainder(EDecimal divisor, EContext ctx)
-Finds the remainder that results when dividing two arbitrary-precision
- decimal numbers.
+### DivideToSameExponent
+    public EDecimal DivideToSameExponent(EDecimal divisor, ERounding rounding)
+Divides this object by another decimal number and returns a result with the
+ same exponent as this object (the dividend).
 
 **Parameters:**
 
-* <code>divisor</code> - The number to divide by.
+* <code>divisor</code> - The divisor.
 
-* <code>ctx</code> - A precision context object to control the precision, rounding,
- and exponent range of the result. This context will be used both in
- the division portion and in the remainder portion of the remainder
- calculation. If HasFlags of the context is true, will also store the
- flags resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null, in which case the precision is
- unlimited and no additional rounding (other than the rounding from
- integer division) is needed.
+* <code>rounding</code> - The rounding mode to use if the result must be scaled down
+ to have the same exponent as this value.
 
 **Returns:**
 
-* The remainder of the two objects. Signals FlagInvalid and returns
- not-a-number (NaN) if the divisor is 0, or if the result doesn't fit
- the given precision.
+* The quotient of the two numbers. Signals FlagDivideByZero and
+ returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
+ the dividend are 0. Signals FlagInvalid and returns not-a-number
+ (NaN) if the rounding mode is ERounding.None and the result is not
+ exact.
 
-### RemainderNear
-    public EDecimal RemainderNear(EDecimal divisor, EContext ctx)
-Finds the distance to the closest multiple of the given divisor, based on
- the result of dividing this object&#x27;s value by another
- object&#x27;s value. <ul> <li>If this and the other object divide
- evenly, the result is 0.</li> <li>If the remainder's absolute value
- is less than half of the divisor's absolute value, the result has the
- same sign as this object and will be the distance to the closest
- multiple.</li> <li>If the remainder's absolute value is more than
- half of the divisor' s absolute value, the result has the opposite
- sign of this object and will be the distance to the closest
- multiple.</li> <li>If the remainder's absolute value is exactly half
- of the divisor's absolute value, the result has the opposite sign of
- this object if the quotient, rounded down, is odd, and has the same
- sign as this object if the quotient, rounded down, is even, and the
- result's absolute value is half of the divisor's absolute
- value.</li></ul> This function is also known as the "IEEE Remainder"
- function.
+### equals
+    public boolean equals(EDecimal other)
+Determines whether this object&#x27;s mantissa and exponent are equal to
+ those of another object.
 
 **Parameters:**
 
-* <code>divisor</code> - The number to divide by.
-
-* <code>ctx</code> - A precision context object to control the precision. The rounding
- and exponent range settings of this context are ignored (the rounding
- mode is always treated as HalfEven). If HasFlags of the context is
- true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null, in
- which the precision is unlimited.
+* <code>other</code> - An arbitrary-precision decimal number.
 
 **Returns:**
 
-* The distance of the closest multiple. Signals FlagInvalid and
- returns not-a-number (NaN) if the divisor is 0, or either the result
- of integer division (the quotient) or the remainder wouldn't fit the
- given precision.
+* True if this object's mantissa and exponent are equal to those of
+ another object; otherwise, false.
+
+### equals
+    public boolean equals(Object obj)
+Determines whether this object&#x27;s mantissa and exponent are equal to
+ those of another object and that other object is an
+ arbitrary-precision decimal number.
+
+**Overrides:**
+
+* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+
+**Parameters:**
+
+* <code>obj</code> - An arbitrary object.
+
+**Returns:**
+
+* True if the objects are equal; otherwise, false.
+
+### Exp
+    public EDecimal Exp(EContext ctx)
+Finds e (the base of natural logarithms) raised to the power of this
+ object&#x27;s value.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the exponential function's results are generally not
+ exact.</i> (Unlike in the General Decimal Arithmetic Specification,
+ any rounding mode is allowed.)
+
+**Returns:**
+
+* Exponential of this object. If this object's value is 1, returns an
+ approximation to " e" within the given precision. Signals FlagInvalid
+ and returns not-a-number (NaN) if the parameter <code>ctx</code> is null
+ or the precision is unlimited (the context's Precision property is
+ 0).
+
+### hashCode
+    public int hashCode()
+Calculates this object&#x27;s hash code.
+
+**Overrides:**
+
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
+
+**Returns:**
+
+* This object's hash code.
+
+### IsInfinity
+    public boolean IsInfinity()
+Gets a value indicating whether this object is positive or negative
+ infinity.
+
+**Returns:**
+
+* True if this object is positive or negative infinity; otherwise,
+ false.
+
+### IsNaN
+    public boolean IsNaN()
+Gets a value indicating whether this object is not a number (NaN).
+
+**Returns:**
+
+* True if this object is not a number (NaN); otherwise, false.
+
+### IsNegativeInfinity
+    public boolean IsNegativeInfinity()
+Returns whether this object is negative infinity.
+
+**Returns:**
+
+* True if this object is negative infinity; otherwise, false.
+
+### IsPositiveInfinity
+    public boolean IsPositiveInfinity()
+Returns whether this object is positive infinity.
+
+**Returns:**
+
+* True if this object is positive infinity; otherwise, false.
+
+### IsQuietNaN
+    public boolean IsQuietNaN()
+Gets a value indicating whether this object is a quiet not-a-number value.
+
+**Returns:**
+
+* True if this object is a quiet not-a-number value; otherwise, false.
+
+### IsSignalingNaN
+    public boolean IsSignalingNaN()
+Gets a value indicating whether this object is a signaling not-a-number
+ value.
+
+**Returns:**
+
+* True if this object is a signaling not-a-number value; otherwise,
+ false.
+
+### Log
+    public EDecimal Log(EContext ctx)
+Finds the natural logarithm of this object, that is, the power (exponent)
+ that e (the base of natural logarithms) must be raised to in order to
+ equal this object&#x27;s value.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the ln function's results are generally not exact.</i>
+ (Unlike in the General Decimal Arithmetic Specification, any rounding
+ mode is allowed.)
+
+**Returns:**
+
+* Ln(this object). Signals the flag FlagInvalid and returns NaN if
+ this object is less than 0 (the result would be a complex number with
+ a real part equal to Ln of this object's absolute value and an
+ imaginary part equal to pi, but the return value is still NaN.).
+ Signals FlagInvalid and returns not-a-number (NaN) if the parameter
+ <code>ctx</code> is null or the precision is unlimited (the context's
+ Precision property is 0). Signals no flags and returns negative
+ infinity if this object's value is 0.
+
+### Log10
+    public EDecimal Log10(EContext ctx)
+Finds the base-10 logarithm of this object, that is, the power (exponent)
+ that the number 10 must be raised to in order to equal this
+ object&#x27;s value.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the ln function's results are generally not exact.</i>
+ (Unlike in the General Decimal Arithmetic Specification, any rounding
+ mode is allowed.)
+
+**Returns:**
+
+* Ln(this object)/Ln(10). Signals the flag FlagInvalid and returns
+ not-a-number (NaN) if this object is less than 0. Signals FlagInvalid
+ and returns not-a-number (NaN) if the parameter <code>ctx</code> is null
+ or the precision is unlimited (the context's Precision property is
+ 0).
+
+### MovePointLeft
+    public EDecimal MovePointLeft(int places)
+Returns a number similar to this number but with the decimal point moved to
+ the left.
+
+**Parameters:**
+
+* <code>places</code> - The number of decimal places to move to the left.
+
+**Returns:**
+
+* An arbitrary-precision decimal number.
+
+### MovePointLeft
+    public EDecimal MovePointLeft(int places, EContext ctx)
+Returns a number similar to this number but with the decimal point moved to
+ the left.
+
+**Parameters:**
+
+* <code>places</code> - The number of decimal places to move to the left.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
+
+**Returns:**
+
+* An arbitrary-precision decimal number.
+
+### MovePointLeft
+    public EDecimal MovePointLeft(EInteger bigPlaces)
+Returns a number similar to this number but with the decimal point moved to
+ the left.
+
+**Parameters:**
+
+* <code>bigPlaces</code> - The number of decimal places to move to the left.
+
+**Returns:**
+
+* An arbitrary-precision decimal number.
+
+### MovePointLeft
+    public EDecimal MovePointLeft(EInteger bigPlaces, EContext ctx)
+Returns a number similar to this number but with the decimal point moved to
+ the left.
+
+**Parameters:**
+
+* <code>bigPlaces</code> - The number of decimal places to move to the left.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
+
+**Returns:**
+
+* An arbitrary-precision decimal number.
+
+### MovePointRight
+    public EDecimal MovePointRight(int places)
+Returns a number similar to this number but with the decimal point moved to
+ the right.
+
+**Parameters:**
+
+* <code>places</code> - The number of decimal places to move to the right.
+
+**Returns:**
+
+* An arbitrary-precision decimal number.
+
+### MovePointRight
+    public EDecimal MovePointRight(int places, EContext ctx)
+Returns a number similar to this number but with the decimal point moved to
+ the right.
+
+**Parameters:**
+
+* <code>places</code> - The number of decimal places to move to the right.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
+
+**Returns:**
+
+* An arbitrary-precision decimal number.
+
+### MovePointRight
+    public EDecimal MovePointRight(EInteger bigPlaces)
+Returns a number similar to this number but with the decimal point moved to
+ the right.
+
+**Parameters:**
+
+* <code>bigPlaces</code> - The number of decimal places to move to the right.
+
+**Returns:**
+
+* An arbitrary-precision decimal number.
+
+### MovePointRight
+    public EDecimal MovePointRight(EInteger bigPlaces, EContext ctx)
+Returns a number similar to this number but with the decimal point moved to
+ the right.
+
+**Parameters:**
+
+* <code>bigPlaces</code> - The number of decimal places to move to the right.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
+
+**Returns:**
+
+* A number whose scale is increased by <code>bigPlaces</code>, but not to
+ more than 0.
+
+### Multiply
+    public EDecimal Multiply(EDecimal otherValue)
+Multiplies two decimal numbers. The resulting exponent will be the sum of
+ the exponents of the two decimal numbers.
+
+**Parameters:**
+
+* <code>otherValue</code> - Another decimal number.
+
+**Returns:**
+
+* The product of the two decimal numbers.
+
+### Multiply
+    public EDecimal Multiply(EDecimal op, EContext ctx)
+Multiplies two decimal numbers. The resulting scale will be the sum of the
+ scales of the two decimal numbers. The result&#x27;s sign is positive
+ if both operands have the same sign, and negative if they have
+ different signs.
+
+**Parameters:**
+
+* <code>op</code> - Another decimal number.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
+
+**Returns:**
+
+* The product of the two decimal numbers.
+
+### MultiplyAndAdd
+    public EDecimal MultiplyAndAdd(EDecimal multiplicand, EDecimal augend)
+Multiplies by one decimal number, and then adds another decimal number.
+
+**Parameters:**
+
+* <code>multiplicand</code> - The value to multiply.
+
+* <code>augend</code> - The value to add.
+
+**Returns:**
+
+* The result this * <code>multiplicand</code> + <code>augend</code>.
+
+### MultiplyAndAdd
+    public EDecimal MultiplyAndAdd(EDecimal op, EDecimal augend, EContext ctx)
+Multiplies by one value, and then adds another value.
+
+**Parameters:**
+
+* <code>op</code> - The value to multiply.
+
+* <code>augend</code> - The value to add.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed. If the precision
+ doesn't indicate a simplified arithmetic, rounding and
+ precision/exponent adjustment is done only once, namely, after
+ multiplying and adding.
+
+**Returns:**
+
+* The result thisValue * multiplicand + augend.
+
+### MultiplyAndSubtract
+    public EDecimal MultiplyAndSubtract(EDecimal op, EDecimal subtrahend, EContext ctx)
+Multiplies by one value, and then subtracts another value.
+
+**Parameters:**
+
+* <code>op</code> - The value to multiply.
+
+* <code>subtrahend</code> - The value to subtract.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed. If the precision
+ doesn't indicate a simplified arithmetic, rounding and
+ precision/exponent adjustment is done only once, namely, after
+ multiplying and subtracting.
+
+**Returns:**
+
+* The result thisValue * multiplicand - subtrahend.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>op</code> or <code>subtrahend</code> is null.
+
+### Negate
+    public EDecimal Negate()
+Gets an object with the same value as this one, but with the sign reversed.
+
+**Returns:**
+
+* An arbitrary-precision decimal number. If this value is positive
+ zero, returns positive zero.
+
+### Negate
+    public EDecimal Negate(EContext context)
+Returns a decimal number with the same value as this object but with the
+ sign reversed.
+
+**Parameters:**
+
+* <code>context</code> - A precision context to control precision, rounding, and
+ exponent range of the result. If HasFlags of the context is true,
+ will also store the flags resulting from the operation (the flags are
+ in addition to the pre-existing flags). Can be null, in which case
+ the precision is unlimited and rounding isn't needed.
+
+**Returns:**
+
+* An arbitrary-precision decimal number. If this value is positive
+ zero, returns positive zero.
 
 ### NextMinus
     public EDecimal NextMinus(EContext ctx)
@@ -1708,15 +2016,32 @@ Finds the next value that is closer to the other object&#x27;s value than
  parameter <code>ctx</code> is null, the precision is 0, or <code>ctx</code> has
  an unlimited exponent range.
 
-### Max
-    public static EDecimal Max(EDecimal first, EDecimal second, EContext ctx)
-Gets the greater value between two decimal numbers.
+### Plus
+    public EDecimal Plus(EContext ctx)
+Rounds this object&#x27;s value to a given precision, using the given
+ rounding mode and range of exponent, and also converts negative zero
+ to positive zero.
 
 **Parameters:**
 
-* <code>first</code> - The first value to compare.
+* <code>ctx</code> - A context for controlling the precision, rounding mode, and
+ exponent range. Can be null, in which case the precision is unlimited
+ and rounding isn't needed.
 
-* <code>second</code> - The second value to compare.
+**Returns:**
+
+* The closest value to this object's value, rounded to the specified
+ precision. Returns the same value as this object if <code>ctx</code> is
+ null or the precision and exponent range are unlimited.
+
+### Pow
+    public EDecimal Pow(EDecimal exponent, EContext ctx)
+Raises this object&#x27;s value to the given exponent.
+
+**Parameters:**
+
+* <code>exponent</code> - An arbitrary-precision decimal number expressing the
+ exponent to raise this object's value to.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -1726,17 +2051,19 @@ Gets the greater value between two decimal numbers.
 
 **Returns:**
 
-* The larger value of the two objects.
+* This^exponent. Signals the flag FlagInvalid and returns NaN if this
+ object and exponent are both 0; or if this value is less than 0 and
+ the exponent either has a fractional part or is infinity. Signals
+ FlagInvalid and returns not-a-number (NaN) if the parameter <code>ctx</code> is null or the precision is unlimited (the context's Precision
+ property is 0), and the exponent has a fractional part.
 
-### Min
-    public static EDecimal Min(EDecimal first, EDecimal second, EContext ctx)
-Gets the lesser value between two decimal numbers.
+### Pow
+    public EDecimal Pow(int exponentSmall, EContext ctx)
+Raises this object&#x27;s value to the given exponent.
 
 **Parameters:**
 
-* <code>first</code> - The first value to compare.
-
-* <code>second</code> - The second value to compare.
+* <code>exponentSmall</code> - The exponent to raise this object's value to.
 
 * <code>ctx</code> - A precision context to control precision, rounding, and exponent
  range of the result. If HasFlags of the context is true, will also
@@ -1746,198 +2073,30 @@ Gets the lesser value between two decimal numbers.
 
 **Returns:**
 
-* The smaller value of the two objects.
+* This^exponent. Signals the flag FlagInvalid and returns NaN if this
+ object and exponent are both 0.
 
-### MaxMagnitude
-    public static EDecimal MaxMagnitude(EDecimal first, EDecimal second, EContext ctx)
-Gets the greater value between two values, ignoring their signs. If the
- absolute values are equal, has the same effect as Max.
-
-**Parameters:**
-
-* <code>first</code> - The first value to compare.
-
-* <code>second</code> - The second value to compare.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- precision is unlimited and rounding isn't needed.
-
-**Returns:**
-
-* An arbitrary-precision decimal number.
-
-### MinMagnitude
-    public static EDecimal MinMagnitude(EDecimal first, EDecimal second, EContext ctx)
-Gets the lesser value between two values, ignoring their signs. If the
- absolute values are equal, has the same effect as Min.
+### Pow
+    public EDecimal Pow(int exponentSmall)
+Raises this object&#x27;s value to the given exponent.
 
 **Parameters:**
 
-* <code>first</code> - The first value to compare.
-
-* <code>second</code> - The second value to compare.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- precision is unlimited and rounding isn't needed.
+* <code>exponentSmall</code> - The exponent to raise this object's value to.
 
 **Returns:**
 
-* An arbitrary-precision decimal number.
+* This^exponent. Returns not-a-number (NaN) if this object and
+ exponent are both 0.
 
-### Max
-    public static EDecimal Max(EDecimal first, EDecimal second)
-Gets the greater value between two decimal numbers.
-
-**Parameters:**
-
-* <code>first</code> - An arbitrary-precision decimal number.
-
-* <code>second</code> - Another arbitrary-precision decimal number.
+### Precision
+    public EInteger Precision()
+Finds the number of digits in this number's mantissa. Returns 1 if this
+ value is 0, and 0 if this value is infinity or NaN.
 
 **Returns:**
 
-* The larger value of the two objects.
-
-### Min
-    public static EDecimal Min(EDecimal first, EDecimal second)
-Gets the lesser value between two decimal numbers.
-
-**Parameters:**
-
-* <code>first</code> - The first value to compare.
-
-* <code>second</code> - The second value to compare.
-
-**Returns:**
-
-* The smaller value of the two objects.
-
-### MaxMagnitude
-    public static EDecimal MaxMagnitude(EDecimal first, EDecimal second)
-Gets the greater value between two values, ignoring their signs. If the
- absolute values are equal, has the same effect as Max.
-
-**Parameters:**
-
-* <code>first</code> - The first value to compare.
-
-* <code>second</code> - The second value to compare.
-
-**Returns:**
-
-* An arbitrary-precision decimal number.
-
-### MinMagnitude
-    public static EDecimal MinMagnitude(EDecimal first, EDecimal second)
-Gets the lesser value between two values, ignoring their signs. If the
- absolute values are equal, has the same effect as Min.
-
-**Parameters:**
-
-* <code>first</code> - The first value to compare.
-
-* <code>second</code> - The second value to compare.
-
-**Returns:**
-
-* An arbitrary-precision decimal number.
-
-### compareTo
-    public int compareTo(EDecimal other)
-Compares the mathematical values of this object and another object,
- accepting NaN values. <p>This method is not consistent with the
- Equals method because two different numbers with the same
- mathematical value, but different exponents, will compare as
- equal.</p> <p>In this method, negative zero and positive zero are
- considered equal.</p> <p>If this object or the other object is a
- quiet NaN or signaling NaN, this method will not trigger an error.
- Instead, NaN will compare greater than any other number, including
- infinity. Two different NaN values will be considered equal.</p>
-
-**Specified by:**
-
-* <code>compareTo</code>&nbsp;in interface&nbsp;<code>Comparable&lt;EDecimal&gt;</code>
-
-**Parameters:**
-
-* <code>other</code> - An arbitrary-precision decimal number.
-
-**Returns:**
-
-* Less than 0 if this object's value is less than the other value, or
- greater than 0 if this object's value is greater than the other value
- or if <code>other</code> is null, or 0 if both values are equal.
-
-### CompareToWithContext
-    public EDecimal CompareToWithContext(EDecimal other, EContext ctx)
-Compares the mathematical values of this object and another object. <p>In
- this method, negative zero and positive zero are considered
- equal.</p> <p>If this object or the other object is a quiet NaN or
- signaling NaN, this method returns a quiet NaN, and will signal a
- FlagInvalid flag if either is a signaling NaN.</p>
-
-**Parameters:**
-
-* <code>other</code> - An arbitrary-precision decimal number.
-
-* <code>ctx</code> - A precision context. The precision, rounding, and exponent range
- are ignored. If HasFlags of the context is true, will store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null.
-
-**Returns:**
-
-* Quiet NaN if this object or the other object is NaN, or 0 if both
- objects have the same value, or -1 if this object is less than the
- other value, or 1 if this object is greater.
-
-### CompareToSignal
-    public EDecimal CompareToSignal(EDecimal other, EContext ctx)
-Compares the mathematical values of this object and another object, treating
- quiet NaN as signaling. <p>In this method, negative zero and positive
- zero are considered equal.</p> <p>If this object or the other object
- is a quiet NaN or signaling NaN, this method will return a quiet NaN
- and will signal a FlagInvalid flag.</p>
-
-**Parameters:**
-
-* <code>other</code> - An arbitrary-precision decimal number.
-
-* <code>ctx</code> - A precision context. The precision, rounding, and exponent range
- are ignored. If HasFlags of the context is true, will store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null.
-
-**Returns:**
-
-* Quiet NaN if this object or the other object is NaN, or 0 if both
- objects have the same value, or -1 if this object is less than the
- other value, or 1 if this object is greater.
-
-### Add
-    public EDecimal Add(EDecimal otherValue, EContext ctx)
-Finds the sum of this object and another object. The result&#x27;s exponent
- is set to the lower of the exponents of the two operands.
-
-**Parameters:**
-
-* <code>otherValue</code> - The number to add to.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- precision is unlimited and no rounding is needed.
-
-**Returns:**
-
-* The sum of thisValue and the other object.
+* An arbitrary-precision integer.
 
 ### Quantize
     public EDecimal Quantize(EInteger desiredExponent, EContext ctx)
@@ -2094,6 +2253,306 @@ Returns a decimal number with the same value as this object but with the
  the precision context defines an exponent range and the given
  exponent is outside that range.
 
+### Reduce
+    public EDecimal Reduce(EContext ctx)
+Removes trailing zeros from this object&#x27;s mantissa. For example, 1.00
+ becomes 1. <p>If this object's value is 0, changes the exponent to
+ 0.</p>
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and rounding isn't needed.
+
+**Returns:**
+
+* This value with trailing zeros removed. Note that if the result has
+ a very high exponent and the context says to clamp high exponents,
+ there may still be some trailing zeros in the mantissa.
+
+### Remainder
+    public EDecimal Remainder(EDecimal divisor, EContext ctx)
+Finds the remainder that results when dividing two arbitrary-precision
+ decimal numbers.
+
+**Parameters:**
+
+* <code>divisor</code> - The number to divide by.
+
+* <code>ctx</code> - A precision context object to control the precision, rounding,
+ and exponent range of the result. This context will be used both in
+ the division portion and in the remainder portion of the remainder
+ calculation. If HasFlags of the context is true, will also store the
+ flags resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case the precision is
+ unlimited and no additional rounding (other than the rounding from
+ integer division) is needed.
+
+**Returns:**
+
+* The remainder of the two objects. Signals FlagInvalid and returns
+ not-a-number (NaN) if the divisor is 0, or if the result doesn't fit
+ the given precision.
+
+### RemainderNaturalScale
+    public EDecimal RemainderNaturalScale(EDecimal divisor)
+Calculates the remainder of a number by the formula "this" - (("this" /
+ "divisor") * "divisor").
+
+**Parameters:**
+
+* <code>divisor</code> - The number to divide by.
+
+**Returns:**
+
+* An arbitrary-precision decimal number.
+
+### RemainderNaturalScale
+    public EDecimal RemainderNaturalScale(EDecimal divisor, EContext ctx)
+Calculates the remainder of a number by the formula "this" - (("this" /
+ "divisor") * "divisor").
+
+**Parameters:**
+
+* <code>divisor</code> - The number to divide by.
+
+* <code>ctx</code> - A precision context object to control the precision, rounding,
+ and exponent range of the result. This context will be used only in
+ the division portion of the remainder calculation; as a result, it's
+ possible for the return value to have a higher precision than given
+ in this context. Flags will be set on the given context only if the
+ context's HasFlags is true and the integer part of the division
+ result doesn't fit the precision and exponent range without rounding.
+ Can be null, in which the precision is unlimited and no additional
+ rounding, other than the rounding down to an integer after division,
+ is needed.
+
+**Returns:**
+
+* An arbitrary-precision decimal number.
+
+### RemainderNear
+    public EDecimal RemainderNear(EDecimal divisor, EContext ctx)
+Finds the distance to the closest multiple of the given divisor, based on
+ the result of dividing this object&#x27;s value by another
+ object&#x27;s value. <ul> <li>If this and the other object divide
+ evenly, the result is 0.</li> <li>If the remainder's absolute value
+ is less than half of the divisor's absolute value, the result has the
+ same sign as this object and will be the distance to the closest
+ multiple.</li> <li>If the remainder's absolute value is more than
+ half of the divisor' s absolute value, the result has the opposite
+ sign of this object and will be the distance to the closest
+ multiple.</li> <li>If the remainder's absolute value is exactly half
+ of the divisor's absolute value, the result has the opposite sign of
+ this object if the quotient, rounded down, is odd, and has the same
+ sign as this object if the quotient, rounded down, is even, and the
+ result's absolute value is half of the divisor's absolute
+ value.</li></ul> This function is also known as the "IEEE Remainder"
+ function.
+
+**Parameters:**
+
+* <code>divisor</code> - The number to divide by.
+
+* <code>ctx</code> - A precision context object to control the precision. The rounding
+ and exponent range settings of this context are ignored (the rounding
+ mode is always treated as HalfEven). If HasFlags of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in
+ which the precision is unlimited.
+
+**Returns:**
+
+* The distance of the closest multiple. Signals FlagInvalid and
+ returns not-a-number (NaN) if the divisor is 0, or either the result
+ of integer division (the quotient) or the remainder wouldn't fit the
+ given precision.
+
+### RoundToExponent
+    public EDecimal RoundToExponent(EInteger exponent, EContext ctx)
+Returns a decimal number with the same value as this object but rounded to a
+ new exponent if necessary.
+
+**Parameters:**
+
+* <code>exponent</code> - The minimum exponent the result can have. This is the
+ maximum number of fractional digits in the result, expressed as a
+ negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ default rounding mode is HalfEven.
+
+**Returns:**
+
+* A decimal number rounded to the closest value representable in the
+ given precision. If the result can't fit the precision, additional
+ digits are discarded to make it fit. Signals FlagInvalid and returns
+ not-a-number (NaN) if the precision context defines an exponent
+ range, the new exponent must be changed to the given exponent when
+ rounding, and the given exponent is outside of the valid range of the
+ precision context.
+
+### RoundToExponent
+    public EDecimal RoundToExponent(EInteger exponent)
+Not documented yet.
+
+**Parameters:**
+
+* <code>exponent</code> - Not documented yet.
+
+**Returns:**
+
+* An EDecimal object.
+
+### RoundToExponent
+    public EDecimal RoundToExponent(EInteger exponent, ERounding rounding)
+Not documented yet.
+
+**Parameters:**
+
+* <code>exponent</code> - Not documented yet.
+
+* <code>rounding</code> - An ERounding object.
+
+**Returns:**
+
+* An EDecimal object.
+
+### RoundToExponent
+    public EDecimal RoundToExponent(int exponentSmall)
+Not documented yet.
+
+**Parameters:**
+
+* <code>exponentSmall</code> - Not documented yet.
+
+**Returns:**
+
+* An EDecimal object.
+
+### RoundToExponent
+    public EDecimal RoundToExponent(int exponentSmall, EContext ctx)
+Returns a decimal number with the same value as this object but rounded to a
+ new exponent if necessary.
+
+**Parameters:**
+
+* <code>exponentSmall</code> - The minimum exponent the result can have. This is the
+ maximum number of fractional digits in the result, expressed as a
+ negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ default rounding mode is HalfEven.
+
+**Returns:**
+
+* A decimal number rounded to the closest value representable in the
+ given precision. If the result can't fit the precision, additional
+ digits are discarded to make it fit. Signals FlagInvalid and returns
+ not-a-number (NaN) if the precision context defines an exponent
+ range, the new exponent must be changed to the given exponent when
+ rounding, and the given exponent is outside of the valid range of the
+ precision context.
+
+### RoundToExponent
+    public EDecimal RoundToExponent(int exponentSmall, ERounding rounding)
+Returns a decimal number with the same value as this object but rounded to a
+ new exponent if necessary.
+
+**Parameters:**
+
+* <code>exponentSmall</code> - The minimum exponent the result can have. This is the
+ maximum number of fractional digits in the result, expressed as a
+ negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
+
+* <code>rounding</code> - The desired mode to use to round the given number to the
+ given exponent.
+
+**Returns:**
+
+* A decimal number rounded to the given negative number of decimal
+ places.
+
+### RoundToExponentExact
+    public EDecimal RoundToExponentExact(EInteger exponent, EContext ctx)
+Returns a decimal number with the same value as this object but rounded to
+ the given exponent, and signals an invalid operation if the result
+ would be inexact.
+
+**Parameters:**
+
+* <code>exponent</code> - The minimum exponent the result can have. This is the
+ maximum number of fractional digits in the result, expressed as a
+ negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ default rounding mode is HalfEven.
+
+**Returns:**
+
+* A decimal number rounded to the closest value representable in the
+ given precision. Signals FlagInvalid and returns not-a-number (NaN)
+ if the result can't fit the given precision without rounding. Signals
+ FlagInvalid and returns not-a-number (NaN) if the precision context
+ defines an exponent range, the new exponent must be changed to the
+ given exponent when rounding, and the given exponent is outside of
+ the valid range of the precision context.
+
+### RoundToExponentExact
+    public EDecimal RoundToExponentExact(int exponentSmall, EContext ctx)
+Returns a decimal number with the same value as this object but rounded to
+ an integer, and signals an invalid operation if the result would be
+ inexact.
+
+**Parameters:**
+
+* <code>exponentSmall</code> - The minimum exponent the result can have. This is the
+ maximum number of fractional digits in the result, expressed as a
+ negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ default rounding mode is HalfEven.
+
+**Returns:**
+
+* A decimal number rounded to the closest value representable in the
+ given precision. Signals FlagInvalid and returns not-a-number (NaN)
+ if the result can't fit the given precision without rounding. Signals
+ FlagInvalid and returns not-a-number (NaN) if the precision context
+ defines an exponent range, the new exponent must be changed to the
+ given exponent when rounding, and the given exponent is outside of
+ the valid range of the precision context.
+
 ### RoundToIntegralExact
     public EDecimal RoundToIntegralExact(EContext ctx)
 Returns a decimal number with the same value as this object but rounded to
@@ -2142,259 +2601,6 @@ Returns a decimal number with the same value as this object but rounded to
  range, the new exponent must be changed to 0 when rounding, and 0 is
  outside of the valid range of the precision context.
 
-### RoundToExponentExact
-    public EDecimal RoundToExponentExact(EInteger exponent, EContext ctx)
-Returns a decimal number with the same value as this object but rounded to
- the given exponent, and signals an invalid operation if the result
- would be inexact.
-
-**Parameters:**
-
-* <code>exponent</code> - The minimum exponent the result can have. This is the
- maximum number of fractional digits in the result, expressed as a
- negative number. Can also be positive, which eliminates lower-order
- places from the number. For example, -3 means round to the thousandth
- (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
- value of 0 rounds the number to an integer.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- default rounding mode is HalfEven.
-
-**Returns:**
-
-* A decimal number rounded to the closest value representable in the
- given precision. Signals FlagInvalid and returns not-a-number (NaN)
- if the result can't fit the given precision without rounding. Signals
- FlagInvalid and returns not-a-number (NaN) if the precision context
- defines an exponent range, the new exponent must be changed to the
- given exponent when rounding, and the given exponent is outside of
- the valid range of the precision context.
-
-### RoundToExponent
-    public EDecimal RoundToExponent(EInteger exponent, EContext ctx)
-Returns a decimal number with the same value as this object but rounded to a
- new exponent if necessary.
-
-**Parameters:**
-
-* <code>exponent</code> - The minimum exponent the result can have. This is the
- maximum number of fractional digits in the result, expressed as a
- negative number. Can also be positive, which eliminates lower-order
- places from the number. For example, -3 means round to the thousandth
- (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
- value of 0 rounds the number to an integer.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- default rounding mode is HalfEven.
-
-**Returns:**
-
-* A decimal number rounded to the closest value representable in the
- given precision. If the result can't fit the precision, additional
- digits are discarded to make it fit. Signals FlagInvalid and returns
- not-a-number (NaN) if the precision context defines an exponent
- range, the new exponent must be changed to the given exponent when
- rounding, and the given exponent is outside of the valid range of the
- precision context.
-
-### RoundToExponent
-    public EDecimal RoundToExponent(EInteger exponent)
-Not documented yet.
-
-**Parameters:**
-
-* <code>exponent</code> - Not documented yet.
-
-**Returns:**
-
-* An EDecimal object.
-
-### RoundToExponent
-    public EDecimal RoundToExponent(int exponentSmall)
-Not documented yet.
-
-**Parameters:**
-
-* <code>exponentSmall</code> - Not documented yet.
-
-**Returns:**
-
-* An EDecimal object.
-
-### RoundToExponentExact
-    public EDecimal RoundToExponentExact(int exponentSmall, EContext ctx)
-Returns a decimal number with the same value as this object but rounded to
- an integer, and signals an invalid operation if the result would be
- inexact.
-
-**Parameters:**
-
-* <code>exponentSmall</code> - The minimum exponent the result can have. This is the
- maximum number of fractional digits in the result, expressed as a
- negative number. Can also be positive, which eliminates lower-order
- places from the number. For example, -3 means round to the thousandth
- (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
- value of 0 rounds the number to an integer.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- default rounding mode is HalfEven.
-
-**Returns:**
-
-* A decimal number rounded to the closest value representable in the
- given precision. Signals FlagInvalid and returns not-a-number (NaN)
- if the result can't fit the given precision without rounding. Signals
- FlagInvalid and returns not-a-number (NaN) if the precision context
- defines an exponent range, the new exponent must be changed to the
- given exponent when rounding, and the given exponent is outside of
- the valid range of the precision context.
-
-### RoundToExponent
-    public EDecimal RoundToExponent(int exponentSmall, EContext ctx)
-Returns a decimal number with the same value as this object but rounded to a
- new exponent if necessary.
-
-**Parameters:**
-
-* <code>exponentSmall</code> - The minimum exponent the result can have. This is the
- maximum number of fractional digits in the result, expressed as a
- negative number. Can also be positive, which eliminates lower-order
- places from the number. For example, -3 means round to the thousandth
- (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
- value of 0 rounds the number to an integer.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- default rounding mode is HalfEven.
-
-**Returns:**
-
-* A decimal number rounded to the closest value representable in the
- given precision. If the result can't fit the precision, additional
- digits are discarded to make it fit. Signals FlagInvalid and returns
- not-a-number (NaN) if the precision context defines an exponent
- range, the new exponent must be changed to the given exponent when
- rounding, and the given exponent is outside of the valid range of the
- precision context.
-
-### RoundToExponentExact
-    public EDecimal RoundToExponentExact(EInteger exponent, ERounding rounding)
-Not documented yet.
-
-**Parameters:**
-
-* <code>exponent</code> - Not documented yet.
-
-* <code>rounding</code> - Not documented yet.
-
-**Returns:**
-
-* An EDecimal object.
-
-### RoundToExponent
-    public EDecimal RoundToExponent(int exponentSmall, ERounding rounding)
-Returns a decimal number with the same value as this object but rounded to a
- new exponent if necessary.
-
-**Parameters:**
-
-* <code>exponentSmall</code> - The minimum exponent the result can have. This is the
- maximum number of fractional digits in the result, expressed as a
- negative number. Can also be positive, which eliminates lower-order
- places from the number. For example, -3 means round to the thousandth
- (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
- value of 0 rounds the number to an integer.
-
-* <code>rounding</code> - The desired mode to use to round the given number to the
- given exponent.
-
-**Returns:**
-
-* A decimal number rounded to the given negative number of decimal
- places.
-
-### Multiply
-    public EDecimal Multiply(EDecimal op, EContext ctx)
-Multiplies two decimal numbers. The resulting scale will be the sum of the
- scales of the two decimal numbers. The result&#x27;s sign is positive
- if both operands have the same sign, and negative if they have
- different signs.
-
-**Parameters:**
-
-* <code>op</code> - Another decimal number.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- precision is unlimited and rounding isn't needed.
-
-**Returns:**
-
-* The product of the two decimal numbers.
-
-### MultiplyAndAdd
-    public EDecimal MultiplyAndAdd(EDecimal op, EDecimal augend, EContext ctx)
-Multiplies by one value, and then adds another value.
-
-**Parameters:**
-
-* <code>op</code> - The value to multiply.
-
-* <code>augend</code> - The value to add.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- precision is unlimited and rounding isn't needed. If the precision
- doesn't indicate a simplified arithmetic, rounding and
- precision/exponent adjustment is done only once, namely, after
- multiplying and adding.
-
-**Returns:**
-
-* The result thisValue * multiplicand + augend.
-
-### MultiplyAndSubtract
-    public EDecimal MultiplyAndSubtract(EDecimal op, EDecimal subtrahend, EContext ctx)
-Multiplies by one value, and then subtracts another value.
-
-**Parameters:**
-
-* <code>op</code> - The value to multiply.
-
-* <code>subtrahend</code> - The value to subtract.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- precision is unlimited and rounding isn't needed. If the precision
- doesn't indicate a simplified arithmetic, rounding and
- precision/exponent adjustment is done only once, namely, after
- multiplying and subtracting.
-
-**Returns:**
-
-* The result thisValue * multiplicand - subtrahend.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>op</code> or <code>subtrahend</code> is null.
-
 ### RoundToPrecision
     public EDecimal RoundToPrecision(EContext ctx)
 Rounds this object&#x27;s value to a given precision, using the given
@@ -2413,322 +2619,6 @@ Rounds this object&#x27;s value to a given precision, using the given
 * The closest value to this object's value, rounded to the specified
  precision. Returns the same value as this object if <code>ctx</code> is
  null or the precision and exponent range are unlimited.
-
-### Plus
-    public EDecimal Plus(EContext ctx)
-Rounds this object&#x27;s value to a given precision, using the given
- rounding mode and range of exponent, and also converts negative zero
- to positive zero.
-
-**Parameters:**
-
-* <code>ctx</code> - A context for controlling the precision, rounding mode, and
- exponent range. Can be null, in which case the precision is unlimited
- and rounding isn't needed.
-
-**Returns:**
-
-* The closest value to this object's value, rounded to the specified
- precision. Returns the same value as this object if <code>ctx</code> is
- null or the precision and exponent range are unlimited.
-
-### SquareRoot
-    public EDecimal SquareRoot(EContext ctx)
-Finds the square root of this object&#x27;s value.
-
-**Parameters:**
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). <i>This parameter cannot be
- null, as the square root function's results are generally not exact
- for many inputs.</i> (Unlike in the General Decimal Arithmetic
- Specification, any rounding mode is allowed.)
-
-**Returns:**
-
-* The square root. Signals the flag FlagInvalid and returns NaN if
- this object is less than 0 (the square root would be a complex
- number, but the return value is still NaN). Signals FlagInvalid and
- returns not-a-number (NaN) if the parameter <code>ctx</code> is null or
- the precision is unlimited (the context's Precision property is 0).
-
-### Exp
-    public EDecimal Exp(EContext ctx)
-Finds e (the base of natural logarithms) raised to the power of this
- object&#x27;s value.
-
-**Parameters:**
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). <i>This parameter cannot be
- null, as the exponential function's results are generally not
- exact.</i> (Unlike in the General Decimal Arithmetic Specification,
- any rounding mode is allowed.)
-
-**Returns:**
-
-* Exponential of this object. If this object's value is 1, returns an
- approximation to " e" within the given precision. Signals FlagInvalid
- and returns not-a-number (NaN) if the parameter <code>ctx</code> is null
- or the precision is unlimited (the context's Precision property is
- 0).
-
-### Log
-    public EDecimal Log(EContext ctx)
-Finds the natural logarithm of this object, that is, the power (exponent)
- that e (the base of natural logarithms) must be raised to in order to
- equal this object&#x27;s value.
-
-**Parameters:**
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). <i>This parameter cannot be
- null, as the ln function's results are generally not exact.</i>
- (Unlike in the General Decimal Arithmetic Specification, any rounding
- mode is allowed.)
-
-**Returns:**
-
-* Ln(this object). Signals the flag FlagInvalid and returns NaN if
- this object is less than 0 (the result would be a complex number with
- a real part equal to Ln of this object's absolute value and an
- imaginary part equal to pi, but the return value is still NaN.).
- Signals FlagInvalid and returns not-a-number (NaN) if the parameter
- <code>ctx</code> is null or the precision is unlimited (the context's
- Precision property is 0). Signals no flags and returns negative
- infinity if this object's value is 0.
-
-### Log10
-    public EDecimal Log10(EContext ctx)
-Finds the base-10 logarithm of this object, that is, the power (exponent)
- that the number 10 must be raised to in order to equal this
- object&#x27;s value.
-
-**Parameters:**
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). <i>This parameter cannot be
- null, as the ln function's results are generally not exact.</i>
- (Unlike in the General Decimal Arithmetic Specification, any rounding
- mode is allowed.)
-
-**Returns:**
-
-* Ln(this object)/Ln(10). Signals the flag FlagInvalid and returns
- not-a-number (NaN) if this object is less than 0. Signals FlagInvalid
- and returns not-a-number (NaN) if the parameter <code>ctx</code> is null
- or the precision is unlimited (the context's Precision property is
- 0).
-
-### Pow
-    public EDecimal Pow(EDecimal exponent, EContext ctx)
-Raises this object&#x27;s value to the given exponent.
-
-**Parameters:**
-
-* <code>exponent</code> - An arbitrary-precision decimal number expressing the
- exponent to raise this object's value to.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- precision is unlimited and rounding isn't needed.
-
-**Returns:**
-
-* This^exponent. Signals the flag FlagInvalid and returns NaN if this
- object and exponent are both 0; or if this value is less than 0 and
- the exponent either has a fractional part or is infinity. Signals
- FlagInvalid and returns not-a-number (NaN) if the parameter <code>ctx</code> is null or the precision is unlimited (the context's Precision
- property is 0), and the exponent has a fractional part.
-
-### Pow
-    public EDecimal Pow(int exponentSmall, EContext ctx)
-Raises this object&#x27;s value to the given exponent.
-
-**Parameters:**
-
-* <code>exponentSmall</code> - The exponent to raise this object's value to.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- precision is unlimited and rounding isn't needed.
-
-**Returns:**
-
-* This^exponent. Signals the flag FlagInvalid and returns NaN if this
- object and exponent are both 0.
-
-### Pow
-    public EDecimal Pow(int exponentSmall)
-Raises this object&#x27;s value to the given exponent.
-
-**Parameters:**
-
-* <code>exponentSmall</code> - The exponent to raise this object's value to.
-
-**Returns:**
-
-* This^exponent. Returns not-a-number (NaN) if this object and
- exponent are both 0.
-
-### PI
-    public static EDecimal PI(EContext ctx)
-Finds the constant &#x3c0;.
-
-**Parameters:**
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). <i>This parameter cannot be
- null, as &#x3c0; can never be represented exactly.</i>
-
-**Returns:**
-
-* π rounded to the given precision. Signals FlagInvalid and returns
- not-a-number (NaN) if the parameter <code>ctx</code> is null or the
- precision is unlimited (the context's Precision property is 0).
-
-### MovePointLeft
-    public EDecimal MovePointLeft(int places)
-Returns a number similar to this number but with the decimal point moved to
- the left.
-
-**Parameters:**
-
-* <code>places</code> - The number of decimal places to move to the left.
-
-**Returns:**
-
-* An arbitrary-precision decimal number.
-
-### MovePointLeft
-    public EDecimal MovePointLeft(int places, EContext ctx)
-Returns a number similar to this number but with the decimal point moved to
- the left.
-
-**Parameters:**
-
-* <code>places</code> - The number of decimal places to move to the left.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- precision is unlimited and rounding isn't needed.
-
-**Returns:**
-
-* An arbitrary-precision decimal number.
-
-### MovePointLeft
-    public EDecimal MovePointLeft(EInteger bigPlaces)
-Returns a number similar to this number but with the decimal point moved to
- the left.
-
-**Parameters:**
-
-* <code>bigPlaces</code> - The number of decimal places to move to the left.
-
-**Returns:**
-
-* An arbitrary-precision decimal number.
-
-### MovePointLeft
-    public EDecimal MovePointLeft(EInteger bigPlaces, EContext ctx)
-Returns a number similar to this number but with the decimal point moved to
- the left.
-
-**Parameters:**
-
-* <code>bigPlaces</code> - The number of decimal places to move to the left.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- precision is unlimited and rounding isn't needed.
-
-**Returns:**
-
-* An arbitrary-precision decimal number.
-
-### MovePointRight
-    public EDecimal MovePointRight(int places)
-Returns a number similar to this number but with the decimal point moved to
- the right.
-
-**Parameters:**
-
-* <code>places</code> - The number of decimal places to move to the right.
-
-**Returns:**
-
-* An arbitrary-precision decimal number.
-
-### MovePointRight
-    public EDecimal MovePointRight(int places, EContext ctx)
-Returns a number similar to this number but with the decimal point moved to
- the right.
-
-**Parameters:**
-
-* <code>places</code> - The number of decimal places to move to the right.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- precision is unlimited and rounding isn't needed.
-
-**Returns:**
-
-* An arbitrary-precision decimal number.
-
-### MovePointRight
-    public EDecimal MovePointRight(EInteger bigPlaces)
-Returns a number similar to this number but with the decimal point moved to
- the right.
-
-**Parameters:**
-
-* <code>bigPlaces</code> - The number of decimal places to move to the right.
-
-**Returns:**
-
-* An arbitrary-precision decimal number.
-
-### MovePointRight
-    public EDecimal MovePointRight(EInteger bigPlaces, EContext ctx)
-Returns a number similar to this number but with the decimal point moved to
- the right.
-
-**Parameters:**
-
-* <code>bigPlaces</code> - The number of decimal places to move to the right.
-
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- precision is unlimited and rounding isn't needed.
-
-**Returns:**
-
-* A number whose scale is increased by <code>bigPlaces</code>, but not to
- more than 0.
 
 ### ScaleByPowerOfTen
     public EDecimal ScaleByPowerOfTen(int places)
@@ -2790,14 +2680,195 @@ Returns a number similar to this number but with its scale adjusted.
 
 * A number whose scale is increased by <code>bigPlaces</code>.
 
-### Precision
-    public EInteger Precision()
-Finds the number of digits in this number's mantissa. Returns 1 if this
- value is 0, and 0 if this value is infinity or NaN.
+### SquareRoot
+    public EDecimal SquareRoot(EContext ctx)
+Finds the square root of this object&#x27;s value.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the square root function's results are generally not exact
+ for many inputs.</i> (Unlike in the General Decimal Arithmetic
+ Specification, any rounding mode is allowed.)
+
+**Returns:**
+
+* The square root. Signals the flag FlagInvalid and returns NaN if
+ this object is less than 0 (the square root would be a complex
+ number, but the return value is still NaN). Signals FlagInvalid and
+ returns not-a-number (NaN) if the parameter <code>ctx</code> is null or
+ the precision is unlimited (the context's Precision property is 0).
+
+### Subtract
+    public EDecimal Subtract(EDecimal otherValue)
+Subtracts an arbitrary-precision decimal number from this instance and
+ returns the result.
+
+**Parameters:**
+
+* <code>otherValue</code> - The number to subtract from this instance's value.
+
+**Returns:**
+
+* The difference of the two objects.
+
+### Subtract
+    public EDecimal Subtract(EDecimal otherValue, EContext ctx)
+Subtracts an arbitrary-precision decimal number from this instance.
+
+**Parameters:**
+
+* <code>otherValue</code> - The number to subtract from this instance's value.
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and no rounding is needed.
+
+**Returns:**
+
+* The difference of the two objects.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
+
+### ToDouble
+    public double ToDouble()
+Converts this value to a 64-bit floating-point number. The half-even
+ rounding mode is used. <p>If this value is a NaN, sets the high bit
+ of the 64-bit floating point number's mantissa for a quiet NaN, and
+ clears it for a signaling NaN. Then the next highest bit of the
+ mantissa is cleared for a quiet NaN, and set for a signaling NaN.
+ Then the other bits of the mantissa are set to the lowest bits of
+ this object's unsigned mantissa.</p>
+
+**Returns:**
+
+* The closest 64-bit floating-point number to this value. The return
+ value can be positive infinity or negative infinity if this value
+ exceeds the range of a 64-bit floating point number.
+
+### ToEInteger
+    public EInteger ToEInteger()
+Converts this value to an arbitrary-precision integer. Any fractional part
+ in this value will be discarded when converting to an
+ arbitrary-precision integer.
 
 **Returns:**
 
 * An arbitrary-precision integer.
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+
+### ToEIntegerExact
+    public EInteger ToEIntegerExact()
+Converts this value to an arbitrary-precision integer, checking whether the
+ fractional part of the integer would be lost.
+
+**Returns:**
+
+* An arbitrary-precision integer.
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+
+* <code>ArithmeticException</code> - This object's value is not an exact integer.
+
+### ToEngineeringString
+    public String ToEngineeringString()
+Same as toString(), except that when an exponent is used it will be a
+ multiple of 3.
+
+**Returns:**
+
+* A text string.
+
+### ToExtendedFloat
+    public EFloat ToExtendedFloat()
+Creates a binary floating-point number from this object&#x27;s value. Note
+ that if the binary floating-point number contains a negative
+ exponent, the resulting value might not be exact. However, the
+ resulting binary float will contain enough precision to accurately
+ convert it to a 32-bit or 64-bit floating point number (float or
+ double).
+
+**Returns:**
+
+* An arbitrary-precision binary float.
+
+### ToInt32Checked
+    public int ToInt32Checked()
+
+**Returns:**
+
+* A 32-bit signed integer.
+
+### ToInt32Unchecked
+    public int ToInt32Unchecked()
+
+**Returns:**
+
+* A 32-bit signed integer.
+
+### ToInt64Checked
+    public long ToInt64Checked()
+
+**Returns:**
+
+* A 64-bit signed integer.
+
+### ToInt64Unchecked
+    public long ToInt64Unchecked()
+
+**Returns:**
+
+* A 64-bit signed integer.
+
+### ToPlainString
+    public String ToPlainString()
+Converts this value to a string, but without using exponential notation.
+
+**Returns:**
+
+* A text string.
+
+### ToSingle
+    public float ToSingle()
+Converts this value to a 32-bit floating-point number. The half-even
+ rounding mode is used. <p>If this value is a NaN, sets the high bit
+ of the 32-bit floating point number's mantissa for a quiet NaN, and
+ clears it for a signaling NaN. Then the next highest bit of the
+ mantissa is cleared for a quiet NaN, and set for a signaling NaN.
+ Then the other bits of the mantissa are set to the lowest bits of
+ this object's unsigned mantissa.</p>
+
+**Returns:**
+
+* The closest 32-bit floating-point number to this value. The return
+ value can be positive infinity or negative infinity if this value
+ exceeds the range of a 32-bit floating point number.
+
+### toString
+    public String toString()
+Converts this value to a string. Returns a value compatible with this
+ class's FromString method.
+
+**Overrides:**
+
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+
+**Returns:**
+
+* A string representation of this object.
 
 ### Ulp
     public EDecimal Ulp()
@@ -2808,42 +2879,3 @@ Returns the unit in the last place. The mantissa will be 1 and the exponent
 **Returns:**
 
 * An arbitrary-precision decimal number.
-
-### DivideAndRemainderNaturalScale
-    public EDecimal[] DivideAndRemainderNaturalScale(EDecimal divisor)
-Calculates the quotient and remainder using the DivideToIntegerNaturalScale
- and the formula in RemainderNaturalScale.
-
-**Parameters:**
-
-* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
-
-**Returns:**
-
-* A 2 element array consisting of the quotient and remainder in that
- order.
-
-### DivideAndRemainderNaturalScale
-    public EDecimal[] DivideAndRemainderNaturalScale(EDecimal divisor, EContext ctx)
-Calculates the quotient and remainder using the DivideToIntegerNaturalScale
- and the formula in RemainderNaturalScale.
-
-**Parameters:**
-
-* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
-
-* <code>ctx</code> - A precision context object to control the precision, rounding,
- and exponent range of the result. This context will be used only in
- the division portion of the remainder calculation; as a result, it's
- possible for the remainder to have a higher precision than given in
- this context. Flags will be set on the given context only if the
- context's HasFlags is true and the integer part of the division
- result doesn't fit the precision and exponent range without rounding.
- Can be null, in which the precision is unlimited and no additional
- rounding, other than the rounding down to an integer after division,
- is needed.
-
-**Returns:**
-
-* A 2 element array consisting of the quotient and remainder in that
- order.
