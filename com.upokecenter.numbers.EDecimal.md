@@ -160,7 +160,6 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  and the formula in RemainderNaturalScale.
 * `EDecimal DivideToExponent(EDecimal divisor,
                 EInteger exponent)`<br>
- Not documented yet.
 * `EDecimal DivideToExponent(EDecimal divisor,
                 EInteger exponent,
                 EContext ctx)`<br>
@@ -172,8 +171,16 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
 * `EDecimal DivideToExponent(EDecimal divisor,
-                long exponentSmall)`<br>
+                int desiredExponentInt)`<br>
  Not documented yet.
+* `EDecimal DivideToExponent(EDecimal divisor,
+                int desiredExponentInt,
+                EContext ctx)`<br>
+* `EDecimal DivideToExponent(EDecimal divisor,
+                int desiredExponentInt,
+                ERounding rounding)`<br>
+* `EDecimal DivideToExponent(EDecimal divisor,
+                long desiredExponentSmall)`<br>
 * `EDecimal DivideToExponent(EDecimal divisor,
                 long desiredExponentSmall,
                 EContext ctx)`<br>
@@ -383,10 +390,10 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
 * `EDecimal Quantize(EInteger desiredExponent,
         EContext ctx)`<br>
  Returns a decimal number with the same value but a new exponent.
-* `EDecimal Quantize(int desiredExponentSmall,
+* `EDecimal Quantize(int desiredExponentInt,
         EContext ctx)`<br>
  Returns a decimal number with the same value but a new exponent.
-* `EDecimal Quantize(int desiredExponentSmall,
+* `EDecimal Quantize(int desiredExponentInt,
         ERounding rounding)`<br>
  Returns a decimal number with the same value as this one but a new
  exponent.
@@ -1232,6 +1239,21 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
  not-a-number (NaN) if the rounding mode is ERounding.None and the
  result is not exact.
 
+### DivideToExponent
+    public EDecimal DivideToExponent(EDecimal divisor, int desiredExponentInt, EContext ctx)
+
+**Parameters:**
+
+* <code>divisor</code> - Not documented yet.
+
+* <code>desiredExponentInt</code> - Not documented yet.
+
+* <code>ctx</code> - Not documented yet. (3).
+
+**Returns:**
+
+* An EDecimal object.
+
 ### Divide
     public EDecimal Divide(EDecimal divisor, EContext ctx)
 Divides this arbitrary-precision decimal number by another
@@ -1287,6 +1309,21 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
  exact.
 
 ### DivideToExponent
+    public EDecimal DivideToExponent(EDecimal divisor, int desiredExponentInt, ERounding rounding)
+
+**Parameters:**
+
+* <code>divisor</code> - Not documented yet.
+
+* <code>desiredExponentInt</code> - Not documented yet.
+
+* <code>rounding</code> - Not documented yet. (3).
+
+**Returns:**
+
+* An EDecimal object.
+
+### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, EInteger exponent, EContext ctx)
 Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
@@ -1323,7 +1360,6 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, EInteger exponent)
-Not documented yet.
 
 **Parameters:**
 
@@ -1336,14 +1372,27 @@ Not documented yet.
 * An EDecimal object.
 
 ### DivideToExponent
-    public EDecimal DivideToExponent(EDecimal divisor, long exponentSmall)
+    public EDecimal DivideToExponent(EDecimal divisor, long desiredExponentSmall)
+
+**Parameters:**
+
+* <code>divisor</code> - Not documented yet.
+
+* <code>desiredExponentSmall</code> - Not documented yet.
+
+**Returns:**
+
+* An EDecimal object.
+
+### DivideToExponent
+    public EDecimal DivideToExponent(EDecimal divisor, int desiredExponentInt)
 Not documented yet.
 
 **Parameters:**
 
 * <code>divisor</code> - Not documented yet.
 
-* <code>exponentSmall</code> - Not documented yet.
+* <code>desiredExponentInt</code> - Not documented yet.
 
 **Returns:**
 
@@ -1935,7 +1984,7 @@ Returns a decimal number with the same value but a new exponent. <p>Note
  exponent is outside that range.
 
 ### Quantize
-    public EDecimal Quantize(int desiredExponentSmall, ERounding rounding)
+    public EDecimal Quantize(int desiredExponentInt, ERounding rounding)
 Returns a decimal number with the same value as this one but a new
  exponent.<p><b>Remark:</b> This method can be used to implement
  fixed-point decimal arithmetic, in which a fixed number of digits
@@ -1963,7 +2012,7 @@ Returns a decimal number with the same value as this one but a new
  not exact.
 
 ### Quantize
-    public EDecimal Quantize(int desiredExponentSmall, EContext ctx)
+    public EDecimal Quantize(int desiredExponentInt, EContext ctx)
 Returns a decimal number with the same value but a new exponent. <p>Note
  that this is not always the same as rounding to a given number of
  decimal places, since it can fail if the difference between this
