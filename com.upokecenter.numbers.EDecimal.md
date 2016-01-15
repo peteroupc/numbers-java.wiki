@@ -159,6 +159,9 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  Calculates the quotient and remainder using the DivideToIntegerNaturalScale
  and the formula in RemainderNaturalScale.
 * `EDecimal DivideToExponent(EDecimal divisor,
+                EInteger exponent)`<br>
+ Not documented yet.
+* `EDecimal DivideToExponent(EDecimal divisor,
                 EInteger exponent,
                 EContext ctx)`<br>
  Divides two arbitrary-precision decimal numbers, and gives a particular
@@ -168,6 +171,9 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
                 ERounding rounding)`<br>
  Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
+* `EDecimal DivideToExponent(EDecimal divisor,
+                long exponentSmall)`<br>
+ Not documented yet.
 * `EDecimal DivideToExponent(EDecimal divisor,
                 long desiredExponentSmall,
                 EContext ctx)`<br>
@@ -402,30 +408,35 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  Finds the distance to the closest multiple of the given divisor, based on
  the result of dividing this object's value by another
  object's value.
+* `EDecimal RoundToExponent(EInteger exponent)`<br>
+ Not documented yet.
 * `EDecimal RoundToExponent(EInteger exponent,
                EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to a
  new exponent if necessary.
+* `EDecimal RoundToExponent(int exponentSmall)`<br>
+ Not documented yet.
 * `EDecimal RoundToExponent(int exponentSmall,
                EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to a
  new exponent if necessary.
 * `EDecimal RoundToExponent(int exponentSmall,
                ERounding rounding)`<br>
- Not documented yet.
+ Returns a decimal number with the same value as this object but rounded to a
+ new exponent if necessary.
 * `EDecimal RoundToExponentExact(EInteger exponent,
                     EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to
  the given exponent, and signals an invalid operation if the result
  would be inexact.
+* `EDecimal RoundToExponentExact(EInteger exponent,
+                    ERounding rounding)`<br>
+ Not documented yet.
 * `EDecimal RoundToExponentExact(int exponentSmall,
                     EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to
  an integer, and signals an invalid operation if the result would be
  inexact.
-* `EDecimal RoundToExponentExact(int exponentSmall,
-                    ERounding rounding)`<br>
- Not documented yet.
 * `EDecimal RoundToIntegralExact(EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to
  an integer, and signals an invalid operation if the result would be
@@ -1311,6 +1322,34 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
  result is not exact.
 
 ### DivideToExponent
+    public EDecimal DivideToExponent(EDecimal divisor, EInteger exponent)
+Not documented yet.
+
+**Parameters:**
+
+* <code>divisor</code> - Not documented yet.
+
+* <code>exponent</code> - Not documented yet.
+
+**Returns:**
+
+* An EDecimal object.
+
+### DivideToExponent
+    public EDecimal DivideToExponent(EDecimal divisor, long exponentSmall)
+Not documented yet.
+
+**Parameters:**
+
+* <code>divisor</code> - Not documented yet.
+
+* <code>exponentSmall</code> - Not documented yet.
+
+**Returns:**
+
+* An EDecimal object.
+
+### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, EInteger desiredExponent, ERounding rounding)
 Divides two arbitrary-precision decimal numbers, and gives a particular
  exponent to the result.
@@ -2115,6 +2154,30 @@ Returns a decimal number with the same value as this object but rounded to a
  rounding, and the given exponent is outside of the valid range of the
  precision context.
 
+### RoundToExponent
+    public EDecimal RoundToExponent(EInteger exponent)
+Not documented yet.
+
+**Parameters:**
+
+* <code>exponent</code> - Not documented yet.
+
+**Returns:**
+
+* An EDecimal object.
+
+### RoundToExponent
+    public EDecimal RoundToExponent(int exponentSmall)
+Not documented yet.
+
+**Parameters:**
+
+* <code>exponentSmall</code> - Not documented yet.
+
+**Returns:**
+
+* An EDecimal object.
+
 ### RoundToExponentExact
     public EDecimal RoundToExponentExact(int exponentSmall, EContext ctx)
 Returns a decimal number with the same value as this object but rounded to
@@ -2177,15 +2240,14 @@ Returns a decimal number with the same value as this object but rounded to a
  precision context.
 
 ### RoundToExponentExact
-    public EDecimal RoundToExponentExact(int exponentSmall, ERounding rounding)
+    public EDecimal RoundToExponentExact(EInteger exponent, ERounding rounding)
 Not documented yet.
 
 **Parameters:**
 
-* <code>exponentSmall</code> - The parameter <code>exponentSmall</code> is not documented
- yet.
+* <code>exponent</code> - Not documented yet.
 
-* <code>rounding</code> - The parameter <code>rounding</code> is not documented yet.
+* <code>rounding</code> - Not documented yet.
 
 **Returns:**
 
@@ -2193,18 +2255,25 @@ Not documented yet.
 
 ### RoundToExponent
     public EDecimal RoundToExponent(int exponentSmall, ERounding rounding)
-Not documented yet.
+Returns a decimal number with the same value as this object but rounded to a
+ new exponent if necessary.
 
 **Parameters:**
 
-* <code>exponentSmall</code> - The parameter <code>exponentSmall</code> is not documented
- yet.
+* <code>exponentSmall</code> - The minimum exponent the result can have. This is the
+ maximum number of fractional digits in the result, expressed as a
+ negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
 
-* <code>rounding</code> - The parameter <code>rounding</code> is not documented yet.
+* <code>rounding</code> - The desired mode to use to round the given number to the
+ given exponent.
 
 **Returns:**
 
-* An EDecimal object.
+* A decimal number rounded to the given negative number of decimal
+ places.
 
 ### Multiply
     public EDecimal Multiply(EDecimal op, EContext ctx)
