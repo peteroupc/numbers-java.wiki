@@ -87,9 +87,18 @@ Represents an arbitrary-precision binary floating-point number. Consists of
                EContext ctx)`<br>
  Compares the mathematical values of this object and another object, treating
  quiet NaN as signaling.
+* `int CompareToTotal(EFloat other)`<br>
+ Not documented yet.
+* `int CompareToTotal(EFloat other,
+              EContext ctx)`<br>
+ Not documented yet.
+* `int CompareToTotalMagnitude(EFloat other)`<br>
+ Not documented yet.
 * `EFloat CompareToWithContext(EFloat other,
                     EContext ctx)`<br>
  Compares the mathematical values of this object and another object.
+* `EFloat CopySign(EFloat other)`<br>
+ Not documented yet.
 * `static EFloat Create(EInteger mantissa,
       EInteger exponent)`<br>
  Creates a number with the value exponent*2^mantissa.
@@ -373,13 +382,16 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Returns a binary number with the same value as this object but rounded to
  the given exponent, and signals an invalid operation if the result
  would be inexact.
+* `EFloat RoundToIntegerExact(EContext ctx)`<br>
+* `EFloat RoundToIntegerNoRoundedFlag(EContext ctx)`<br>
 * `EFloat RoundToIntegralExact(EContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to an
- integer, and signals an invalid operation if the result would be
- inexact.
+ Deprecated.
+Renamed to RoundToIntegerExact.
+ Renamed to RoundToIntegerExact.
 * `EFloat RoundToIntegralNoRoundedFlag(EContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to an
- integer, without adding the FlagInexact or FlagRounded flags.
+ Deprecated.
+Renamed to RoundToIntegerNoRoundedFlag.
+ Renamed to RoundToIntegerNoRoundedFlag.
 * `EFloat RoundToPrecision(EContext ctx)`<br>
  Rounds this object's value to a given precision, using the given
  rounding mode and range of exponent.
@@ -395,8 +407,9 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Returns a number similar to this number but with the scale adjusted.
 * `int signum()`<br>
  Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
-* `EFloat SquareRoot(EContext ctx)`<br>
+* `EFloat Sqrt(EContext ctx)`<br>
  Finds the square root of this object's value.
+* `EFloat SquareRoot(EContext ctx)`<br>
 * `EFloat Subtract(EFloat otherValue)`<br>
  Subtracts an arbitrary-precision binary float from this instance and returns
  the result..
@@ -1007,7 +1020,24 @@ Gets the absolute value of this object.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* An arbitrary-precision binary float. Returns signaling NaN if this
+ value is signaling NaN.
+
+### CopySign
+    public EFloat CopySign(EFloat other)
+Not documented yet.
+
+**Parameters:**
+
+* <code>other</code> - Not documented yet.
+
+**Returns:**
+
+* An EFloat object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>other</code> is null.
 
 ### Negate
     public EFloat Negate()
@@ -1016,7 +1046,8 @@ Gets an object with the same value as this one, but with the sign reversed.
 **Returns:**
 
 * An arbitrary-precision binary float. If this value is positive zero,
- returns positive zero.
+ returns negative zero. Returns signaling NaN if this value is
+ signaling NaN.
 
 ### Divide
     public EFloat Divide(EFloat divisor)
@@ -1308,7 +1339,8 @@ Finds the absolute value of this object (if it&#x27;s negative, it becomes
 
 **Returns:**
 
-* The absolute value of this object.
+* The absolute value of this object. Signals FlagInvalid and returns
+ quiet NaN if this value is signaling NaN.
 
 ### Negate
     public EFloat Negate(EContext context)
@@ -1325,7 +1357,8 @@ Returns a binary float with the same value as this object but with the sign
 **Returns:**
 
 * An arbitrary-precision binary float. If this value is positive zero,
- returns positive zero.
+ returns positive zero. Signals FlagInvalid and returns quiet NaN if
+ this value is signaling NaN.
 
 ### Add
     public EFloat Add(EFloat otherValue)
@@ -1351,6 +1384,44 @@ Subtracts an arbitrary-precision binary float from this instance and returns
 **Returns:**
 
 * The difference of the two objects.
+
+### CompareToTotalMagnitude
+    public int CompareToTotalMagnitude(EFloat other)
+Not documented yet.
+
+**Parameters:**
+
+* <code>other</code> - Not documented yet.
+
+**Returns:**
+
+* A 32-bit signed integer.
+
+### CompareToTotal
+    public int CompareToTotal(EFloat other, EContext ctx)
+Not documented yet.
+
+**Parameters:**
+
+* <code>other</code> - Not documented yet.
+
+* <code>ctx</code> - Not documented yet.
+
+**Returns:**
+
+* A 32-bit signed integer.
+
+### CompareToTotal
+    public int CompareToTotal(EFloat other)
+Not documented yet.
+
+**Parameters:**
+
+* <code>other</code> - Not documented yet.
+
+**Returns:**
+
+* A 32-bit signed integer.
 
 ### Subtract
     public EFloat Subtract(EFloat otherValue, EContext ctx)
@@ -1868,10 +1939,8 @@ Returns a binary float with the same value as this object but with the same
  of the precision context, if it defines an exponent range.
 
 ### RoundToIntegralExact
-    public EFloat RoundToIntegralExact(EContext ctx)
-Returns a binary number with the same value as this object but rounded to an
- integer, and signals an invalid operation if the result would be
- inexact.
+    @Deprecated public EFloat RoundToIntegralExact(EContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to RoundToIntegerExact.</span>
 
 **Parameters:**
 
@@ -1892,9 +1961,8 @@ Returns a binary number with the same value as this object but rounded to an
  context.
 
 ### RoundToIntegralNoRoundedFlag
-    public EFloat RoundToIntegralNoRoundedFlag(EContext ctx)
-Returns a binary number with the same value as this object but rounded to an
- integer, without adding the FlagInexact or FlagRounded flags.
+    @Deprecated public EFloat RoundToIntegralNoRoundedFlag(EContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to RoundToIntegerNoRoundedFlag.</span>
 
 **Parameters:**
 
@@ -1915,6 +1983,10 @@ Returns a binary number with the same value as this object but rounded to an
  range, the new exponent must be changed to 0 when rounding, and 0 is
  outside of the valid range of the precision context.
 
+### RoundToIntegerExact
+    public EFloat RoundToIntegerExact(EContext ctx)
+### RoundToIntegerNoRoundedFlag
+    public EFloat RoundToIntegerNoRoundedFlag(EContext ctx)
 ### RoundToExponentExact
     public EFloat RoundToExponentExact(EInteger exponent, EContext ctx)
 Returns a binary number with the same value as this object but rounded to
@@ -2124,8 +2196,8 @@ Rounds this object&#x27;s value to a given precision, using the given
  precision. Returns the same value as this object if <code>ctx</code> is
  null or the precision and exponent range are unlimited.
 
-### SquareRoot
-    public EFloat SquareRoot(EContext ctx)
+### Sqrt
+    public EFloat Sqrt(EContext ctx)
 Finds the square root of this object's value.
 
 **Parameters:**
@@ -2148,6 +2220,8 @@ Finds the square root of this object's value.
 * <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the
  precision is unlimited (the context's Precision property is 0).
 
+### SquareRoot
+    public EFloat SquareRoot(EContext ctx)
 ### Exp
     public EFloat Exp(EContext ctx)
 Finds e (the base of natural logarithms) raised to the power of this

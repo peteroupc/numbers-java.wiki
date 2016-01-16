@@ -112,7 +112,8 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
 ## Methods
 
 * `EDecimal Abs()`<br>
- Gets the absolute value of this object.
+ Finds the absolute value of this object (if it's negative, it becomes
+ positive).
 * `EDecimal Abs(EContext context)`<br>
  Finds the absolute value of this object (if it's negative, it becomes
  positive).
@@ -130,9 +131,18 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
                EContext ctx)`<br>
  Compares the mathematical values of this object and another object, treating
  quiet NaN as signaling.
+* `int CompareToTotal(EDecimal other)`<br>
+ Not documented yet.
+* `int CompareToTotal(EDecimal other,
+              EContext ctx)`<br>
+ Not documented yet.
+* `int CompareToTotalMagnitude(EDecimal other)`<br>
+ Not documented yet.
 * `EDecimal CompareToWithContext(EDecimal other,
                     EContext ctx)`<br>
  Compares the mathematical values of this object and another object.
+* `EDecimal CopySign(EDecimal other)`<br>
+ Not documented yet.
 * `static EDecimal Create(EInteger mantissa,
       EInteger exponent)`<br>
  Creates a number with the value exponent*10^mantissa.
@@ -458,13 +468,21 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  Returns a decimal number with the same value as this object but rounded to
  an integer, and signals an invalid operation if the result would be
  inexact.
-* `EDecimal RoundToIntegralExact(EContext ctx)`<br>
+* `EDecimal RoundToIntegerExact(EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to
  an integer, and signals an invalid operation if the result would be
  inexact.
-* `EDecimal RoundToIntegralNoRoundedFlag(EContext ctx)`<br>
+* `EDecimal RoundToIntegerNoRoundedFlag(EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to
  an integer, without adding the FlagInexact or FlagRounded flags.
+* `EDecimal RoundToIntegralExact(EContext ctx)`<br>
+ Deprecated.
+Renamed to RoundToIntegerExact.
+ Renamed to RoundToIntegerExact.
+* `EDecimal RoundToIntegralNoRoundedFlag(EContext ctx)`<br>
+ Deprecated.
+Renamed to RoundToIntegerNoRoundedFlag.
+ Renamed to RoundToIntegerNoRoundedFlag.
 * `EDecimal RoundToPrecision(EContext ctx)`<br>
  Rounds this object's value to a given precision, using the given
  rounding mode and range of exponent.
@@ -480,8 +498,9 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  Returns a number similar to this number but with the scale adjusted.
 * `int signum()`<br>
  Gets this value's sign: -1 if negative; 1 if positive; 0 if zero.
-* `EDecimal SquareRoot(EContext ctx)`<br>
+* `EDecimal Sqrt(EContext ctx)`<br>
  Finds the square root of this object's value.
+* `EDecimal SquareRoot(EContext ctx)`<br>
 * `EDecimal Subtract(EDecimal otherValue)`<br>
  Subtracts an arbitrary-precision decimal number from this instance and
  returns the result.
@@ -1062,11 +1081,29 @@ Finds the constant &#x3c0;.
 
 ### Abs
     public EDecimal Abs()
-Gets the absolute value of this object.
+Finds the absolute value of this object (if it&#x27;s negative, it becomes
+ positive).
 
 **Returns:**
 
-* An arbitrary-precision decimal number.
+* An arbitrary-precision decimal number. Returns signaling NaN if this
+ value is signaling NaN.
+
+### CopySign
+    public EDecimal CopySign(EDecimal other)
+Not documented yet.
+
+**Parameters:**
+
+* <code>other</code> - Not documented yet.
+
+**Returns:**
+
+* An EDecimal object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>other</code> is null.
 
 ### Abs
     public EDecimal Abs(EContext context)
@@ -1083,7 +1120,8 @@ Finds the absolute value of this object (if it&#x27;s negative, it becomes
 
 **Returns:**
 
-* The absolute value of this object.
+* The absolute value of this object. Signals FlagInvalid and returns
+ quiet NaN if this value is signaling NaN.
 
 ### Add
     public EDecimal Add(EDecimal otherValue)
@@ -1180,6 +1218,44 @@ Compares the mathematical values of this object and another object, treating
 * Quiet NaN if this object or the other object is NaN, or 0 if both
  objects have the same value, or -1 if this object is less than the
  other value, or 1 if this object is greater.
+
+### CompareToTotalMagnitude
+    public int CompareToTotalMagnitude(EDecimal other)
+Not documented yet.
+
+**Parameters:**
+
+* <code>other</code> - Not documented yet.
+
+**Returns:**
+
+* A 32-bit signed integer.
+
+### CompareToTotal
+    public int CompareToTotal(EDecimal other, EContext ctx)
+Not documented yet.
+
+**Parameters:**
+
+* <code>other</code> - Not documented yet.
+
+* <code>ctx</code> - Not documented yet.
+
+**Returns:**
+
+* A 32-bit signed integer.
+
+### CompareToTotal
+    public int CompareToTotal(EDecimal other)
+Not documented yet.
+
+**Parameters:**
+
+* <code>other</code> - Not documented yet.
+
+**Returns:**
+
+* A 32-bit signed integer.
 
 ### CompareToWithContext
     public EDecimal CompareToWithContext(EDecimal other, EContext ctx)
@@ -2033,7 +2109,8 @@ Gets an object with the same value as this one, but with the sign reversed.
 **Returns:**
 
 * An arbitrary-precision decimal number. If this value is positive
- zero, returns positive zero.
+ zero, returns negative zero. Returns signaling NaN if this value is
+ signaling NaN.
 
 ### Negate
     public EDecimal Negate(EContext context)
@@ -2051,7 +2128,8 @@ Returns a decimal number with the same value as this object but with the
 **Returns:**
 
 * An arbitrary-precision decimal number. If this value is positive
- zero, returns positive zero.
+ zero, returns positive zero. Signals FlagInvalid and returns quiet
+ NaN if this value is signaling NaN.
 
 ### NextMinus
     public EDecimal NextMinus(EContext ctx)
@@ -2653,8 +2731,8 @@ Returns a decimal number with the same value as this object but rounded to
  given exponent when rounding, and the given exponent is outside of
  the valid range of the precision context.
 
-### RoundToIntegralExact
-    public EDecimal RoundToIntegralExact(EContext ctx)
+### RoundToIntegerExact
+    public EDecimal RoundToIntegerExact(EContext ctx)
 Returns a decimal number with the same value as this object but rounded to
  an integer, and signals an invalid operation if the result would be
  inexact.
@@ -2677,8 +2755,8 @@ Returns a decimal number with the same value as this object but rounded to
  rounding, and 0 is outside of the valid range of the precision
  context.
 
-### RoundToIntegralNoRoundedFlag
-    public EDecimal RoundToIntegralNoRoundedFlag(EContext ctx)
+### RoundToIntegerNoRoundedFlag
+    public EDecimal RoundToIntegerNoRoundedFlag(EContext ctx)
 Returns a decimal number with the same value as this object but rounded to
  an integer, without adding the FlagInexact or FlagRounded flags.
 
@@ -2701,6 +2779,12 @@ Returns a decimal number with the same value as this object but rounded to
  range, the new exponent must be changed to 0 when rounding, and 0 is
  outside of the valid range of the precision context.
 
+### RoundToIntegralExact
+    @Deprecated public EDecimal RoundToIntegralExact(EContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to RoundToIntegerExact.</span>
+### RoundToIntegralNoRoundedFlag
+    @Deprecated public EDecimal RoundToIntegralNoRoundedFlag(EContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to RoundToIntegerNoRoundedFlag.</span>
 ### RoundToPrecision
     public EDecimal RoundToPrecision(EContext ctx)
 Rounds this object&#x27;s value to a given precision, using the given
@@ -2780,8 +2864,8 @@ Returns a number similar to this number but with its scale adjusted.
 
 * A number whose scale is increased by <code>bigPlaces</code>.
 
-### SquareRoot
-    public EDecimal SquareRoot(EContext ctx)
+### Sqrt
+    public EDecimal Sqrt(EContext ctx)
 Finds the square root of this object&#x27;s value.
 
 **Parameters:**
@@ -2802,6 +2886,8 @@ Finds the square root of this object&#x27;s value.
  returns not-a-number (NaN) if the parameter <code>ctx</code> is null or
  the precision is unlimited (the context's Precision property is 0).
 
+### SquareRoot
+    public EDecimal SquareRoot(EContext ctx)
 ### Subtract
     public EDecimal Subtract(EDecimal otherValue)
 Subtracts an arbitrary-precision decimal number from this instance and

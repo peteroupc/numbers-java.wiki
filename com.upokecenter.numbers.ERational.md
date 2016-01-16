@@ -48,6 +48,8 @@ Arbitrary-precision rational number. This class cannot be inherited.
  Compares an arbitrary-precision binary float with this instance.
 * `int CompareToDecimal(EDecimal other)`<br>
  Compares an arbitrary-precision decimal number with this instance.
+* `ERational CopySign(ERational other)`<br>
+ Not documented yet.
 * `static ERational Create(EInteger numerator,
       EInteger denominator)`<br>
  Creates a rational number with the given numerator and denominator.
@@ -579,6 +581,22 @@ Not documented yet.
 **Returns:**
 
 * An ERational object.
+
+### CopySign
+    public ERational CopySign(ERational other)
+Not documented yet.
+
+**Parameters:**
+
+* <code>other</code> - Not documented yet.
+
+**Returns:**
+
+* An ERational object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>other</code> is null.
 
 ### isZero
     public final boolean isZero()
