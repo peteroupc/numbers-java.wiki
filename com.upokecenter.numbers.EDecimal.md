@@ -145,6 +145,7 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
          boolean signaling,
          boolean negative,
          EContext ctx)`<br>
+ Creates a not-a-number arbitrary-precision decimal number.
 * `EDecimal Divide(EDecimal divisor)`<br>
  Divides this object by another decimal number and returns the result.
 * `EDecimal Divide(EDecimal divisor,
@@ -160,6 +161,8 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  and the formula in RemainderNaturalScale.
 * `EDecimal DivideToExponent(EDecimal divisor,
                 EInteger exponent)`<br>
+ Divides two arbitrary-precision decimal numbers, and gives a particular
+ exponent to the result, using the half-even rounding mode.
 * `EDecimal DivideToExponent(EDecimal divisor,
                 EInteger exponent,
                 EContext ctx)`<br>
@@ -172,15 +175,26 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  exponent to the result.
 * `EDecimal DivideToExponent(EDecimal divisor,
                 int desiredExponentInt)`<br>
- Not documented yet.
+ Divides two arbitrary-precision decimal numbers, and gives a particular
+ exponent (expressed as a 32-bit signed integer) to the result, using
+ the half-even rounding mode.
 * `EDecimal DivideToExponent(EDecimal divisor,
                 int desiredExponentInt,
                 EContext ctx)`<br>
+ Divides two arbitrary-precision decimal numbers, and gives a particular
+ exponent (expressed as a 32-bit signed integer) to the result, using
+ the half-even rounding mode.
 * `EDecimal DivideToExponent(EDecimal divisor,
                 int desiredExponentInt,
                 ERounding rounding)`<br>
+ Divides two arbitrary-precision decimal numbers, and gives a particular
+ exponent (expressed as a 32-bit signed integer) to the result, using
+ the half-even rounding mode.
 * `EDecimal DivideToExponent(EDecimal divisor,
                 long desiredExponentSmall)`<br>
+ Divides two arbitrary-precision decimal numbers, and gives a particular
+ exponent (expressed as a 64-bit signed integer) to the result, using
+ the half-even rounding mode.
 * `EDecimal DivideToExponent(EDecimal divisor,
                 long desiredExponentSmall,
                 EContext ctx)`<br>
@@ -487,6 +501,8 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
 * `EFloat ToExtendedFloat()`<br>
  Creates a binary floating-point number from this object's value.
 * `int ToInt32Checked()`<br>
+ Converts this number to a 32-bit signed integer, if possible, without
+ truncating or rounding it.
 * `int ToInt32Unchecked()`<br>
 * `long ToInt64Checked()`<br>
 * `long ToInt64Unchecked()`<br>
@@ -644,6 +660,29 @@ Creates a not-a-number arbitrary-precision decimal number.
 
 ### CreateNaN
     public static EDecimal CreateNaN(EInteger diag, boolean signaling, boolean negative, EContext ctx)
+Creates a not-a-number arbitrary-precision decimal number.
+
+**Parameters:**
+
+* <code>diag</code> - A number to use as diagnostic information associated with this
+ object. If none is needed, should be zero.
+
+* <code>signaling</code> - Whether the return value will be signaling (true) or quiet
+ (false).
+
+* <code>negative</code> - Whether the return value is negative.
+
+* <code>ctx</code> - A context object for arbitrary-precision arithmetic settings.
+
+**Returns:**
+
+* An arbitrary-precision decimal number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>diag</code> is null or
+ is less than 0.
+
 ### FromDouble
     public static EDecimal FromDouble(double dbl)
 Creates a decimal number from a 64-bit binary floating-point number. This
@@ -1285,18 +1324,40 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, int desiredExponentInt, EContext ctx)
+Divides two arbitrary-precision decimal numbers, and gives a particular
+ exponent (expressed as a 32-bit signed integer) to the result, using
+ the half-even rounding mode.
 
 **Parameters:**
 
-* <code>divisor</code> - Not documented yet.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
-* <code>desiredExponentInt</code> - Not documented yet.
+* <code>desiredExponentInt</code> - The desired exponent. A negative number places the
+ cutoff point to the right of the usual decimal point (so a negative
+ number means the number of decimal places to round to). A positive
+ number places the cutoff point to the left of the usual decimal
+ point.
 
-* <code>ctx</code> - Not documented yet. (3).
+* <code>ctx</code> - A precision context object to control the rounding mode to use if
+ the result must be scaled down to have the same exponent as this
+ value. If the precision given in the context is other than 0, calls
+ the Quantize method with both arguments equal to the result of the
+ operation (and can signal FlagInvalid and return NaN if the result
+ doesn't fit the given precision). If HasFlags of the context is true,
+ will also store the flags resulting from the operation (the flags are
+ in addition to the pre-existing flags). Can be null, in which case
+ the default rounding mode is HalfEven.
 
 **Returns:**
 
-* An EDecimal object.
+* The quotient of the two objects. Signals FlagDivideByZero and
+ returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
+ the dividend are 0. Signals FlagInvalid and returns not-a-number
+ (NaN) if the context defines an exponent range and the desired
+ exponent is outside that range. Signals FlagInvalid and returns
+ not-a-number (NaN) if the rounding mode is ERounding.None and the
+ result is not exact.
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, long desiredExponentSmall, ERounding rounding)
@@ -1327,18 +1388,31 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, int desiredExponentInt, ERounding rounding)
+Divides two arbitrary-precision decimal numbers, and gives a particular
+ exponent (expressed as a 32-bit signed integer) to the result, using
+ the half-even rounding mode.
 
 **Parameters:**
 
-* <code>divisor</code> - Not documented yet.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
-* <code>desiredExponentInt</code> - Not documented yet.
+* <code>desiredExponentInt</code> - The desired exponent. A negative number places the
+ cutoff point to the right of the usual decimal point (so a negative
+ number means the number of decimal places to round to). A positive
+ number places the cutoff point to the left of the usual decimal
+ point.
 
-* <code>rounding</code> - Not documented yet. (3).
+* <code>rounding</code> - The rounding mode to use if the result must be scaled down
+ to have the same exponent as this value.
 
 **Returns:**
 
-* An EDecimal object.
+* The quotient of the two objects. Signals FlagDivideByZero and
+ returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
+ the dividend are 0. Signals FlagInvalid and returns not-a-number
+ (NaN) if the rounding mode is ERounding.None and the result is not
+ exact.
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, EInteger exponent, EContext ctx)
@@ -1377,43 +1451,68 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, EInteger exponent)
+Divides two arbitrary-precision decimal numbers, and gives a particular
+ exponent to the result, using the half-even rounding mode.
 
 **Parameters:**
 
-* <code>divisor</code> - Not documented yet.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
-* <code>exponent</code> - Not documented yet.
+* <code>exponent</code> - The desired exponent. A negative number places the cutoff
+ point to the right of the usual decimal point (so a negative number
+ means the number of decimal places to round to). A positive number
+ places the cutoff point to the left of the usual decimal point.
 
 **Returns:**
 
-* An EDecimal object.
+* The quotient of the two objects. Signals FlagDivideByZero and
+ returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
+ the dividend are 0.
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, long desiredExponentSmall)
+Divides two arbitrary-precision decimal numbers, and gives a particular
+ exponent (expressed as a 64-bit signed integer) to the result, using
+ the half-even rounding mode.
 
 **Parameters:**
 
-* <code>divisor</code> - Not documented yet.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
-* <code>desiredExponentSmall</code> - Not documented yet.
+* <code>exponent</code> - The desired exponent. A negative number places the cutoff
+ point to the right of the usual decimal point (so a negative number
+ means the number of decimal places to round to). A positive number
+ places the cutoff point to the left of the usual decimal point.
 
 **Returns:**
 
-* An EDecimal object.
+* The quotient of the two objects. Signals FlagDivideByZero and
+ returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
+ the dividend are 0.
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, int desiredExponentInt)
-Not documented yet.
+Divides two arbitrary-precision decimal numbers, and gives a particular
+ exponent (expressed as a 32-bit signed integer) to the result, using
+ the half-even rounding mode.
 
 **Parameters:**
 
-* <code>divisor</code> - Not documented yet.
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
-* <code>desiredExponentInt</code> - Not documented yet.
+* <code>exponent</code> - The desired exponent. A negative number places the cutoff
+ point to the right of the usual decimal point (so a negative number
+ means the number of decimal places to round to). A positive number
+ places the cutoff point to the left of the usual decimal point.
 
 **Returns:**
 
-* An EDecimal object.
+* The quotient of the two objects. Signals FlagDivideByZero and
+ returns infinity if the divisor is 0 and the dividend is nonzero.
+ Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
+ the dividend are 0.
 
 ### DivideToExponent
     public EDecimal DivideToExponent(EDecimal divisor, EInteger desiredExponent, ERounding rounding)
@@ -2407,7 +2506,7 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>exponent</code> - Not documented yet.
+* <code>exponent</code> - The parameter <code>exponent</code> is not documented yet.
 
 **Returns:**
 
@@ -2419,7 +2518,7 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>exponent</code> - Not documented yet.
+* <code>exponent</code> - The parameter <code>exponent</code> is not documented yet.
 
 * <code>rounding</code> - An ERounding object.
 
@@ -2433,7 +2532,8 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>exponentSmall</code> - Not documented yet.
+* <code>exponentSmall</code> - The parameter <code>exponentSmall</code> is not documented
+ yet.
 
 **Returns:**
 
@@ -2807,10 +2907,17 @@ Creates a binary floating-point number from this object&#x27;s value. Note
 
 ### ToInt32Checked
     public int ToInt32Checked()
+Converts this number to a 32-bit signed integer, if possible, without
+ truncating or rounding it.
 
 **Returns:**
 
 * A 32-bit signed integer.
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This number's value is infinity,
+ not-a-number, or doesn't fit into a 32-bit signed integer.
 
 ### ToInt32Unchecked
     public int ToInt32Unchecked()
@@ -2821,11 +2928,6 @@ Creates a binary floating-point number from this object&#x27;s value. Note
 
 ### ToInt64Checked
     public long ToInt64Checked()
-
-**Returns:**
-
-* A 64-bit signed integer.
-
 ### ToInt64Unchecked
     public long ToInt64Unchecked()
 

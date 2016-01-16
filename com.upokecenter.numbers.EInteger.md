@@ -64,6 +64,7 @@ Renamed to ToInt64Unchecked.
              int endIndex)`<br>
  Converts a portion of a string to an arbitrary-precision integer.
 * `EInteger Gcd(EInteger bigintSecond)`<br>
+ Returns the greatest common divisor of two integers.
 * `int GetDigitCount()`<br>
 * `int GetLowBit()`<br>
  Gets the lowest set bit in this number's absolute value.
@@ -543,8 +544,29 @@ Determines whether this object and another object are equal.
 
 ### Gcd
     public EInteger Gcd(EInteger bigintSecond)
+Returns the greatest common divisor of two integers. The greatest common
+ divisor (GCD) is also known as the greatest common factor (GCF).
+
+**Parameters:**
+
+* <code>bigintSecond</code> - Another arbitrary-precision integer.
+
+**Returns:**
+
+* An arbitrary-precision integer.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bigintSecond</code> is
+ null.
+
 ### GetDigitCount
     public int GetDigitCount()
+
+**Returns:**
+
+* A 32-bit signed integer.
+
 ### hashCode
     public int hashCode()
 Returns the hash code for this instance.
