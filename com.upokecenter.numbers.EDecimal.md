@@ -523,6 +523,7 @@ Renamed to RoundToIntegerNoRoundedFlag.
  Subtracts an arbitrary-precision decimal number from this instance.
 * `double ToDouble()`<br>
  Converts this value to a 64-bit floating-point number.
+* `EFloat ToEFloat()`<br>
 * `EInteger ToEInteger()`<br>
  Converts this value to an arbitrary-precision integer.
 * `EInteger ToEIntegerExact()`<br>
@@ -532,7 +533,9 @@ Renamed to RoundToIntegerNoRoundedFlag.
  Same as toString(), except that when an exponent is used it will be a
  multiple of 3.
 * `EFloat ToExtendedFloat()`<br>
- Creates a binary floating-point number from this object's value.
+ Deprecated.
+Renamed to ToEFloat.
+ Renamed to ToEFloat.
 * `int ToInt32Checked()`<br>
  Converts this number to a 32-bit signed integer, if possible, without
  truncating or rounding it.
@@ -3092,18 +3095,15 @@ Same as toString(), except that when an exponent is used it will be a
 * A text string.
 
 ### ToExtendedFloat
-    public EFloat ToExtendedFloat()
-Creates a binary floating-point number from this object&#x27;s value. Note
- that if the binary floating-point number contains a negative
- exponent, the resulting value might not be exact. However, the
- resulting binary float will contain enough precision to accurately
- convert it to a 32-bit or 64-bit floating point number (float or
- double).
+    @Deprecated public EFloat ToExtendedFloat()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToEFloat.</span>
 
 **Returns:**
 
 * An arbitrary-precision binary float.
 
+### ToEFloat
+    public EFloat ToEFloat()
 ### ToInt32Checked
     public int ToInt32Checked()
 Converts this number to a 32-bit signed integer, if possible, without

@@ -126,29 +126,53 @@ Arbitrary-precision rational number. This class cannot be inherited.
  Subtracts an arbitrary-precision rational number from this instance.
 * `double ToDouble()`<br>
  Converts this value to a 64-bit floating-point number.
+* `EDecimal ToEDecimal()`<br>
+ Converts this rational number to a decimal number.
+* `EDecimal ToEDecimal(EContext ctx)`<br>
+ Converts this rational number to a decimal number and rounds the result to
+ the given precision.
+* `EDecimal ToEDecimalExactIfPossible(EContext ctx)`<br>
+ Converts this rational number to a decimal number, but if the result would
+ have a nonterminating decimal expansion, rounds that result to the
+ given precision.
+* `EFloat ToEFloat()`<br>
+ Converts this rational number to a binary number.
+* `EFloat ToEFloat(EContext ctx)`<br>
+ Converts this rational number to a binary number and rounds the result to
+ the given precision.
+* `EFloat ToEFloatExactIfPossible(EContext ctx)`<br>
+ Converts this rational number to a binary number, but if the result would
+ have a nonterminating binary expansion, rounds that result to the
+ given precision.
 * `EInteger ToEInteger()`<br>
  Converts this value to an arbitrary-precision integer.
 * `EInteger ToEIntegerExact()`<br>
  Converts this value to an arbitrary-precision integer, checking whether the
  value is an exact integer.
 * `EDecimal ToExtendedDecimal()`<br>
- Converts this rational number to a decimal number.
+ Deprecated.
+Renamed to ToEDecimal.
+ Renamed to ToEDecimal.
 * `EDecimal ToExtendedDecimal(EContext ctx)`<br>
- Converts this rational number to a decimal number and rounds the result to
- the given precision.
+ Deprecated.
+Renamed to ToEDecimal.
+ Renamed to ToEDecimal.
 * `EDecimal ToExtendedDecimalExactIfPossible(EContext ctx)`<br>
- Converts this rational number to a decimal number, but if the result would
- have a nonterminating decimal expansion, rounds that result to the
- given precision.
+ Deprecated.
+Renamed to ToEDecimalExactIfPossible.
+ Renamed to ToEDecimalExactIfPossible.
 * `EFloat ToExtendedFloat()`<br>
- Converts this rational number to a binary number.
+ Deprecated.
+Renamed to ToEFloat.
+ Renamed to ToEFloat.
 * `EFloat ToExtendedFloat(EContext ctx)`<br>
- Converts this rational number to a binary number and rounds the result to
- the given precision.
+ Deprecated.
+Renamed to ToEFloat.
+ Renamed to ToEFloat.
 * `EFloat ToExtendedFloatExactIfPossible(EContext ctx)`<br>
- Converts this rational number to a binary number, but if the result would
- have a nonterminating binary expansion, rounds that result to the
- given precision.
+ Deprecated.
+Renamed to ToEFloatExactIfPossible.
+ Renamed to ToEFloatExactIfPossible.
 * `float ToSingle()`<br>
  Converts this value to a 32-bit floating-point number.
 * `String toString()`<br>
@@ -159,28 +183,62 @@ Arbitrary-precision rational number. This class cannot be inherited.
 ### NaN
     public static final ERational NaN
 A not-a-number value.
-### SignalingNaN
-    public static final ERational SignalingNaN
-A signaling not-a-number value.
-### PositiveInfinity
-    public static final ERational PositiveInfinity
-Positive infinity, greater than any other number.
 ### NegativeInfinity
     public static final ERational NegativeInfinity
 Negative infinity, less than any other number.
-### Zero
-    public static final ERational Zero
-A rational number for zero.
 ### NegativeZero
     public static final ERational NegativeZero
 A rational number for negative zero.
 ### One
     public static final ERational One
 The rational number one.
+### PositiveInfinity
+    public static final ERational PositiveInfinity
+Positive infinity, greater than any other number.
+### SignalingNaN
+    public static final ERational SignalingNaN
+A signaling not-a-number value.
 ### Ten
     public static final ERational Ten
 The rational number ten.
+### Zero
+    public static final ERational Zero
+A rational number for zero.
 ## Method Details
+
+### getDenominator
+    public final EInteger getDenominator()
+Gets this object's denominator.
+
+**Returns:**
+
+* This object's denominator.
+
+### isFinite
+    public final boolean isFinite()
+Gets a value indicating whether this object is finite (not infinity or NaN).
+
+**Returns:**
+
+* True if this object is finite (not infinity or NaN); otherwise,
+ false.
+
+### isNegative
+    public final boolean isNegative()
+Gets a value indicating whether this object's value is negative (including
+ negative zero).
+
+**Returns:**
+
+* True if this object's value is negative; otherwise, false.
+
+### isZero
+    public final boolean isZero()
+Gets a value indicating whether this object's value equals 0.
+
+**Returns:**
+
+* True if this object's value equals 0; otherwise, false.
 
 ### getNumerator
     public final EInteger getNumerator()
@@ -192,6 +250,15 @@ Gets this object's numerator.
  returns the diagnostic information (which will be negative if this
  object is negative).
 
+### signum
+    public final int signum()
+Gets the sign of this rational number.
+
+**Returns:**
+
+* Zero if this value is zero or negative zero; -1 if this value is
+ less than 0; and 1 if this value is greater than 0.
+
 ### getUnsignedNumerator
     public final EInteger getUnsignedNumerator()
 Gets this object's numerator with the sign removed.
@@ -200,42 +267,6 @@ Gets this object's numerator with the sign removed.
 
 * This object's numerator. If this object is a not-a-number value,
  returns the diagnostic information.
-
-### getDenominator
-    public final EInteger getDenominator()
-Gets this object's denominator.
-
-**Returns:**
-
-* This object's denominator.
-
-### equals
-    public boolean equals(Object obj)
-Determines whether this object and another object are equal.
-
-**Overrides:**
-
-* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
-
-**Parameters:**
-
-* <code>obj</code> - An arbitrary object.
-
-**Returns:**
-
-* True if the objects are equal; otherwise, false.
-
-### hashCode
-    public int hashCode()
-Returns the hash code for this instance.
-
-**Overrides:**
-
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
-
-**Returns:**
-
-* A 32-bit hash code.
 
 ### Create
     public static ERational Create(int numeratorSmall, int denominatorSmall)
@@ -264,72 +295,6 @@ Creates a rational number with the given numerator and denominator.
 **Returns:**
 
 * An arbitrary-precision rational number.
-
-### toString
-    public String toString()
-Converts this object to a text string.
-
-**Overrides:**
-
-* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
-
-**Returns:**
-
-* A string representation of this object. The result can be Infinity,
- NaN, or sNaN (with a minus sign before it for negative values), or a
- number of the following form: [-]numerator/denominator.
-
-### FromEInteger
-    public static ERational FromEInteger(EInteger bigint)
-Converts an arbitrary-precision integer to a rational number.
-
-**Parameters:**
-
-* <code>bigint</code> - An arbitrary-precision integer.
-
-**Returns:**
-
-* The exact value of the integer as a rational number.
-
-### ToExtendedDecimal
-    public EDecimal ToExtendedDecimal()
-Converts this rational number to a decimal number.
-
-**Returns:**
-
-* The exact value of the rational number, or not-a-number (NaN) if the
- result can't be exact because it has a nonterminating decimal
- expansion.
-
-### FromSingle
-    public static ERational FromSingle(float flt)
-Converts a 32-bit floating-point number to a rational number. This method
- computes the exact value of the floating point number, not an
- approximation, as is often the case by converting the number to a
- string.
-
-**Parameters:**
-
-* <code>flt</code> - A 32-bit floating-point number.
-
-**Returns:**
-
-* A rational number with the same value as <code>flt</code>.
-
-### FromDouble
-    public static ERational FromDouble(double flt)
-Converts a 64-bit floating-point number to a rational number. This method
- computes the exact value of the floating point number, not an
- approximation, as is often the case by converting the number to a
- string.
-
-**Parameters:**
-
-* <code>flt</code> - A 64-bit floating-point number.
-
-**Returns:**
-
-* A rational number with the same value as <code>flt</code>.
 
 ### CreateNaN
     public static ERational CreateNaN(EInteger diag)
@@ -374,21 +339,20 @@ Creates a not-a-number arbitrary-precision rational number.
 
 * <code>IllegalArgumentException</code> - The parameter <code>diag</code> is less than 0.
 
-### FromEFloat
-    public static ERational FromEFloat(EFloat ef)
-Not documented yet.
+### FromDouble
+    public static ERational FromDouble(double flt)
+Converts a 64-bit floating-point number to a rational number. This method
+ computes the exact value of the floating point number, not an
+ approximation, as is often the case by converting the number to a
+ string.
 
 **Parameters:**
 
-* <code>ef</code> - An arbitrary-precision binary float.
+* <code>flt</code> - A 64-bit floating-point number.
 
 **Returns:**
 
-* An arbitrary-precision rational number.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>ef</code> is null.
+* A rational number with the same value as <code>flt</code>.
 
 ### FromEDecimal
     public static ERational FromEDecimal(EDecimal ef)
@@ -406,119 +370,33 @@ Converts an arbitrary-precision decimal number to a rational number.
 
 * <code>NullPointerException</code> - The parameter <code>ef</code> is null.
 
-### ToExtendedDecimal
-    public EDecimal ToExtendedDecimal(EContext ctx)
-Converts this rational number to a decimal number and rounds the result to
- the given precision.
+### FromEFloat
+    public static ERational FromEFloat(EFloat ef)
+Not documented yet.
 
 **Parameters:**
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ef</code> - An arbitrary-precision binary float.
 
 **Returns:**
 
-* An arbitrary-precision decimal.
-
-### ToExtendedDecimalExactIfPossible
-    public EDecimal ToExtendedDecimalExactIfPossible(EContext ctx)
-Converts this rational number to a decimal number, but if the result would
- have a nonterminating decimal expansion, rounds that result to the
- given precision.
-
-**Parameters:**
-
-* <code>ctx</code> - A precision context object to control the precision. The rounding
- and exponent range settings of this context are ignored. This context
- will be used only if the exact result would have a nonterminating
- decimal expansion. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case this
- method is the same as ToExtendedDecimal.
-
-**Returns:**
-
-* An arbitrary-precision decimal.
-
-### ToExtendedFloat
-    public EFloat ToExtendedFloat()
-Converts this rational number to a binary number.
-
-**Returns:**
-
-* The exact value of the rational number, or not-a-number (NaN) if the
- result can't be exact because it has a nonterminating binary
- expansion.
-
-### ToExtendedFloat
-    public EFloat ToExtendedFloat(EContext ctx)
-Converts this rational number to a binary number and rounds the result to
- the given precision.
-
-**Parameters:**
-
-* <code>ctx</code> - A PrecisionContext object.
-
-**Returns:**
-
-* An arbitrary-precision binary float.
-
-### ToExtendedFloatExactIfPossible
-    public EFloat ToExtendedFloatExactIfPossible(EContext ctx)
-Converts this rational number to a binary number, but if the result would
- have a nonterminating binary expansion, rounds that result to the
- given precision.
-
-**Parameters:**
-
-* <code>ctx</code> - A precision context object to control the precision. The rounding
- and exponent range settings of this context are ignored. This context
- will be used only if the exact result would have a nonterminating
- binary expansion. If HasFlags of the context is true, will also store
- the flags resulting from the operation (the flags are in addition to
- the pre-existing flags). Can be null, in which case this method is
- the same as ToExtendedFloat.
-
-**Returns:**
-
-* An arbitrary-precision binary float.
-
-### isFinite
-    public final boolean isFinite()
-Gets a value indicating whether this object is finite (not infinity or NaN).
-
-**Returns:**
-
-* True if this object is finite (not infinity or NaN); otherwise,
- false.
-
-### ToEInteger
-    public EInteger ToEInteger()
-Converts this value to an arbitrary-precision integer. Any fractional part
- in this value will be discarded when converting to an
- arbitrary-precision integer.
-
-**Returns:**
-
-* An arbitrary-precision integer.
+* An arbitrary-precision rational number.
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+* <code>NullPointerException</code> - The parameter <code>ef</code> is null.
 
-### ToEIntegerExact
-    public EInteger ToEIntegerExact()
-Converts this value to an arbitrary-precision integer, checking whether the
- value is an exact integer.
+### FromEInteger
+    public static ERational FromEInteger(EInteger bigint)
+Converts an arbitrary-precision integer to a rational number.
+
+**Parameters:**
+
+* <code>bigint</code> - An arbitrary-precision integer.
 
 **Returns:**
 
-* An arbitrary-precision integer.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
-
-* <code>ArithmeticException</code> - This object's value is not an exact integer.
+* The exact value of the integer as a rational number.
 
 ### FromInt32
     public static ERational FromInt32(int smallint)
@@ -544,27 +422,20 @@ Not documented yet.
 
 * An ERational object.
 
-### ToDouble
-    public double ToDouble()
-Converts this value to a 64-bit floating-point number. The half-even
- rounding mode is used.
+### FromSingle
+    public static ERational FromSingle(float flt)
+Converts a 32-bit floating-point number to a rational number. This method
+ computes the exact value of the floating point number, not an
+ approximation, as is often the case by converting the number to a
+ string.
+
+**Parameters:**
+
+* <code>flt</code> - A 32-bit floating-point number.
 
 **Returns:**
 
-* The closest 64-bit floating-point number to this value. The return
- value can be positive infinity or negative infinity if this value
- exceeds the range of a 64-bit floating point number.
-
-### ToSingle
-    public float ToSingle()
-Converts this value to a 32-bit floating-point number. The half-even
- rounding mode is used.
-
-**Returns:**
-
-* The closest 32-bit floating-point number to this value. The return
- value can be positive infinity or negative infinity if this value
- exceeds the range of a 32-bit floating point number.
+* A rational number with the same value as <code>flt</code>.
 
 ### Abs
     public ERational Abs()
@@ -574,46 +445,23 @@ Not documented yet.
 
 * An ERational object.
 
-### Negate
-    public ERational Negate()
-Not documented yet.
-
-**Returns:**
-
-* An ERational object.
-
-### CopySign
-    public ERational CopySign(ERational other)
-Not documented yet.
+### Add
+    public ERational Add(ERational otherValue)
+Adds two rational numbers.
 
 **Parameters:**
 
-* <code>other</code> - The parameter <code>other</code> is not documented yet.
+* <code>otherValue</code> - Another arbitrary-precision rational number.
 
 **Returns:**
 
-* An ERational object.
+* The sum of the two numbers. Returns not-a-number (NaN) if either
+ operand is NaN.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>other</code> is null.
-
-### isZero
-    public final boolean isZero()
-Gets a value indicating whether this object's value equals 0.
-
-**Returns:**
-
-* True if this object's value equals 0; otherwise, false.
-
-### signum
-    public final int signum()
-Gets the sign of this rational number.
-
-**Returns:**
-
-* Zero if this value is zero or negative zero; -1 if this value is
- less than 0; and 1 if this value is greater than 0.
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
 
 ### compareTo
     public int compareTo(ERational other)
@@ -658,6 +506,56 @@ Compares an arbitrary-precision decimal number with this instance.
 * Zero if the values are equal; a negative number if this instance is
  less, or a positive number if this instance is greater.
 
+### CopySign
+    public ERational CopySign(ERational other)
+Not documented yet.
+
+**Parameters:**
+
+* <code>other</code> - The parameter <code>other</code> is not documented yet.
+
+**Returns:**
+
+* An ERational object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>other</code> is null.
+
+### Divide
+    public ERational Divide(ERational otherValue)
+Divides this instance by the value of an arbitrary-precision rational number
+ object.
+
+**Parameters:**
+
+* <code>otherValue</code> - An arbitrary-precision rational number.
+
+**Returns:**
+
+* The quotient of the two objects.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
+
+### equals
+    public boolean equals(Object obj)
+Determines whether this object and another object are equal.
+
+**Overrides:**
+
+* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+
+**Parameters:**
+
+* <code>obj</code> - An arbitrary object.
+
+**Returns:**
+
+* True if the objects are equal; otherwise, false.
+
 ### equals
     public boolean equals(ERational other)
 Not documented yet.
@@ -669,6 +567,34 @@ Not documented yet.
 **Returns:**
 
 * A Boolean object.
+
+### hashCode
+    public int hashCode()
+Returns the hash code for this instance.
+
+**Overrides:**
+
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
+
+**Returns:**
+
+* A 32-bit hash code.
+
+### IsInfinity
+    public boolean IsInfinity()
+Gets a value indicating whether this object's value is infinity.
+
+**Returns:**
+
+* True if this object's value is infinity; otherwise, false.
+
+### IsNaN
+    public boolean IsNaN()
+Returns whether this object is a not-a-number value.
+
+**Returns:**
+
+* True if this object is a not-a-number value; otherwise, false.
 
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
@@ -685,31 +611,6 @@ Returns whether this object is positive infinity.
 **Returns:**
 
 * True if this object is positive infinity; otherwise, false.
-
-### IsNaN
-    public boolean IsNaN()
-Returns whether this object is a not-a-number value.
-
-**Returns:**
-
-* True if this object is a not-a-number value; otherwise, false.
-
-### isNegative
-    public final boolean isNegative()
-Gets a value indicating whether this object's value is negative (including
- negative zero).
-
-**Returns:**
-
-* True if this object's value is negative; otherwise, false.
-
-### IsInfinity
-    public boolean IsInfinity()
-Gets a value indicating whether this object's value is infinity.
-
-**Returns:**
-
-* True if this object's value is infinity; otherwise, false.
 
 ### IsQuietNaN
     public boolean IsQuietNaN()
@@ -731,18 +632,44 @@ Returns whether this object is a signaling not-a-number value (which causes
  an error if the value is passed to any arithmetic operation in this
  class); otherwise, false.
 
-### Add
-    public ERational Add(ERational otherValue)
-Adds two rational numbers.
+### Multiply
+    public ERational Multiply(ERational otherValue)
+Multiplies this instance by the value of an arbitrary-precision rational
+ number.
 
 **Parameters:**
 
-* <code>otherValue</code> - Another arbitrary-precision rational number.
+* <code>otherValue</code> - An arbitrary-precision rational number.
 
 **Returns:**
 
-* The sum of the two numbers. Returns not-a-number (NaN) if either
- operand is NaN.
+* The product of the two numbers.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
+ null.
+
+### Negate
+    public ERational Negate()
+Not documented yet.
+
+**Returns:**
+
+* An ERational object.
+
+### Remainder
+    public ERational Remainder(ERational otherValue)
+Finds the remainder that results when this instance is divided by the value
+ of an arbitrary-precision rational number.
+
+**Parameters:**
+
+* <code>otherValue</code> - An arbitrary-precision rational number.
+
+**Returns:**
+
+* The remainder of the two objects.
 
 **Throws:**
 
@@ -766,56 +693,171 @@ Subtracts an arbitrary-precision rational number from this instance.
 * <code>NullPointerException</code> - The parameter <code>otherValue</code> is
  null.
 
-### Multiply
-    public ERational Multiply(ERational otherValue)
-Multiplies this instance by the value of an arbitrary-precision rational
- number.
-
-**Parameters:**
-
-* <code>otherValue</code> - An arbitrary-precision rational number.
+### ToDouble
+    public double ToDouble()
+Converts this value to a 64-bit floating-point number. The half-even
+ rounding mode is used.
 
 **Returns:**
 
-* The product of the two numbers.
+* The closest 64-bit floating-point number to this value. The return
+ value can be positive infinity or negative infinity if this value
+ exceeds the range of a 64-bit floating point number.
 
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
- null.
-
-### Divide
-    public ERational Divide(ERational otherValue)
-Divides this instance by the value of an arbitrary-precision rational number
- object.
-
-**Parameters:**
-
-* <code>otherValue</code> - An arbitrary-precision rational number.
+### ToEInteger
+    public EInteger ToEInteger()
+Converts this value to an arbitrary-precision integer. Any fractional part
+ in this value will be discarded when converting to an
+ arbitrary-precision integer.
 
 **Returns:**
 
-* The quotient of the two objects.
+* An arbitrary-precision integer.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
- null.
+* <code>ArithmeticException</code> - This object's value is infinity or NaN.
 
-### Remainder
-    public ERational Remainder(ERational otherValue)
-Finds the remainder that results when this instance is divided by the value
- of an arbitrary-precision rational number.
-
-**Parameters:**
-
-* <code>otherValue</code> - An arbitrary-precision rational number.
+### ToEIntegerExact
+    public EInteger ToEIntegerExact()
+Converts this value to an arbitrary-precision integer, checking whether the
+ value is an exact integer.
 
 **Returns:**
 
-* The remainder of the two objects.
+* An arbitrary-precision integer.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>otherValue</code> is
- null.
+* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+
+* <code>ArithmeticException</code> - This object's value is not an exact integer.
+
+### ToEDecimal
+    public EDecimal ToEDecimal()
+Converts this rational number to a decimal number.
+
+**Returns:**
+
+* The exact value of the rational number, or not-a-number (NaN) if the
+ result can't be exact because it has a nonterminating decimal
+ expansion.
+
+### ToEDecimal
+    public EDecimal ToEDecimal(EContext ctx)
+Converts this rational number to a decimal number and rounds the result to
+ the given precision.
+
+**Parameters:**
+
+* <code>ctx</code> - A PrecisionContext object.
+
+**Returns:**
+
+* An arbitrary-precision decimal.
+
+### ToEDecimalExactIfPossible
+    public EDecimal ToEDecimalExactIfPossible(EContext ctx)
+Converts this rational number to a decimal number, but if the result would
+ have a nonterminating decimal expansion, rounds that result to the
+ given precision.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context object to control the precision. The rounding
+ and exponent range settings of this context are ignored. This context
+ will be used only if the exact result would have a nonterminating
+ decimal expansion. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case this
+ method is the same as ToExtendedDecimal.
+
+**Returns:**
+
+* An arbitrary-precision decimal.
+
+### ToExtendedDecimal
+    @Deprecated public EDecimal ToExtendedDecimal()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToEDecimal.</span>
+### ToExtendedDecimal
+    @Deprecated public EDecimal ToExtendedDecimal(EContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToEDecimal.</span>
+### ToExtendedDecimalExactIfPossible
+    @Deprecated public EDecimal ToExtendedDecimalExactIfPossible(EContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToEDecimalExactIfPossible.</span>
+### ToEFloat
+    public EFloat ToEFloat()
+Converts this rational number to a binary number.
+
+**Returns:**
+
+* The exact value of the rational number, or not-a-number (NaN) if the
+ result can't be exact because it has a nonterminating binary
+ expansion.
+
+### ToEFloat
+    public EFloat ToEFloat(EContext ctx)
+Converts this rational number to a binary number and rounds the result to
+ the given precision.
+
+**Parameters:**
+
+* <code>ctx</code> - A PrecisionContext object.
+
+**Returns:**
+
+* An arbitrary-precision binary float.
+
+### ToEFloatExactIfPossible
+    public EFloat ToEFloatExactIfPossible(EContext ctx)
+Converts this rational number to a binary number, but if the result would
+ have a nonterminating binary expansion, rounds that result to the
+ given precision.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context object to control the precision. The rounding
+ and exponent range settings of this context are ignored. This context
+ will be used only if the exact result would have a nonterminating
+ binary expansion. If HasFlags of the context is true, will also store
+ the flags resulting from the operation (the flags are in addition to
+ the pre-existing flags). Can be null, in which case this method is
+ the same as ToExtendedFloat.
+
+**Returns:**
+
+* An arbitrary-precision binary float.
+
+### ToExtendedFloat
+    @Deprecated public EFloat ToExtendedFloat()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToEFloat.</span>
+### ToExtendedFloat
+    @Deprecated public EFloat ToExtendedFloat(EContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToEFloat.</span>
+### ToExtendedFloatExactIfPossible
+    @Deprecated public EFloat ToExtendedFloatExactIfPossible(EContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToEFloatExactIfPossible.</span>
+### ToSingle
+    public float ToSingle()
+Converts this value to a 32-bit floating-point number. The half-even
+ rounding mode is used.
+
+**Returns:**
+
+* The closest 32-bit floating-point number to this value. The return
+ value can be positive infinity or negative infinity if this value
+ exceeds the range of a 32-bit floating point number.
+
+### toString
+    public String toString()
+Converts this object to a text string.
+
+**Overrides:**
+
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+
+**Returns:**
+
+* A string representation of this object. The result can be Infinity,
+ NaN, or sNaN (with a minus sign before it for negative values), or a
+ number of the following form: [-]numerator/denominator.
