@@ -758,6 +758,15 @@ Converts an arbitrary-precision integer to an arbitrary precision decimal.
 ### FromExtendedFloat
     @Deprecated public static EDecimal FromExtendedFloat(EFloat ef)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to FromEFloat.</span>
+
+**Parameters:**
+
+* <code>ef</code> - Not documented yet.
+
+**Returns:**
+
+* An EDecimal object.
+
 ### FromEFloat
     public static EDecimal FromEFloat(EFloat bigfloat)
 Creates a decimal number from an arbitrary-precision binary floating-point
@@ -1613,10 +1622,11 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
 
 * <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
-* <code>exponent</code> - The desired exponent. A negative number places the cutoff
- point to the right of the usual decimal point (so a negative number
- means the number of decimal places to round to). A positive number
- places the cutoff point to the left of the usual decimal point.
+* <code>desiredExponentSmall</code> - The desired exponent. A negative number places
+ the cutoff point to the right of the usual decimal point (so a
+ negative number means the number of decimal places to round to). A
+ positive number places the cutoff point to the left of the usual
+ decimal point.
 
 **Returns:**
 
@@ -1635,10 +1645,11 @@ Divides two arbitrary-precision decimal numbers, and gives a particular
 
 * <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
-* <code>exponent</code> - The desired exponent. A negative number places the cutoff
- point to the right of the usual decimal point (so a negative number
- means the number of decimal places to round to). A positive number
- places the cutoff point to the left of the usual decimal point.
+* <code>desiredExponentInt</code> - The desired exponent. A negative number places the
+ cutoff point to the right of the usual decimal point (so a negative
+ number means the number of decimal places to round to). A positive
+ number places the cutoff point to the left of the usual decimal
+ point.
 
 **Returns:**
 
@@ -2387,12 +2398,12 @@ Returns a decimal number with the same value as this one but a new
 
 **Parameters:**
 
-* <code>desiredExponentSmall</code> - The desired exponent for the result. The
- exponent is the number of fractional digits in the result, expressed
- as a negative number. Can also be positive, which eliminates
- lower-order places from the number. For example, -3 means round to
- the thousandth (10^-3, 0.0001), and 3 means round to the thousand
- (10^3, 1000). A value of 0 rounds the number to an integer.
+* <code>desiredExponentInt</code> - The desired exponent for the result. The exponent
+ is the number of fractional digits in the result, expressed as a
+ negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
 
 * <code>rounding</code> - A rounding mode to use in case the result needs to be
  rounded to fit the given exponent.
@@ -2427,12 +2438,12 @@ Returns a decimal number with the same value but a new exponent. <p>Note
 
 **Parameters:**
 
-* <code>desiredExponentSmall</code> - The desired exponent for the result. The
- exponent is the number of fractional digits in the result, expressed
- as a negative number. Can also be positive, which eliminates
- lower-order places from the number. For example, -3 means round to
- the thousandth (10^-3, 0.0001), and 3 means round to the thousand
- (10^3, 1000). A value of 0 rounds the number to an integer.
+* <code>desiredExponentInt</code> - The desired exponent for the result. The exponent
+ is the number of fractional digits in the result, expressed as a
+ negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
 
 * <code>ctx</code> - A precision context to control precision and rounding of the
  result. If HasFlags of the context is true, will also store the flags
