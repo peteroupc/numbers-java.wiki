@@ -71,12 +71,12 @@ Arbitrary-precision rational number. This class cannot be inherited.
  Determines whether this object and another object are equal.
 * `static ERational FromDouble(double flt)`<br>
  Converts a 64-bit floating-point number to a rational number.
+* `static ERational FromEDecimal(EDecimal ef)`<br>
+ Converts an arbitrary-precision decimal number to a rational number.
+* `static ERational FromEFloat(EFloat ef)`<br>
+ Not documented yet.
 * `static ERational FromEInteger(EInteger bigint)`<br>
  Converts an arbitrary-precision integer to a rational number.
-* `static ERational FromExtendedDecimal(EDecimal ef)`<br>
- Converts an arbitrary-precision decimal number to a rational number.
-* `static ERational FromExtendedFloat(EFloat ef)`<br>
- Not documented yet.
 * `static ERational FromInt32(int smallint)`<br>
  Not documented yet.
 * `static ERational FromInt64(long longInt)`<br>
@@ -374,8 +374,8 @@ Creates a not-a-number arbitrary-precision rational number.
 
 * <code>IllegalArgumentException</code> - The parameter <code>diag</code> is less than 0.
 
-### FromExtendedFloat
-    public static ERational FromExtendedFloat(EFloat ef)
+### FromEFloat
+    public static ERational FromEFloat(EFloat ef)
 Not documented yet.
 
 **Parameters:**
@@ -390,8 +390,8 @@ Not documented yet.
 
 * <code>NullPointerException</code> - The parameter <code>ef</code> is null.
 
-### FromExtendedDecimal
-    public static ERational FromExtendedDecimal(EDecimal ef)
+### FromEDecimal
+    public static ERational FromEDecimal(EDecimal ef)
 Converts an arbitrary-precision decimal number to a rational number.
 
 **Parameters:**
@@ -588,7 +588,7 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>other</code> - Not documented yet.
+* <code>other</code> - The parameter <code>other</code> is not documented yet.
 
 **Returns:**
 

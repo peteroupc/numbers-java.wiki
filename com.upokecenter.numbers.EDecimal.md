@@ -163,12 +163,14 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  Divides this arbitrary-precision decimal number by another
  arbitrary-precision decimal number.
 * `EDecimal[] DivideAndRemainderNaturalScale(EDecimal divisor)`<br>
- Calculates the quotient and remainder using the DivideToIntegerNaturalScale
- and the formula in RemainderNaturalScale.
+ Deprecated.
+Renamed to DivRemNaturalScale.
+ Renamed to DivRemNaturalScale.
 * `EDecimal[] DivideAndRemainderNaturalScale(EDecimal divisor,
                               EContext ctx)`<br>
- Calculates the quotient and remainder using the DivideToIntegerNaturalScale
- and the formula in RemainderNaturalScale.
+ Deprecated.
+Renamed to DivRemNaturalScale.
+ Renamed to DivRemNaturalScale.
 * `EDecimal DivideToExponent(EDecimal divisor,
                 EInteger exponent)`<br>
  Divides two arbitrary-precision decimal numbers, and gives a particular
@@ -232,6 +234,13 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
                     ERounding rounding)`<br>
  Divides this object by another decimal number and returns a result with the
  same exponent as this object (the dividend).
+* `EDecimal[] DivRemNaturalScale(EDecimal divisor)`<br>
+ Calculates the quotient and remainder using the DivideToIntegerNaturalScale
+ and the formula in RemainderNaturalScale.
+* `EDecimal[] DivRemNaturalScale(EDecimal divisor,
+                  EContext ctx)`<br>
+ Calculates the quotient and remainder using the DivideToIntegerNaturalScale
+ and the formula in RemainderNaturalScale.
 * `boolean equals(EDecimal other)`<br>
  Determines whether this object's mantissa and exponent are equal to
  those of another object.
@@ -244,11 +253,15 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  object's value.
 * `static EDecimal FromDouble(double dbl)`<br>
  Creates a decimal number from a 64-bit binary floating-point number.
-* `static EDecimal FromEInteger(EInteger bigint)`<br>
- Converts an arbitrary-precision integer to an arbitrary precision decimal.
-* `static EDecimal FromExtendedFloat(EFloat bigfloat)`<br>
+* `static EDecimal FromEFloat(EFloat bigfloat)`<br>
  Creates a decimal number from an arbitrary-precision binary floating-point
  number.
+* `static EDecimal FromEInteger(EInteger bigint)`<br>
+ Converts an arbitrary-precision integer to an arbitrary precision decimal.
+* `static EDecimal FromExtendedFloat(EFloat ef)`<br>
+ Deprecated.
+Renamed to FromEFloat.
+ Renamed to FromEFloat.
 * `static EDecimal FromInt32(int valueSmaller)`<br>
  Creates a decimal number from a 32-bit signed integer.
 * `static EDecimal FromInt64(long valueSmall)`<br>
@@ -501,6 +514,7 @@ Renamed to RoundToIntegerNoRoundedFlag.
 * `EDecimal Sqrt(EContext ctx)`<br>
  Finds the square root of this object's value.
 * `EDecimal SquareRoot(EContext ctx)`<br>
+ Finds the square root of this object's value.
 * `EDecimal Subtract(EDecimal otherValue)`<br>
  Subtracts an arbitrary-precision decimal number from this instance and
  returns the result.
@@ -739,7 +753,10 @@ Converts an arbitrary-precision integer to an arbitrary precision decimal.
 * An arbitrary-precision decimal number with the exponent set to 0.
 
 ### FromExtendedFloat
-    public static EDecimal FromExtendedFloat(EFloat bigfloat)
+    @Deprecated public static EDecimal FromExtendedFloat(EFloat ef)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to FromEFloat.</span>
+### FromEFloat
+    public static EDecimal FromEFloat(EFloat bigfloat)
 Creates a decimal number from an arbitrary-precision binary floating-point
  number.
 
@@ -1095,7 +1112,7 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>other</code> - Not documented yet.
+* <code>other</code> - The parameter <code>other</code> is not documented yet.
 
 **Returns:**
 
@@ -1225,7 +1242,7 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>other</code> - Not documented yet.
+* <code>other</code> - The parameter <code>other</code> is not documented yet.
 
 **Returns:**
 
@@ -1237,9 +1254,9 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>other</code> - Not documented yet.
+* <code>other</code> - The parameter <code>other</code> is not documented yet.
 
-* <code>ctx</code> - Not documented yet.
+* <code>ctx</code> - The parameter <code>ctx</code> is not documented yet.
 
 **Returns:**
 
@@ -1251,7 +1268,7 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>other</code> - Not documented yet.
+* <code>other</code> - The parameter <code>other</code> is not documented yet.
 
 **Returns:**
 
@@ -1324,7 +1341,44 @@ Divides this arbitrary-precision decimal number by another
  not exact.
 
 ### DivideAndRemainderNaturalScale
-    public EDecimal[] DivideAndRemainderNaturalScale(EDecimal divisor)
+    @Deprecated public EDecimal[] DivideAndRemainderNaturalScale(EDecimal divisor)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to DivRemNaturalScale.</span>
+
+**Parameters:**
+
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
+
+**Returns:**
+
+* A 2 element array consisting of the quotient and remainder in that
+ order.
+
+### DivideAndRemainderNaturalScale
+    @Deprecated public EDecimal[] DivideAndRemainderNaturalScale(EDecimal divisor, EContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to DivRemNaturalScale.</span>
+
+**Parameters:**
+
+* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
+
+* <code>ctx</code> - A precision context object to control the precision, rounding,
+ and exponent range of the result. This context will be used only in
+ the division portion of the remainder calculation; as a result, it's
+ possible for the remainder to have a higher precision than given in
+ this context. Flags will be set on the given context only if the
+ context's HasFlags is true and the integer part of the division
+ result doesn't fit the precision and exponent range without rounding.
+ Can be null, in which the precision is unlimited and no additional
+ rounding, other than the rounding down to an integer after division,
+ is needed.
+
+**Returns:**
+
+* A 2 element array consisting of the quotient and remainder in that
+ order.
+
+### DivRemNaturalScale
+    public EDecimal[] DivRemNaturalScale(EDecimal divisor)
 Calculates the quotient and remainder using the DivideToIntegerNaturalScale
  and the formula in RemainderNaturalScale.
 
@@ -1337,8 +1391,8 @@ Calculates the quotient and remainder using the DivideToIntegerNaturalScale
 * A 2 element array consisting of the quotient and remainder in that
  order.
 
-### DivideAndRemainderNaturalScale
-    public EDecimal[] DivideAndRemainderNaturalScale(EDecimal divisor, EContext ctx)
+### DivRemNaturalScale
+    public EDecimal[] DivRemNaturalScale(EDecimal divisor, EContext ctx)
 Calculates the quotient and remainder using the DivideToIntegerNaturalScale
  and the formula in RemainderNaturalScale.
 
@@ -2782,9 +2836,48 @@ Returns a decimal number with the same value as this object but rounded to
 ### RoundToIntegralExact
     @Deprecated public EDecimal RoundToIntegralExact(EContext ctx)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to RoundToIntegerExact.</span>
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ default rounding mode is HalfEven.
+
+**Returns:**
+
+* A decimal number rounded to the closest integer representable in the
+ given precision. Signals FlagInvalid and returns not-a-number (NaN)
+ if the result can't fit the given precision without rounding. Signals
+ FlagInvalid and returns not-a-number (NaN) if the precision context
+ defines an exponent range, the new exponent must be changed to 0 when
+ rounding, and 0 is outside of the valid range of the precision
+ context.
+
 ### RoundToIntegralNoRoundedFlag
     @Deprecated public EDecimal RoundToIntegralNoRoundedFlag(EContext ctx)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to RoundToIntegerNoRoundedFlag.</span>
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision and rounding of the
+ result. If HasFlags of the context is true, will also store the flags
+ resulting from the operation (the flags are in addition to the
+ pre-existing flags), except that this function will never add the
+ FlagRounded and FlagInexact flags (the only difference between this
+ and RoundToExponentExact). Can be null, in which case the default
+ rounding mode is HalfEven.
+
+**Returns:**
+
+* A decimal number rounded to the closest integer representable in the
+ given precision. If the result can't fit the precision, additional
+ digits are discarded to make it fit. Signals FlagInvalid and returns
+ not-a-number (NaN) if the precision context defines an exponent
+ range, the new exponent must be changed to 0 when rounding, and 0 is
+ outside of the valid range of the precision context.
+
 ### RoundToPrecision
     public EDecimal RoundToPrecision(EContext ctx)
 Rounds this object&#x27;s value to a given precision, using the given
@@ -2888,6 +2981,26 @@ Finds the square root of this object&#x27;s value.
 
 ### SquareRoot
     public EDecimal SquareRoot(EContext ctx)
+Finds the square root of this object&#x27;s value.
+
+**Parameters:**
+
+* <code>ctx</code> - A precision context to control precision, rounding, and exponent
+ range of the result. If HasFlags of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). <i>This parameter cannot be
+ null, as the square root function's results are generally not exact
+ for many inputs.</i> (Unlike in the General Decimal Arithmetic
+ Specification, any rounding mode is allowed.)
+
+**Returns:**
+
+* The square root. Signals the flag FlagInvalid and returns NaN if
+ this object is less than 0 (the square root would be a complex
+ number, but the return value is still NaN). Signals FlagInvalid and
+ returns not-a-number (NaN) if the parameter <code>ctx</code> is null or
+ the precision is unlimited (the context's Precision property is 0).
+
 ### Subtract
     public EDecimal Subtract(EDecimal otherValue)
 Subtracts an arbitrary-precision decimal number from this instance and

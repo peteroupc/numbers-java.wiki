@@ -130,9 +130,15 @@ Renamed to ToInt64Unchecked.
 * `byte[] ToBytes(boolean littleEndian)`<br>
  Returns a byte array of this integer's value.
 * `int ToInt32Checked()`<br>
+ Converts this object's value to a 32-bit signed integer, throwing an
+ exception if it can't fit.
 * `int ToInt32Unchecked()`<br>
+ Converts this object's value to a 32-bit signed integer.
 * `long ToInt64Checked()`<br>
+ Converts this object's value to a 64-bit signed integer, throwing an
+ exception if it can't fit.
 * `long ToInt64Unchecked()`<br>
+ Converts this object's value to a 64-bit signed integer.
 * `String ToRadixString(int radix)`<br>
  Generates a string representing the value of this object, in the given
  radix.
@@ -855,12 +861,54 @@ Returns a byte array of this integer&#x27;s value. The byte array will take
 
 ### ToInt32Checked
     public int ToInt32Checked()
+Converts this object's value to a 32-bit signed integer, throwing an
+ exception if it can't fit.
+
+**Returns:**
+
+* A 32-bit signed integer.
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is too big to fit a
+ 32-bit signed integer.
+
 ### ToInt32Unchecked
     public int ToInt32Unchecked()
+Converts this object's value to a 32-bit signed integer. If the value can't
+ fit in a 32-bit integer, returns the lower 32 bits of this object's
+ two's complement representation (in which case the return value might
+ have a different sign than this object's value).
+
+**Returns:**
+
+* A 32-bit signed integer.
+
 ### ToInt64Checked
     public long ToInt64Checked()
+Converts this object's value to a 64-bit signed integer, throwing an
+ exception if it can't fit.
+
+**Returns:**
+
+* A 64-bit signed integer.
+
+**Throws:**
+
+* <code>ArithmeticException</code> - This object's value is too big to fit a
+ 64-bit signed integer.
+
 ### ToInt64Unchecked
     public long ToInt64Unchecked()
+Converts this object's value to a 64-bit signed integer. If the value can't
+ fit in a 64-bit integer, returns the lower 64 bits of this object's
+ two's complement representation (in which case the return value might
+ have a different sign than this object's value).
+
+**Returns:**
+
+* A 64-bit signed integer.
+
 ### ToRadixString
     public String ToRadixString(int radix)
 Generates a string representing the value of this object, in the given
