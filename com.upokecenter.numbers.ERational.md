@@ -49,7 +49,8 @@ Arbitrary-precision rational number. This class cannot be inherited.
 * `int CompareToDecimal(EDecimal other)`<br>
  Compares an arbitrary-precision decimal number with this instance.
 * `ERational CopySign(ERational other)`<br>
- Not documented yet.
+ Returns a number with the same value as this one, but copying the sign
+ (positive or negative) of another number.
 * `static ERational Create(EInteger numerator,
       EInteger denominator)`<br>
  Creates a rational number with the given numerator and denominator.
@@ -77,6 +78,14 @@ Arbitrary-precision rational number. This class cannot be inherited.
  Not documented yet.
 * `static ERational FromEInteger(EInteger bigint)`<br>
  Converts an arbitrary-precision integer to a rational number.
+* `static ERational FromExtendedDecimal(EDecimal ef)`<br>
+ Deprecated.
+Renamed to FromEDecimal.
+ Renamed to FromEDecimal.
+* `static ERational FromExtendedFloat(EFloat ef)`<br>
+ Deprecated.
+Renamed to FromEFloat.
+ Renamed to FromEFloat.
 * `static ERational FromInt32(int smallint)`<br>
  Not documented yet.
 * `static ERational FromInt64(long longInt)`<br>
@@ -354,6 +363,38 @@ Converts a 64-bit floating-point number to a rational number. This method
 
 * A rational number with the same value as <code>flt</code>.
 
+### FromExtendedDecimal
+    @Deprecated public static ERational FromExtendedDecimal(EDecimal ef)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to FromEDecimal.</span>
+
+**Parameters:**
+
+* <code>ef</code> - An arbitrary-precision decimal number.
+
+**Returns:**
+
+* An arbitrary-precision rational number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>ef</code> is null.
+
+### FromExtendedFloat
+    @Deprecated public static ERational FromExtendedFloat(EFloat ef)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to FromEFloat.</span>
+
+**Parameters:**
+
+* <code>ef</code> - An arbitrary-precision binary float.
+
+**Returns:**
+
+* An arbitrary-precision rational number.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>ef</code> is null.
+
 ### FromEDecimal
     public static ERational FromEDecimal(EDecimal ef)
 Converts an arbitrary-precision decimal number to a rational number.
@@ -508,15 +549,16 @@ Compares an arbitrary-precision decimal number with this instance.
 
 ### CopySign
     public ERational CopySign(ERational other)
-Not documented yet.
+Returns a number with the same value as this one, but copying the sign
+ (positive or negative) of another number.
 
 **Parameters:**
 
-* <code>other</code> - The parameter <code>other</code> is not documented yet.
+* <code>other</code> - A number whose sign will be copied.
 
 **Returns:**
 
-* An ERational object.
+* An arbitrary-precision rational number.
 
 **Throws:**
 
@@ -750,7 +792,7 @@ Converts this rational number to a decimal number and rounds the result to
 
 **Parameters:**
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - An EContext object.
 
 **Returns:**
 
@@ -764,13 +806,13 @@ Converts this rational number to a decimal number, but if the result would
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context object to control the precision. The rounding
- and exponent range settings of this context are ignored. This context
- will be used only if the exact result would have a nonterminating
- decimal expansion. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case this
- method is the same as ToExtendedDecimal.
+* <code>ctx</code> - An arithmetic context object to control the precision. The
+ rounding and exponent range settings of this context are ignored.
+ This context will be used only if the exact result would have a
+ nonterminating decimal expansion. If <code>HasFlags</code> of the context
+ is true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case this method is the same as ToExtendedDecimal.
 
 **Returns:**
 
@@ -802,7 +844,7 @@ Converts this rational number to a binary number and rounds the result to
 
 **Parameters:**
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - An EContext object.
 
 **Returns:**
 
@@ -816,13 +858,13 @@ Converts this rational number to a binary number, but if the result would
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context object to control the precision. The rounding
- and exponent range settings of this context are ignored. This context
- will be used only if the exact result would have a nonterminating
- binary expansion. If HasFlags of the context is true, will also store
- the flags resulting from the operation (the flags are in addition to
- the pre-existing flags). Can be null, in which case this method is
- the same as ToExtendedFloat.
+* <code>ctx</code> - An arithmetic context object to control the precision. The
+ rounding and exponent range settings of this context are ignored.
+ This context will be used only if the exact result would have a
+ nonterminating binary expansion. If <code>HasFlags</code> of the context
+ is true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case this method is the same as ToExtendedFloat.
 
 **Returns:**
 
