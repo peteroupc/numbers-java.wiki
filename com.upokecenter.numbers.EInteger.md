@@ -32,6 +32,8 @@ Renamed to ToInt64Unchecked.
  Renamed to ToInt64Unchecked.
 * `boolean CanFitInInt32()`<br>
  Returns whether this object's value can fit in a 32-bit signed integer.
+* `boolean CanFitInInt64()`<br>
+ Not documented yet.
 * `int compareTo(EInteger other)`<br>
  Compares an arbitrary-precision integer with this instance.
 * `EInteger Divide(EInteger bigintDivisor)`<br>
@@ -45,9 +47,9 @@ Renamed to ToInt64Unchecked.
          boolean littleEndian)`<br>
  Initializes an arbitrary-precision integer from an array of bytes.
 * `static EInteger FromInt32(int intValue)`<br>
- Not documented yet.
+ Converts a 32-bit signed integer to an arbitrary-precision integer.
 * `static EInteger FromInt64(long longerValue)`<br>
- Converts a 64-bit signed integer to a big integer.
+ Converts a 64-bit signed integer to an arbitrary-precision integer.
 * `static EInteger FromRadixString(String str,
                int radix)`<br>
  Converts a string to an arbitrary-precision integer.
@@ -69,7 +71,7 @@ Renamed to ToInt64Unchecked.
 * `int GetLowBit()`<br>
  Gets the lowest set bit in this number's absolute value.
 * `static EInteger getOne()`<br>
- Gets a value not documented yet.
+ Gets the number 1 as an arbitrary-precision integer.
 * `boolean GetSignedBit(int index)`<br>
  Returns whether a bit is set in the two's-complement representation of this
  object's value.
@@ -149,11 +151,11 @@ Renamed to ToInt64Unchecked.
 
 ### getOne
     public static EInteger getOne()
-Gets a value not documented yet.
+Gets the number 1 as an arbitrary-precision integer.
 
 **Returns:**
 
-* A value not documented yet.
+* The number 1 as an arbitrary-precision integer.
 
 ### getTen
     public static EInteger getTen()
@@ -244,23 +246,24 @@ Initializes an arbitrary-precision integer from an array of bytes.
 
 ### FromInt32
     public static EInteger FromInt32(int intValue)
-Not documented yet.
+Converts a 32-bit signed integer to an arbitrary-precision integer.
 
 **Parameters:**
 
-* <code>intValue</code> - The parameter <code>intValue</code> is not documented yet.
+* <code>intValue</code> - A 32-bit signed integer.
 
 **Returns:**
 
-* An EInteger object.
+* An arbitrary-precision integer with the same value as the 64-bit
+ number.
 
 ### FromInt64
     public static EInteger FromInt64(long longerValue)
-Converts a 64-bit signed integer to a big integer.
+Converts a 64-bit signed integer to an arbitrary-precision integer.
 
 **Parameters:**
 
-* <code>longerValue</code> - The parameter <code>longerValue</code> is not documented yet.
+* <code>longerValue</code> - A 64-bit signed integer.
 
 **Returns:**
 
@@ -467,6 +470,14 @@ Returns whether this object's value can fit in a 32-bit signed integer.
 
 * True if this object's value is MinValue or greater, and MaxValue or
  less; otherwise, false.
+
+### CanFitInInt64
+    public boolean CanFitInInt64()
+Not documented yet.
+
+**Returns:**
+
+* A Boolean object.
 
 ### compareTo
     public int compareTo(EInteger other)

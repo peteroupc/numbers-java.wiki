@@ -16,7 +16,7 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  will throw an exception.</p> <p>When an arithmetic operation signals
  the flag FlagInvalid, FlagOverflow, or FlagDivideByZero, it will not
  throw an exception too, unless the operation's trap is enabled in the
- precision context (see PrecisionContext's Traps property).</p> <p>An
+ precision context (see EContext's Traps property).</p> <p>An
  arbitrary-precision binary float value can be serialized in one of
  the following ways:</p> <ul> <li>By calling the toString() method.
  However, not all strings can be converted back to an
@@ -88,17 +88,21 @@ Represents an arbitrary-precision binary floating-point number. Consists of
  Compares the mathematical values of this object and another object, treating
  quiet NaN as signaling.
 * `int CompareToTotal(EFloat other)`<br>
- Not documented yet.
+ Compares the values of this object and another object, imposing a total
+ ordering on all possible values.
 * `int CompareToTotal(EFloat other,
               EContext ctx)`<br>
- Not documented yet.
+ Compares the values of this object and another object, imposing a total
+ ordering on all possible values.
 * `int CompareToTotalMagnitude(EFloat other)`<br>
- Not documented yet.
+ Compares the absolute values of this object and another object, imposing a
+ total ordering on all possible values (ignoring their signs).
 * `EFloat CompareToWithContext(EFloat other,
                     EContext ctx)`<br>
  Compares the mathematical values of this object and another object.
 * `EFloat CopySign(EFloat other)`<br>
- Not documented yet.
+ Returns a number with the same value as this one, but copying the sign
+ (positive or negative) of another number.
 * `static EFloat Create(EInteger mantissa,
       EInteger exponent)`<br>
  Creates a number with the value exponent*2^mantissa.
@@ -618,7 +622,7 @@ Creates a not-a-number arbitrary-precision binary float.
 
 * <code>negative</code> - Whether the return value is negative.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - An EContext object.
 
 **Returns:**
 
@@ -700,22 +704,22 @@ Creates a binary float from a 32-bit floating-point number. This method
     public static EFloat FromString(String str, int offset, int length, EContext ctx)
 Creates a binary float from a string that represents a number. Note that if
  the string contains a negative exponent, the resulting value might
- not be exact. However, the resulting binary float will contain enough
- precision to accurately convert it to a 32-bit or 64-bit floating
- point number (float or double). <p>The format of the string generally
- consists of:</p> <ul> <li>An optional plus sign ("+" , U+002B) or
- minus sign ("-", U+002D) (if '-' , the value is negative.)</li>
- <li>One or more digits, with a single optional decimal point after
- the first digit and before the last digit.</li> <li>Optionally,
- "E+"/"e+" (positive exponent) or "E-"/"e-" (negative exponent) plus
- one or more digits specifying the exponent.</li></ul> <p>The string
- can also be "-INF", "-Infinity", "Infinity", "INF", quiet NaN ("NaN")
- followed by any number of digits, or signaling NaN ("sNaN") followed
- by any number of digits, all in any combination of upper and lower
- case.</p> <p>All characters mentioned above are the corresponding
- characters in the Basic Latin range. In particular, the digits must
- be the basic digits 0 to 9 (U + 0030 to U + 0039). The string is not
- allowed to contain white space characters, including spaces.</p>
+ not be exact, in which case the resulting binary float will be an
+ approximation of this decimal number's value. <p>The format of the
+ string generally consists of:</p> <ul> <li>An optional plus sign ("+"
+ , U+002B) or minus sign ("-", U+002D) (if '-' , the value is
+ negative.)</li> <li>One or more digits, with a single optional
+ decimal point after the first digit and before the last digit.</li>
+ <li>Optionally, "E+"/"e+" (positive exponent) or "E-"/"e-" (negative
+ exponent) plus one or more digits specifying the exponent.</li></ul>
+ <p>The string can also be "-INF", "-Infinity", "Infinity", "INF",
+ quiet NaN ("NaN") followed by any number of digits, or signaling NaN
+ ("sNaN") followed by any number of digits, all in any combination of
+ upper and lower case.</p> <p>All characters mentioned above are the
+ corresponding characters in the Basic Latin range. In particular, the
+ digits must be the basic digits 0 to 9 (U + 0030 to U + 0039). The string
+ is not allowed to contain white space characters, including
+ spaces.</p>
 
 **Parameters:**
 
@@ -725,7 +729,7 @@ Creates a binary float from a string that represents a number. Note that if
 
 * <code>length</code> - The length, in code units, of the desired portion of <code>str</code> (but not more than <code>str</code> 's length).
 
-* <code>ctx</code> - A PrecisionContext object specifying the precision, rounding, and
+* <code>ctx</code> - An EContext object specifying the precision, rounding, and
  exponent range to apply to the parsed number. Can be null.
 
 **Returns:**
@@ -761,7 +765,7 @@ Not documented yet.
 
 * <code>str</code> - A text string.
 
-* <code>ctx</code> - A PrecisionContext object specifying the precision, rounding, and
+* <code>ctx</code> - An EContext object specifying the precision, rounding, and
  exponent range to apply to the parsed number. Can be null.
 
 **Returns:**
@@ -806,10 +810,10 @@ Gets the greater value between two binary floats.
 
 * <code>second</code> - Another arbitrary-precision binary float.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -840,10 +844,10 @@ Gets the greater value between two values, ignoring their signs. If the
 
 * <code>second</code> - An arbitrary-precision binary float. (3).
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -874,10 +878,10 @@ Gets the lesser value between two binary floats.
 
 * <code>second</code> - Another arbitrary-precision binary float.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -908,10 +912,10 @@ Gets the lesser value between two values, ignoring their signs. If the
 
 * <code>second</code> - An arbitrary-precision binary float. (3).
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -938,11 +942,11 @@ Finds the constant &#x3c0;.
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). <i>This parameter cannot be
- null, as &#x3c0; can never be represented exactly.</i>
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). <i>This parameter
+ cannot be null, as &#x3c0; can never be represented exactly.</i>
 
 **Returns:**
 
@@ -969,10 +973,10 @@ Finds the absolute value of this object (if it&#x27;s negative, it becomes
 
 **Parameters:**
 
-* <code>context</code> - A precision context to control precision, rounding, and
- exponent range of the result. If HasFlags of the context is true,
- will also store the flags resulting from the operation (the flags are
- in addition to the pre-existing flags). Can be null.
+* <code>context</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -1000,10 +1004,10 @@ Finds the sum of this object and another object. The result&#x27;s exponent
 
 * <code>otherValue</code> - The number to add to.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -1047,10 +1051,10 @@ Compares the mathematical values of this object and another object, treating
 
 * <code>other</code> - An arbitrary-precision binary float.
 
-* <code>ctx</code> - A precision context. The precision, rounding, and exponent range
- are ignored. If HasFlags of the context is true, will store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context. The precision, rounding, and exponent
+ range are ignored. If <code>HasFlags</code> of the context is true, will
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -1060,41 +1064,77 @@ Compares the mathematical values of this object and another object, treating
 
 ### CompareToTotal
     public int CompareToTotal(EFloat other, EContext ctx)
-Not documented yet.
+Compares the values of this object and another object, imposing a total
+ ordering on all possible values. In this method: <ul> <li>For objects
+ with the same value, the one with the higher exponent has a greater
+ "absolute value".</li> <li>Negative zero is less than positive
+ zero.</li> <li>Quiet NaN has a higher "absolute value" than signaling
+ NaN. If both objects are quiet NaN or both are signaling NaN, the one
+ with the higher diagnostic information has a greater "absolute
+ value".</li> <li>NaN has a higher "absolute value" than
+ infinity.</li> <li>Infinity has a higher "absolute value" than any
+ finite number.</li> <li>Negative numbers are less than positive
+ numbers.</li></ul>
 
 **Parameters:**
 
-* <code>other</code> - The parameter <code>other</code> is not documented yet.
+* <code>other</code> - An arbitrary-precision binary float to compare with this one.
 
-* <code>ctx</code> - The parameter <code>ctx</code> is not documented yet.
+* <code>ctx</code> - An arithmetic context. Flags will be set in this context only if
+ <code>HasFlags</code> and <code>IsSimplified</code> of the context are true and
+ only if an operand needed to be rounded before carrying out the
+ operation. Can be null.
 
 **Returns:**
 
-* A 32-bit signed integer.
+* The number 0 if both objects have the same value, or -1 if this
+ object is less than the other value, or 1 if this object is greater.
 
 ### CompareToTotal
     public int CompareToTotal(EFloat other)
-Not documented yet.
+Compares the values of this object and another object, imposing a total
+ ordering on all possible values. In this method: <ul> <li>For objects
+ with the same value, the one with the higher exponent has a greater
+ "absolute value".</li> <li>Negative zero is less than positive
+ zero.</li> <li>Quiet NaN has a higher "absolute value" than signaling
+ NaN. If both objects are quiet NaN or both are signaling NaN, the one
+ with the higher diagnostic information has a greater "absolute
+ value".</li> <li>NaN has a higher "absolute value" than
+ infinity.</li> <li>Infinity has a higher "absolute value" than any
+ finite number.</li> <li>Negative numbers are less than positive
+ numbers.</li></ul>
 
 **Parameters:**
 
-* <code>other</code> - The parameter <code>other</code> is not documented yet.
+* <code>other</code> - An arbitrary-precision binary float to compare with this one.
 
 **Returns:**
 
-* A 32-bit signed integer.
+* The number 0 if both objects have the same value, or -1 if this
+ object is less than the other value, or 1 if this object is greater.
+ Does not signal flags if either value is signaling NaN.
 
 ### CompareToTotalMagnitude
     public int CompareToTotalMagnitude(EFloat other)
-Not documented yet.
+Compares the absolute values of this object and another object, imposing a
+ total ordering on all possible values (ignoring their signs). In this
+ method: <ul> <li>For objects with the same value, the one with the
+ higher exponent has a greater "absolute value".</li> <li>Negative
+ zero and positive zero are considered equal.</li> <li>Quiet NaN has a
+ higher "absolute value" than signaling NaN. If both objects are quiet
+ NaN or both are signaling NaN, the one with the higher diagnostic
+ information has a greater "absolute value".</li> <li>NaN has a higher
+ "absolute value" than infinity.</li> <li>Infinity has a higher
+ "absolute value" than any finite number.</li></ul>
 
 **Parameters:**
 
-* <code>other</code> - The parameter <code>other</code> is not documented yet.
+* <code>other</code> - An arbitrary-precision binary float to compare with this one.
 
 **Returns:**
 
-* A 32-bit signed integer.
+* The number 0 if both objects have the same value, or -1 if this
+ object is less than the other value, or 1 if this object is greater.
 
 ### CompareToWithContext
     public EFloat CompareToWithContext(EFloat other, EContext ctx)
@@ -1108,10 +1148,10 @@ Compares the mathematical values of this object and another object. <p>In
 
 * <code>other</code> - An arbitrary-precision binary float.
 
-* <code>ctx</code> - A precision context. The precision, rounding, and exponent range
- are ignored. If HasFlags of the context is true, will store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context. The precision, rounding, and exponent
+ range are ignored. If <code>HasFlags</code> of the context is true, will
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -1121,15 +1161,16 @@ Compares the mathematical values of this object and another object. <p>In
 
 ### CopySign
     public EFloat CopySign(EFloat other)
-Not documented yet.
+Returns a number with the same value as this one, but copying the sign
+ (positive or negative) of another number.
 
 **Parameters:**
 
-* <code>other</code> - The parameter <code>other</code> is not documented yet.
+* <code>other</code> - A number whose sign will be copied.
 
 **Returns:**
 
-* An EFloat object.
+* An arbitrary-precision binary float.
 
 **Throws:**
 
@@ -1166,10 +1207,10 @@ Divides this arbitrary-precision binary float by another arbitrary-precision
 
 * <code>divisor</code> - The divisor.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -1206,16 +1247,16 @@ Divides this arbitrary-precision binary float by another arbitrary-precision
 
 * <code>divisor</code> - An arbitrary-precision decimal number to divide by.
 
-* <code>ctx</code> - A precision context object to control the precision, rounding,
+* <code>ctx</code> - An arithmetic context object to control the precision, rounding,
  and exponent range of the result. This context will be used only in
  the division portion of the remainder calculation; as a result, it's
  possible for the remainder to have a higher precision than given in
  this context. Flags will be set on the given context only if the
- context's HasFlags is true and the integer part of the division
- result doesn't fit the precision and exponent range without rounding.
- Can be null, in which the precision is unlimited and no additional
- rounding, other than the rounding down to an integer after division,
- is needed.
+ context's <code>HasFlags</code> is true and the integer part of the
+ division result doesn't fit the precision and exponent range without
+ rounding. Can be null, in which the precision is unlimited and no
+ additional rounding, other than the rounding down to an integer after
+ division, is needed.
 
 **Returns:**
 
@@ -1236,15 +1277,15 @@ Divides two arbitrary-precision binary floats, and gives a particular
  number places the cutoff point to the left of the usual decimal
  point.
 
-* <code>ctx</code> - A precision context object to control the rounding mode to use if
- the result must be scaled down to have the same exponent as this
+* <code>ctx</code> - An arithmetic context object to control the rounding mode to use
+ if the result must be scaled down to have the same exponent as this
  value. If the precision given in the context is other than 0, calls
  the Quantize method with both arguments equal to the result of the
  operation (and can signal FlagInvalid and return NaN if the result
- doesn't fit the given precision). If HasFlags of the context is true,
- will also store the flags resulting from the operation (the flags are
- in addition to the pre-existing flags). Can be null, in which case
- the default rounding mode is HalfEven.
+ doesn't fit the given precision). If <code>HasFlags</code> of the context
+ is true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the default rounding mode is HalfEven.
 
 **Returns:**
 
@@ -1302,15 +1343,15 @@ Divides two arbitrary-precision binary floats, and gives a particular
  point to the right of the usual decimal point. A positive number
  places the cutoff point to the left of the usual decimal point.
 
-* <code>ctx</code> - A precision context object to control the rounding mode to use if
- the result must be scaled down to have the same exponent as this
+* <code>ctx</code> - An arithmetic context object to control the rounding mode to use
+ if the result must be scaled down to have the same exponent as this
  value. If the precision given in the context is other than 0, calls
  the Quantize method with both arguments equal to the result of the
  operation (and can signal FlagInvalid and return NaN if the result
- doesn't fit the given precision). If HasFlags of the context is true,
- will also store the flags resulting from the operation (the flags are
- in addition to the pre-existing flags). Can be null, in which case
- the default rounding mode is HalfEven.
+ doesn't fit the given precision). If <code>HasFlags</code> of the context
+ is true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the default rounding mode is HalfEven.
 
 **Returns:**
 
@@ -1382,11 +1423,11 @@ Divides this object by another object, and returns the integer part of the
 
 * <code>divisor</code> - The divisor.
 
-* <code>ctx</code> - A precision context object to control the precision, rounding,
+* <code>ctx</code> - An arithmetic context object to control the precision, rounding,
  and exponent range of the integer part of the result. Flags will be
- set on the given context only if the context's HasFlags is true and
- the integer part of the result doesn't fit the precision and exponent
- range without rounding.
+ set on the given context only if the context's <code>HasFlags</code> is
+ true and the integer part of the result doesn't fit the precision and
+ exponent range without rounding.
 
 **Returns:**
 
@@ -1413,11 +1454,11 @@ Divides this object by another object, and returns the integer part of the
 
 * <code>divisor</code> - The divisor.
 
-* <code>ctx</code> - A precision context object to control the precision. The rounding
- and exponent range settings of this context are ignored. If HasFlags
- of the context is true, will also store the flags resulting from the
- operation (the flags are in addition to the pre-existing flags). Can
- be null.
+* <code>ctx</code> - An arithmetic context object to control the precision. The
+ rounding and exponent range settings of this context are ignored. If
+ <code>HasFlags</code> of the context is true, will also store the flags
+ resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -1476,13 +1517,14 @@ Calculates the quotient and remainder using the DivideToIntegerNaturalScale
 
 * <code>divisor</code> - The number to divide by.
 
-* <code>ctx</code> - A precision context object to control the precision, rounding,
+* <code>ctx</code> - An arithmetic context object to control the precision, rounding,
  and exponent range of the result. This context will be used only in
  the division portion of the remainder calculation; as a result, it's
  possible for the remainder to have a higher precision than given in
  this context. Flags will be set on the given context only if the
- context's HasFlags is true and the integer part of the division
- result doesn't fit the precision and exponent range without rounding.
+ context's <code>HasFlags</code> is true and the integer part of the
+ division result doesn't fit the precision and exponent range without
+ rounding.
 
 **Returns:**
 
@@ -1542,12 +1584,12 @@ Finds e (the base of natural logarithms) raised to the power of this
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). <i>This parameter cannot be
- null, as the exponential function's results are generally not
- exact.</i>
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). <i>This parameter
+ cannot be null, as the exponential function's results are generally
+ not exact.</i>
 
 **Returns:**
 
@@ -1631,11 +1673,12 @@ Finds the natural logarithm of this object, that is, the power (exponent)
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). <i>This parameter cannot be
- null, as the ln function's results are generally not exact.</i>
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). <i>This parameter
+ cannot be null, as the ln function's results are generally not
+ exact.</i>
 
 **Returns:**
 
@@ -1657,11 +1700,12 @@ Finds the base-10 logarithm of this object, that is, the power (exponent)
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). <i>This parameter cannot be
- null, as the ln function's results are generally not exact.</i>
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). <i>This parameter
+ cannot be null, as the ln function's results are generally not
+ exact.</i>
 
 **Returns:**
 
@@ -1693,10 +1737,10 @@ Returns a number similar to this number but with the radix point moved to
 
 * <code>places</code> - A 32-bit signed integer.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -1724,10 +1768,10 @@ Returns a number similar to this number but with the radix point moved to
 
 * <code>bigPlaces</code> - An arbitrary-precision integer.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -1755,10 +1799,10 @@ Returns a number similar to this number but with the radix point moved to
 
 * <code>places</code> - A 32-bit signed integer.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -1786,10 +1830,10 @@ Returns a number similar to this number but with the radix point moved to
 
 * <code>bigPlaces</code> - An arbitrary-precision integer.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -1820,10 +1864,10 @@ Multiplies two binary floats. The resulting scale will be the sum of the
 
 * <code>op</code> - Another binary float.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -1853,10 +1897,10 @@ Multiplies by one value, and then adds another value.
 
 * <code>augend</code> - The value to add.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -1872,10 +1916,10 @@ Multiplies by one value, and then subtracts another value.
 
 * <code>subtrahend</code> - The value to subtract.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -1902,10 +1946,10 @@ Returns a binary float with the same value as this object but with the sign
 
 **Parameters:**
 
-* <code>context</code> - A precision context to control precision, rounding, and
- exponent range of the result. If HasFlags of the context is true,
- will also store the flags resulting from the operation (the flags are
- in addition to the pre-existing flags). Can be null.
+* <code>context</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -1919,11 +1963,11 @@ Finds the largest value that's smaller than the given value.
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context object to control the precision and exponent
- range of the result. The rounding mode from this context is ignored.
- If HasFlags of the context is true, will also store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags).
+* <code>ctx</code> - An arithmetic context object to control the precision and
+ exponent range of the result. The rounding mode from this context is
+ ignored. If <code>HasFlags</code> of the context is true, will also store
+ the flags resulting from the operation (the flags are in addition to
+ the pre-existing flags).
 
 **Returns:**
 
@@ -1941,11 +1985,11 @@ Finds the smallest value that's greater than the given value.
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context object to control the precision and exponent
- range of the result. The rounding mode from this context is ignored.
- If HasFlags of the context is true, will also store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags).
+* <code>ctx</code> - An arithmetic context object to control the precision and
+ exponent range of the result. The rounding mode from this context is
+ ignored. If <code>HasFlags</code> of the context is true, will also store
+ the flags resulting from the operation (the flags are in addition to
+ the pre-existing flags).
 
 **Returns:**
 
@@ -1965,11 +2009,11 @@ Finds the next value that is closer to the other object's value than this
 
 * <code>otherValue</code> - An arbitrary-precision binary float.
 
-* <code>ctx</code> - A precision context object to control the precision and exponent
- range of the result. The rounding mode from this context is ignored.
- If HasFlags of the context is true, will also store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags).
+* <code>ctx</code> - An arithmetic context object to control the precision and
+ exponent range of the result. The rounding mode from this context is
+ ignored. If <code>HasFlags</code> of the context is true, will also store
+ the flags resulting from the operation (the flags are in addition to
+ the pre-existing flags).
 
 **Returns:**
 
@@ -2006,7 +2050,7 @@ Raises this object's value to the given exponent.
 
 * <code>exponent</code> - An arbitrary-precision binary float.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - An EContext object.
 
 **Returns:**
 
@@ -2028,10 +2072,10 @@ Raises this object&#x27;s value to the given exponent.
 
 * <code>exponentSmall</code> - A 32-bit signed integer.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags).
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags).
 
 **Returns:**
 
@@ -2068,7 +2112,7 @@ Returns a binary float with the same value but a new exponent.
 
 * <code>desiredExponent</code> - An arbitrary-precision integer.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - An EContext object.
 
 **Returns:**
 
@@ -2086,7 +2130,7 @@ Returns a binary float with the same value but a new exponent.
 
 * <code>desiredExponentSmall</code> - A 32-bit signed integer.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - An EContext object.
 
 **Returns:**
 
@@ -2111,11 +2155,11 @@ Returns a binary float with the same value as this object but with the same
  0.0001), and 3 means round to the thousand (10^3, 1000). A value of 0
  rounds the number to an integer.
 
-* <code>ctx</code> - A precision context to control precision and rounding of the
- result. If HasFlags of the context is true, will also store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null, in which case the default rounding
- mode is HalfEven.
+* <code>ctx</code> - An arithmetic context to control precision and rounding of the
+ result. If <code>HasFlags</code> of the context is true, will also store
+ the flags resulting from the operation (the flags are in addition to
+ the pre-existing flags). Can be null, in which case the default
+ rounding mode is HalfEven.
 
 **Returns:**
 
@@ -2124,7 +2168,7 @@ Returns a binary float with the same value as this object but with the same
  if an overflow error occurred, or the result can't fit the given
  precision without rounding. Signals FlagInvalid and returns
  not-a-number (NaN) if the new exponent is outside of the valid range
- of the precision context, if it defines an exponent range.
+ of the arithmetic context, if it defines an exponent range.
 
 ### Reduce
     public EFloat Reduce(EContext ctx)
@@ -2134,10 +2178,10 @@ Removes trailing zeros from this object&#x27;s mantissa. For example, 1.00
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -2154,7 +2198,7 @@ Finds the remainder that results when dividing two arbitrary-precision
 
 * <code>divisor</code> - An arbitrary-precision binary float.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - An EContext object.
 
 **Returns:**
 
@@ -2182,12 +2226,13 @@ Calculates the remainder of a number by the formula this - ((this / divisor)
 
 * <code>divisor</code> - Another arbitrary-precision binary float.
 
-* <code>ctx</code> - A precision context object to control the precision, rounding,
+* <code>ctx</code> - An arithmetic context object to control the precision, rounding,
  and exponent range of the integer part of the result. This context
  will be used only in the division portion of the remainder
  calculation. Flags will be set on the given context only if the
- context's HasFlags is true and the integer part of the division
- result doesn't fit the precision and exponent range without rounding.
+ context's <code>HasFlags</code> is true and the integer part of the
+ division result doesn't fit the precision and exponent range without
+ rounding.
 
 **Returns:**
 
@@ -2216,11 +2261,12 @@ Finds the distance to the closest multiple of the given divisor, based on
 
 * <code>divisor</code> - The divisor.
 
-* <code>ctx</code> - A precision context object to control the precision. The rounding
- and exponent range settings of this context are ignored (the rounding
- mode is always treated as HalfEven). If HasFlags of the context is
- true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context object to control the precision. The
+ rounding and exponent range settings of this context are ignored (the
+ rounding mode is always treated as HalfEven). If <code>HasFlags</code> of
+ the context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null.
 
 **Returns:**
 
@@ -2243,21 +2289,21 @@ Returns a binary number with the same value as this object but rounded to a
  (10b^-3, 0.0001b), and 3 means round to the sixteen-place (10b^3,
  1000b). A value of 0 rounds the number to an integer.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- default rounding mode is HalfEven.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the default rounding mode is HalfEven.
 
 **Returns:**
 
 * A binary number rounded to the closest value representable in the
  given precision. If the result can't fit the precision, additional
  digits are discarded to make it fit. Signals FlagInvalid and returns
- not-a-number (NaN) if the precision context defines an exponent
+ not-a-number (NaN) if the arithmetic context defines an exponent
  range, the new exponent must be changed to the given exponent when
  rounding, and the given exponent is outside of the valid range of the
- precision context.
+ arithmetic context.
 
 ### RoundToExponent
     public EFloat RoundToExponent(int exponentSmall, EContext ctx)
@@ -2273,21 +2319,21 @@ Returns a binary number with the same value as this object but rounded to a
  0.0001b), and 3 means round to the sixteen-place (10b^3, 1000b). A
  value of 0 rounds the number to an integer.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null, in which case the
- default rounding mode is HalfEven.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the default rounding mode is HalfEven.
 
 **Returns:**
 
 * A binary number rounded to the closest value representable in the
  given precision. If the result can't fit the precision, additional
  digits are discarded to make it fit. Signals FlagInvalid and returns
- not-a-number (NaN) if the precision context defines an exponent
+ not-a-number (NaN) if the arithmetic context defines an exponent
  range, the new exponent must be changed to the given exponent when
  rounding, and the given exponent is outside of the valid range of the
- precision context.
+ arithmetic context.
 
 ### RoundToExponentExact
     public EFloat RoundToExponentExact(EInteger exponent, EContext ctx)
@@ -2304,14 +2350,14 @@ Returns a binary number with the same value as this object but rounded to
  (10b^-3, 0.0001b), and 3 means round to the sixteen-place (10b^3,
  1000b). A value of 0 rounds the number to an integer.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - An EContext object.
 
 **Returns:**
 
 * A binary number rounded to the closest value representable in the
  given precision. Signals FlagInvalid and returns not-a-number (NaN)
  if the result can't fit the given precision without rounding. Signals
- FlagInvalid and returns not-a-number (NaN) if the precision context
+ FlagInvalid and returns not-a-number (NaN) if the arithmetic context
  defines an exponent range, the new exponent must be changed to the
  given exponent when rounding, and the given exponent is outside of
  the valid range of the precision context.
@@ -2331,14 +2377,14 @@ Returns a binary number with the same value as this object but rounded to
  0.0001b), and 3 means round to the sixteen-place (10b^3, 1000b). A
  value of 0 rounds the number to an integer.
 
-* <code>ctx</code> - A PrecisionContext object.
+* <code>ctx</code> - An EContext object.
 
 **Returns:**
 
 * A binary number rounded to the closest value representable in the
  given precision. Signals FlagInvalid and returns not-a-number (NaN)
  if the result can't fit the given precision without rounding. Signals
- FlagInvalid and returns not-a-number (NaN) if the precision context
+ FlagInvalid and returns not-a-number (NaN) if the arithmetic context
  defines an exponent range, the new exponent must be changed to the
  given exponent when rounding, and the given exponent is outside of
  the valid range of the precision context.
@@ -2351,20 +2397,20 @@ Returns a binary number with the same value as this object but rounded to an
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision and rounding of the
- result. If HasFlags of the context is true, will also store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null, in which case the default rounding
- mode is HalfEven.
+* <code>ctx</code> - An arithmetic context to control precision and rounding of the
+ result. If <code>HasFlags</code> of the context is true, will also store
+ the flags resulting from the operation (the flags are in addition to
+ the pre-existing flags). Can be null, in which case the default
+ rounding mode is HalfEven.
 
 **Returns:**
 
 * A binary number rounded to the closest integer representable in the
  given precision. Signals FlagInvalid and returns not-a-number (NaN)
  if the result can't fit the given precision without rounding. Signals
- FlagInvalid and returns not-a-number (NaN) if the precision context
+ FlagInvalid and returns not-a-number (NaN) if the arithmetic context
  defines an exponent range, the new exponent must be changed to 0 when
- rounding, and 0 is outside of the valid range of the precision
+ rounding, and 0 is outside of the valid range of the arithmetic
  context.
 
 ### RoundToIntegerNoRoundedFlag
@@ -2374,10 +2420,10 @@ Returns a binary number with the same value as this object but rounded to an
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision and rounding of the
- result. If HasFlags of the context is true, will also store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags), except that this function will never add the
+* <code>ctx</code> - An arithmetic context to control precision and rounding of the
+ result. If <code>HasFlags</code> of the context is true, will also store
+ the flags resulting from the operation (the flags are in addition to
+ the pre-existing flags), except that this function will never add the
  FlagRounded and FlagInexact flags (the only difference between this
  and RoundToExponentExact). Can be null, in which case the default
  rounding mode is HalfEven.
@@ -2389,7 +2435,7 @@ Returns a binary number with the same value as this object but rounded to an
  digits are discarded to make it fit. Signals FlagInvalid and returns
  not-a-number (NaN) if the precision context defines an exponent
  range, the new exponent must be changed to 0 when rounding, and 0 is
- outside of the valid range of the precision context.
+ outside of the valid range of the arithmetic context.
 
 ### RoundToIntegralExact
     @Deprecated public EFloat RoundToIntegralExact(EContext ctx)
@@ -2397,20 +2443,20 @@ Returns a binary number with the same value as this object but rounded to an
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision and rounding of the
- result. If HasFlags of the context is true, will also store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null, in which case the default rounding
- mode is HalfEven.
+* <code>ctx</code> - An arithmetic context to control precision and rounding of the
+ result. If <code>HasFlags</code> of the context is true, will also store
+ the flags resulting from the operation (the flags are in addition to
+ the pre-existing flags). Can be null, in which case the default
+ rounding mode is HalfEven.
 
 **Returns:**
 
 * A binary number rounded to the closest integer representable in the
  given precision. Signals FlagInvalid and returns not-a-number (NaN)
  if the result can't fit the given precision without rounding. Signals
- FlagInvalid and returns not-a-number (NaN) if the precision context
+ FlagInvalid and returns not-a-number (NaN) if the arithmetic context
  defines an exponent range, the new exponent must be changed to 0 when
- rounding, and 0 is outside of the valid range of the precision
+ rounding, and 0 is outside of the valid range of the arithmetic
  context.
 
 ### RoundToIntegralNoRoundedFlag
@@ -2419,10 +2465,10 @@ Returns a binary number with the same value as this object but rounded to an
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision and rounding of the
- result. If HasFlags of the context is true, will also store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags), except that this function will never add the
+* <code>ctx</code> - An arithmetic context to control precision and rounding of the
+ result. If <code>HasFlags</code> of the context is true, will also store
+ the flags resulting from the operation (the flags are in addition to
+ the pre-existing flags), except that this function will never add the
  FlagRounded and FlagInexact flags (the only difference between this
  and RoundToExponentExact). Can be null, in which case the default
  rounding mode is HalfEven.
@@ -2434,7 +2480,7 @@ Returns a binary number with the same value as this object but rounded to an
  digits are discarded to make it fit. Signals FlagInvalid and returns
  not-a-number (NaN) if the precision context defines an exponent
  range, the new exponent must be changed to 0 when rounding, and 0 is
- outside of the valid range of the precision context.
+ outside of the valid range of the arithmetic context.
 
 ### RoundToPrecision
     public EFloat RoundToPrecision(EContext ctx)
@@ -2472,10 +2518,10 @@ Returns a number similar to this number but with the scale adjusted.
 
 * <code>places</code> - A 32-bit signed integer.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -2501,10 +2547,10 @@ Returns a number similar to this number but with its scale adjusted.
 
 * <code>bigPlaces</code> - An arbitrary-precision integer.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -2516,12 +2562,12 @@ Finds the square root of this object's value.
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). <i>This parameter cannot be
- null, as the square root function's results are generally not exact
- for many inputs.</i>
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). <i>This parameter
+ cannot be null, as the square root function's results are generally
+ not exact for many inputs.</i>
 
 **Returns:**
 
@@ -2540,12 +2586,12 @@ Finds the square root of this object's value.
 
 **Parameters:**
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). <i>This parameter cannot be
- null, as the square root function's results are generally not exact
- for many inputs.</i>
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). <i>This parameter
+ cannot be null, as the square root function's results are generally
+ not exact for many inputs.</i>
 
 **Returns:**
 
@@ -2579,10 +2625,10 @@ Subtracts an arbitrary-precision binary float from this instance.
 
 * <code>otherValue</code> - An arbitrary-precision binary float.
 
-* <code>ctx</code> - A precision context to control precision, rounding, and exponent
- range of the result. If HasFlags of the context is true, will also
- store the flags resulting from the operation (the flags are in
- addition to the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null.
 
 **Returns:**
 

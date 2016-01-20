@@ -132,12 +132,15 @@ Represents an arbitrary-precision decimal floating-point number. <p><b>About
  Compares the mathematical values of this object and another object, treating
  quiet NaN as signaling.
 * `int CompareToTotal(EDecimal other)`<br>
- Not documented yet.
+ Compares the values of this object and another object, imposing a total
+ ordering on all possible values.
 * `int CompareToTotal(EDecimal other,
               EContext ctx)`<br>
- Not documented yet.
+ Compares the values of this object and another object, imposing a total
+ ordering on all possible values.
 * `int CompareToTotalMagnitude(EDecimal other)`<br>
- Not documented yet.
+ Compares the absolute values of this object and another object, imposing a
+ total ordering on all possible values (ignoring their signs).
 * `EDecimal CompareToWithContext(EDecimal other,
                     EContext ctx)`<br>
  Compares the mathematical values of this object and another object.
@@ -1252,41 +1255,77 @@ Compares the mathematical values of this object and another object, treating
 
 ### CompareToTotalMagnitude
     public int CompareToTotalMagnitude(EDecimal other)
-Not documented yet.
+Compares the absolute values of this object and another object, imposing a
+ total ordering on all possible values (ignoring their signs). In this
+ method: <ul> <li>For objects with the same value, the one with the
+ higher exponent has a greater "absolute value".</li> <li>Negative
+ zero and positive zero are considered equal.</li> <li>Quiet NaN has a
+ higher "absolute value" than signaling NaN. If both objects are quiet
+ NaN or both are signaling NaN, the one with the higher diagnostic
+ information has a greater "absolute value".</li> <li>NaN has a higher
+ "absolute value" than infinity.</li> <li>Infinity has a higher
+ "absolute value" than any finite number.</li></ul>
 
 **Parameters:**
 
-* <code>other</code> - The parameter <code>other</code> is not documented yet.
+* <code>other</code> - An arbitrary-precision decimal number to compare with this one.
 
 **Returns:**
 
-* A 32-bit signed integer.
+* The number 0 if both objects have the same value, or -1 if this
+ object is less than the other value, or 1 if this object is greater.
 
 ### CompareToTotal
     public int CompareToTotal(EDecimal other, EContext ctx)
-Not documented yet.
+Compares the values of this object and another object, imposing a total
+ ordering on all possible values. In this method: <ul> <li>For objects
+ with the same value, the one with the higher exponent has a greater
+ "absolute value".</li> <li>Negative zero is less than positive
+ zero.</li> <li>Quiet NaN has a higher "absolute value" than signaling
+ NaN. If both objects are quiet NaN or both are signaling NaN, the one
+ with the higher diagnostic information has a greater "absolute
+ value".</li> <li>NaN has a higher "absolute value" than
+ infinity.</li> <li>Infinity has a higher "absolute value" than any
+ finite number.</li> <li>Negative numbers are less than positive
+ numbers.</li></ul>
 
 **Parameters:**
 
-* <code>other</code> - The parameter <code>other</code> is not documented yet.
+* <code>other</code> - An arbitrary-precision decimal number to compare with this one.
 
-* <code>ctx</code> - The parameter <code>ctx</code> is not documented yet.
+* <code>ctx</code> - An arithmetic context. Flags will be set in this context only if
+ <code>HasFlags</code> and <code>IsSimplified</code> of the context are true and
+ only if an operand needed to be rounded before carrying out the
+ operation. Can be null.
 
 **Returns:**
 
-* A 32-bit signed integer.
+* The number 0 if both objects have the same value, or -1 if this
+ object is less than the other value, or 1 if this object is greater.
+ Does not signal flags if either value is signaling NaN.
 
 ### CompareToTotal
     public int CompareToTotal(EDecimal other)
-Not documented yet.
+Compares the values of this object and another object, imposing a total
+ ordering on all possible values. In this method: <ul> <li>For objects
+ with the same value, the one with the higher exponent has a greater
+ "absolute value".</li> <li>Negative zero is less than positive
+ zero.</li> <li>Quiet NaN has a higher "absolute value" than signaling
+ NaN. If both objects are quiet NaN or both are signaling NaN, the one
+ with the higher diagnostic information has a greater "absolute
+ value".</li> <li>NaN has a higher "absolute value" than
+ infinity.</li> <li>Infinity has a higher "absolute value" than any
+ finite number.</li> <li>Negative numbers are less than positive
+ numbers.</li></ul>
 
 **Parameters:**
 
-* <code>other</code> - The parameter <code>other</code> is not documented yet.
+* <code>other</code> - An arbitrary-precision decimal number to compare with this one.
 
 **Returns:**
 
-* A 32-bit signed integer.
+* The number 0 if both objects have the same value, or -1 if this
+ object is less than the other value, or 1 if this object is greater.
 
 ### CompareToWithContext
     public EDecimal CompareToWithContext(EDecimal other, EContext ctx)
