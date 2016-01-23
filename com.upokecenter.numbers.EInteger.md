@@ -70,6 +70,7 @@ Renamed to ToInt64Unchecked.
 * `int GetDigitCount()`<br>
 * `int GetLowBit()`<br>
  Gets the lowest set bit in this number's absolute value.
+* `long GetLowBitLong()`<br>
 * `static EInteger getOne()`<br>
  Gets the number 1 as an arbitrary-precision integer.
 * `boolean GetSignedBit(int index)`<br>
@@ -606,6 +607,8 @@ Gets the lowest set bit in this number's absolute value. (This will also be
 * The lowest bit set in the number, starting at 0. Returns -1 if this
  value is 0 or odd.
 
+### GetLowBitLong
+    public long GetLowBitLong()
 ### GetSignedBit
     public boolean GetSignedBit(int index)
 Returns whether a bit is set in the two's-complement representation of this
