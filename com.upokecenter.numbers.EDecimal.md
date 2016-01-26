@@ -544,8 +544,10 @@ Renamed to ToEFloat.
  Converts this number to a 32-bit signed integer, if possible, without
  truncating or rounding it.
 * `int ToInt32Unchecked()`<br>
+ Not documented yet.
 * `long ToInt64Checked()`<br>
 * `long ToInt64Unchecked()`<br>
+ Not documented yet.
 * `String ToPlainString()`<br>
  Converts this value to a string, but without using exponential notation.
 * `float ToSingle()`<br>
@@ -3172,6 +3174,7 @@ Converts this number to a 32-bit signed integer, if possible, without
 
 ### ToInt32Unchecked
     public int ToInt32Unchecked()
+Not documented yet.
 
 **Returns:**
 
@@ -3181,6 +3184,7 @@ Converts this number to a 32-bit signed integer, if possible, without
     public long ToInt64Checked()
 ### ToInt64Unchecked
     public long ToInt64Unchecked()
+Not documented yet.
 
 **Returns:**
 

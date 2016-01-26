@@ -452,9 +452,13 @@ Renamed to RoundToIntegerNoRoundedFlag.
 Renamed to ToEDecimal.
  Renamed to ToEDecimal.
 * `int ToInt32Checked()`<br>
+ Not documented yet.
 * `int ToInt32Unchecked()`<br>
+ Not documented yet.
 * `long ToInt64Checked()`<br>
+ Not documented yet.
 * `long ToInt64Unchecked()`<br>
+ Not documented yet.
 * `String ToPlainString()`<br>
  Converts this value to a string, but without exponential notation.
 * `float ToSingle()`<br>
@@ -2711,6 +2715,7 @@ Converts this value to an extended decimal, then returns the value of that
 
 ### ToInt32Checked
     public int ToInt32Checked()
+Not documented yet.
 
 **Returns:**
 
@@ -2718,6 +2723,7 @@ Converts this value to an extended decimal, then returns the value of that
 
 ### ToInt32Unchecked
     public int ToInt32Unchecked()
+Not documented yet.
 
 **Returns:**
 
@@ -2725,6 +2731,7 @@ Converts this value to an extended decimal, then returns the value of that
 
 ### ToInt64Checked
     public long ToInt64Checked()
+Not documented yet.
 
 **Returns:**
 
@@ -2732,6 +2739,7 @@ Converts this value to an extended decimal, then returns the value of that
 
 ### ToInt64Unchecked
     public long ToInt64Unchecked()
+Not documented yet.
 
 **Returns:**
 

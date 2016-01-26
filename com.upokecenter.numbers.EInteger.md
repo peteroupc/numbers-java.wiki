@@ -68,6 +68,7 @@ Renamed to ToInt64Unchecked.
 * `EInteger Gcd(EInteger bigintSecond)`<br>
  Returns the greatest common divisor of two integers.
 * `int GetDigitCount()`<br>
+ Not documented yet.
 * `int GetLowBit()`<br>
  Gets the lowest set bit in this number's absolute value.
 * `long GetLowBitLong()`<br>
@@ -580,6 +581,7 @@ Returns the greatest common divisor of two integers. The greatest common
 
 ### GetDigitCount
     public int GetDigitCount()
+Not documented yet.
 
 **Returns:**
 
