@@ -2564,7 +2564,10 @@ Removes trailing zeros from this object&#x27;s mantissa. For example, 1.00
 ### Remainder
     public EDecimal Remainder(EDecimal divisor, EContext ctx)
 Finds the remainder that results when dividing two arbitrary-precision
- decimal numbers.
+ decimal numbers. The remainder is the value that remains when the
+ absolute value of this object is divided by the absolute value of the
+ other object; the remainder has the same sign (positive or negative)
+ as this object's value.
 
 **Parameters:**
 
