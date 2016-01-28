@@ -71,7 +71,7 @@ Renamed to ToInt64Unchecked.
  Not documented yet.
 * `int GetLowBit()`<br>
  Gets the lowest set bit in this number's absolute value.
-* `long GetLowBitLong()`<br>
+* `EInteger GetLowBitAsEInteger()`<br>
 * `static EInteger getOne()`<br>
  Gets the number 1 as an arbitrary-precision integer.
 * `boolean GetSignedBit(int index)`<br>
@@ -85,6 +85,7 @@ Renamed to ToInt64Unchecked.
 * `boolean GetUnsignedBit(int n)`<br>
  Not documented yet.
 * `int GetUnsignedBitLength()`<br>
+* `EInteger GetUnsignedBitLengthAsEInteger()`<br>
  Finds the minimum number of bits needed to represent this object's
  absolute value.
 * `static EInteger getZero()`<br>
@@ -609,8 +610,8 @@ Gets the lowest set bit in this number's absolute value. (This will also be
 * The lowest bit set in the number, starting at 0. Returns -1 if this
  value is 0 or odd.
 
-### GetLowBitLong
-    public long GetLowBitLong()
+### GetLowBitAsEInteger
+    public EInteger GetLowBitAsEInteger()
 ### GetSignedBit
     public boolean GetSignedBit(int index)
 Returns whether a bit is set in the two's-complement representation of this
@@ -650,8 +651,8 @@ Not documented yet.
 
 * A Boolean object.
 
-### GetUnsignedBitLength
-    public int GetUnsignedBitLength()
+### GetUnsignedBitLengthAsEInteger
+    public EInteger GetUnsignedBitLengthAsEInteger()
 Finds the minimum number of bits needed to represent this object&#x27;s
  absolute value.
 
@@ -660,6 +661,8 @@ Finds the minimum number of bits needed to represent this object&#x27;s
 * The number of bits in this object's value. Returns 0 if this
  object's value is 0, and returns 1 if the value is negative 1.
 
+### GetUnsignedBitLength
+    public int GetUnsignedBitLength()
 ### Mod
     public EInteger Mod(EInteger divisor)
 Finds the modulus remainder that results when this instance is divided by
