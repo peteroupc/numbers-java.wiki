@@ -390,6 +390,13 @@ Renamed to DivRemNaturalScale.
  Returns a binary number with the same value as this object but rounded to
  the given exponent, and signals an invalid operation if the result
  would be inexact.
+* `EFloat RoundToExponentExact(EInteger exponent,
+                    ERounding rounding)`<br>
+ Deprecated.
+This overload is unnecessary because this method works regardless of
+ rounding mode.
+ This overload is unnecessary because this method works regardless of
+ rounding mode.
 * `EFloat RoundToExponentExact(int exponentSmall,
                     EContext ctx)`<br>
  Returns a binary number with the same value as this object but rounded to
@@ -428,7 +435,9 @@ Renamed to RoundToIntegerNoRoundedFlag.
 * `EFloat Sqrt(EContext ctx)`<br>
  Finds the square root of this object's value.
 * `EFloat SquareRoot(EContext ctx)`<br>
- Finds the square root of this object's value.
+ Deprecated.
+Renamed to Sqrt.
+ Renamed to Sqrt.
 * `EFloat Subtract(EFloat otherValue)`<br>
  Subtracts an arbitrary-precision binary float from this instance and returns
  the result..
@@ -436,17 +445,18 @@ Renamed to RoundToIntegerNoRoundedFlag.
         EContext ctx)`<br>
  Subtracts an arbitrary-precision binary float from this instance.
 * `double ToDouble()`<br>
- Converts this value to a 64-bit floating-point number.
+ Converts this value to its closest equivalent as a 64-bit floating-point
+ number.
 * `EDecimal ToEDecimal()`<br>
- Not documented yet.
+ Converts this value to an arbitrary-precision decimal number.
 * `EInteger ToEInteger()`<br>
  Converts this value to an arbitrary-precision integer.
 * `EInteger ToEIntegerExact()`<br>
  Converts this value to an arbitrary-precision integer, checking whether the
  value contains a fractional part.
 * `String ToEngineeringString()`<br>
- Converts this value to an extended decimal, then returns the value of that
- decimal's ToEngineeringString method.
+ Converts this value to an arbitrary-precision decimal number, then returns
+ the value of that decimal's ToEngineeringString method.
 * `EDecimal ToExtendedDecimal()`<br>
  Deprecated.
 Renamed to ToEDecimal.
@@ -461,10 +471,14 @@ Renamed to ToEDecimal.
  Not documented yet.
 * `String ToPlainString()`<br>
  Converts this value to a string, but without exponential notation.
+* `String ToShortestString(EContext ctx)`<br>
+ Returns a string representation of this number's value after rounding to the
+ given precision.
 * `float ToSingle()`<br>
- Converts this value to a 32-bit floating-point number.
+ Converts this value to its closest equivalent as 32-bit floating-point
+ number.
 * `String toString()`<br>
- Converts this value to a string.
+ Converts this number's value to a text string.
 * `EFloat Ulp()`<br>
  Returns the unit in the last place.
 
@@ -626,7 +640,12 @@ Creates a not-a-number arbitrary-precision binary float.
 
 * <code>negative</code> - Whether the return value is negative.
 
-* <code>ctx</code> - An EContext object.
+* <code>ctx</code> - An arithmetic context to control the precision (in bits) of the
+ diagnostic information. The rounding and exponent range of this
+ context will be ignored. Can be null. The only flag that can be
+ signaled in this context is FlagInvalid, which happens if diagnostic
+ information needs to be truncated and too much memory is required to
+ do so.
 
 **Returns:**
 
@@ -734,7 +753,7 @@ Creates a binary float from a string that represents a number. Note that if
 * <code>length</code> - The length, in code units, of the desired portion of <code>str</code> (but not more than <code>str</code> 's length).
 
 * <code>ctx</code> - An EContext object specifying the precision, rounding, and
- exponent range to apply to the parsed number. Can be null.
+ exponent range (in bits) to apply to the parsed number. Can be null.
 
 **Returns:**
 
@@ -1841,8 +1860,8 @@ Returns a number similar to this number but with the radix point moved to
 
 **Returns:**
 
-* A number whose scale is increased by <code>bigPlaces</code>, but not to
- more than 0.
+* A number whose exponent is increased by <code>bigPlaces</code>, but not
+ to more than 0.
 
 ### Multiply
     public EFloat Multiply(EFloat otherValue)
@@ -2370,6 +2389,10 @@ Returns a binary number with the same value as this object but rounded to
  the valid range of the precision context.
 
 ### RoundToExponentExact
+    @Deprecated public EFloat RoundToExponentExact(EInteger exponent, ERounding rounding)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>This overload is unnecessary because this method works regardless of
+ rounding mode.</span>
+### RoundToExponentExact
     public EFloat RoundToExponentExact(int exponentSmall, EContext ctx)
 Returns a binary number with the same value as this object but rounded to
  the given exponent, and signals an invalid operation if the result
@@ -2496,8 +2519,10 @@ Rounds this object&#x27;s value to a given precision, using the given
 
 **Parameters:**
 
-* <code>ctx</code> - A context for controlling the precision, rounding mode, and
- exponent range. Can be null.
+* <code>ctx</code> - An arithmetic context to control precision and rounding of the
+ result. If <code>HasFlags</code> of the context is true, will also store
+ the flags resulting from the operation (the flags are in addition to
+ the pre-existing flags). Can be null.
 
 **Returns:**
 
@@ -2544,7 +2569,7 @@ Returns a number similar to this number but with the scale adjusted.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* A number whose exponent is increased by <code>bigPlaces</code>.
 
 ### ScaleByPowerOfTwo
     public EFloat ScaleByPowerOfTwo(EInteger bigPlaces, EContext ctx)
@@ -2561,7 +2586,7 @@ Returns a number similar to this number but with its scale adjusted.
 
 **Returns:**
 
-* A number whose scale is increased by <code>bigPlaces</code>.
+* A number whose exponent is increased by <code>bigPlaces</code>.
 
 ### Sqrt
     public EFloat Sqrt(EContext ctx)
@@ -2588,8 +2613,8 @@ Finds the square root of this object's value.
  precision is unlimited (the context's Precision property is 0).
 
 ### SquareRoot
-    public EFloat SquareRoot(EContext ctx)
-Finds the square root of this object's value.
+    @Deprecated public EFloat SquareRoot(EContext ctx)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to Sqrt.</span>
 
 **Parameters:**
 
@@ -2648,13 +2673,13 @@ Subtracts an arbitrary-precision binary float from this instance.
 
 ### ToDouble
     public double ToDouble()
-Converts this value to a 64-bit floating-point number. The half-even
- rounding mode is used. <p>If this value is a NaN, sets the high bit
- of the 64-bit floating point number's mantissa for a quiet NaN, and
- clears it for a signaling NaN. Then the next highest bit of the
- mantissa is cleared for a quiet NaN, and set for a signaling NaN.
- Then the other bits of the mantissa are set to the lowest bits of
- this object's unsigned mantissa.</p>
+Converts this value to its closest equivalent as a 64-bit floating-point
+ number. The half-even rounding mode is used. <p>If this value is a
+ NaN, sets the high bit of the 64-bit floating point number's mantissa
+ for a quiet NaN, and clears it for a signaling NaN. Then the next
+ highest bit of the mantissa is cleared for a quiet NaN, and set for a
+ signaling NaN. Then the other bits of the mantissa are set to the
+ lowest bits of this object's unsigned mantissa.</p>
 
 **Returns:**
 
@@ -2664,11 +2689,11 @@ Converts this value to a 64-bit floating-point number. The half-even
 
 ### ToEDecimal
     public EDecimal ToEDecimal()
-Not documented yet.
+Converts this value to an arbitrary-precision decimal number.
 
 **Returns:**
 
-* An EDecimal object.
+* An arbitrary-precision decimal number.
 
 ### ToEInteger
     public EInteger ToEInteger()
@@ -2701,8 +2726,8 @@ Converts this value to an arbitrary-precision integer, checking whether the
 
 ### ToEngineeringString
     public String ToEngineeringString()
-Converts this value to an extended decimal, then returns the value of that
- decimal's ToEngineeringString method.
+Converts this value to an arbitrary-precision decimal number, then returns
+ the value of that decimal's ToEngineeringString method.
 
 **Returns:**
 
@@ -2714,7 +2739,7 @@ Converts this value to an extended decimal, then returns the value of that
 
 **Returns:**
 
-* An EDecimal object.
+* An arbitrary-precision decimal number.
 
 ### ToInt32Checked
     public int ToInt32Checked()
@@ -2756,15 +2781,41 @@ Converts this value to a string, but without exponential notation.
 
 * A text string.
 
+### ToShortestString
+    public String ToShortestString(EContext ctx)
+Returns a string representation of this number's value after rounding to the
+ given precision. If the number after rounding is neither infinity nor
+ not-a-number (NaN), returns the shortest decimal form (in terms of
+ nonzero decimal digits) of this number's value that results in the
+ rounded number after the decimal form is converted to binary
+ floating-point format.
+
+**Parameters:**
+
+* <code>ctx</code> - An arithmetic context to control precision (in bits), rounding,
+ and exponent range of the rounded number. If <code>HasFlags</code> of the
+ context is true, will also store the flags resulting from the
+ operation (the flags are in addition to the pre-existing flags). Can
+ be null. If this parameter is null or defines no maximum precision,
+ returns the same value as the toString() method.
+
+**Returns:**
+
+* Shortest decimal form of this number's value for the given
+ arithmetic context. The text string will be in exponential notation
+ if the number's first nonzero decimal digit is more than five digits
+ after the decimal point, or if the number's exponent is greater than
+ 0 and its value is 10, 000, 000 or greater.
+
 ### ToSingle
     public float ToSingle()
-Converts this value to a 32-bit floating-point number. The half-even
- rounding mode is used. <p>If this value is a NaN, sets the high bit
- of the 32-bit floating point number's mantissa for a quiet NaN, and
- clears it for a signaling NaN. Then the next highest bit of the
- mantissa is cleared for a quiet NaN, and set for a signaling NaN.
- Then the other bits of the mantissa are set to the lowest bits of
- this object's unsigned mantissa.</p>
+Converts this value to its closest equivalent as 32-bit floating-point
+ number. The half-even rounding mode is used. <p>If this value is a
+ NaN, sets the high bit of the 32-bit floating point number's mantissa
+ for a quiet NaN, and clears it for a signaling NaN. Then the next
+ highest bit of the mantissa is cleared for a quiet NaN, and set for a
+ signaling NaN. Then the other bits of the mantissa are set to the
+ lowest bits of this object's unsigned mantissa.</p>
 
 **Returns:**
 
@@ -2774,7 +2825,7 @@ Converts this value to a 32-bit floating-point number. The half-even
 
 ### toString
     public String toString()
-Converts this value to a string.
+Converts this number's value to a text string.
 
 **Overrides:**
 
@@ -2783,7 +2834,10 @@ Converts this value to a string.
 **Returns:**
 
 * A string representation of this object. The value is converted to
- decimal and the decimal form of this number's value is returned.
+ decimal and the decimal form of this number's value is returned. The
+ text string will be in exponential notation if the converted number's
+ scale is positive or if the number's first nonzero decimal digit is
+ more than five digits after the decimal point.
 
 ### Ulp
     public EFloat Ulp()

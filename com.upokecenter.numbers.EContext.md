@@ -8,29 +8,32 @@ Contains parameters for controlling the precision, rounding, and exponent
 ## Fields
 
 * `static EContext Basic`<br>
- Basic precision context, 9 digits precision, rounding mode half-up,
+ A basic arithmetic context, 9 digits precision, rounding mode half-up,
  unlimited exponent range.
 * `static EContext BigDecimalJava`<br>
- Precision context for Java's BigDecimal format.
+ An arithmetic context for Java's BigDecimal format.
 * `static EContext Binary128`<br>
- Precision context for the IEEE-754-2008 binary128 format, 113 bits
+ An arithmetic context for the IEEE-754-2008 binary128 format, 113 bits
  precision.
 * `static EContext Binary16`<br>
- Precision context for the IEEE-754-2008 binary16 format, 11 bits precision.
+ An arithmetic context for the IEEE-754-2008 binary16 format, 11 bits
+ precision.
 * `static EContext Binary32`<br>
- Precision context for the IEEE-754-2008 binary32 format, 24 bits precision.
+ An arithmetic context for the IEEE-754-2008 binary32 format, 24 bits
+ precision.
 * `static EContext Binary64`<br>
- Precision context for the IEEE-754-2008 binary64 format, 53 bits precision.
+ An arithmetic context for the IEEE-754-2008 binary64 format, 53 bits
+ precision.
 * `static EContext CliDecimal`<br>
- Precision context for the Common Language Infrastructure (.NET Framework)
- decimal format, 96 bits precision, and a valid exponent range of -28
- to 0.
+ An arithmetic context for the Common Language Infrastructure (.NET
+ Framework) decimal format, 96 bits precision, and a valid exponent
+ range of -28 to 0.
 * `static EContext Decimal128`<br>
- Precision context for the IEEE-754-2008 decimal128 format.
+ An arithmetic context for the IEEE-754-2008 decimal128 format.
 * `static EContext Decimal32`<br>
- Precision context for the IEEE-754-2008 decimal32 format.
+ An arithmetic context for the IEEE-754-2008 decimal32 format.
 * `static EContext Decimal64`<br>
- Precision context for the IEEE-754-2008 decimal64 format.
+ An arithmetic context for the IEEE-754-2008 decimal64 format.
 * `static int FlagClamped`<br>
  Signals that the exponent was adjusted to fit the exponent range.
 * `static int FlagDivideByZero`<br>
@@ -57,7 +60,9 @@ Contains parameters for controlling the precision, rounding, and exponent
  lowest exponent allowed, and the result was rounded to a different
  mathematical value, but as close as possible to the original.
 * `static EContext Unlimited`<br>
- No specific limit on precision.
+ No specific (theoretical) limit on precision.
+* `static EContext UnlimitedHalfEven`<br>
+ No specific (theoretical) limit on precision.
 
 ## Constructors
 
@@ -72,21 +77,20 @@ Contains parameters for controlling the precision, rounding, and exponent
 ## Methods
 
 * `EContext Copy()`<br>
- Initializes a new PrecisionContext that is a copy of another
- PrecisionContext.
+ Initializes a new EContext that is a copy of another EContext.
 * `boolean ExponentWithinRange(EInteger exponent)`<br>
  Determines whether a number can have the given Exponent property under this
- precision context.
+ arithmetic context.
 * `static EContext ForPrecision(int precision)`<br>
- Creates a new precision context using the given maximum number of digits, an
- unlimited exponent range, and the HalfUp rounding mode.
+ Creates a new arithmetic context using the given maximum number of digits,
+ an unlimited exponent range, and the HalfUp rounding mode.
 * `static EContext ForPrecisionAndRounding(int precision,
                        ERounding rounding)`<br>
- Creates a new PrecisionContext object initialized with an unlimited exponent
- range, and the given rounding mode and maximum precision.
+ Creates a new EContext object initialized with an unlimited exponent range,
+ and the given rounding mode and maximum precision.
 * `static EContext ForRounding(ERounding rounding)`<br>
- Creates a new PrecisionContext object initialized with an unlimited
- precision, an unlimited exponent range, and the given rounding mode.
+ Creates a new EContext object initialized with an unlimited precision, an
+ unlimited exponent range, and the given rounding mode.
 * `boolean getAdjustExponent()`<br>
  Gets a value indicating whether the EMax and EMin properties refer to the
  number's Exponent property adjusted to the number's precision, or
@@ -102,7 +106,7 @@ Contains parameters for controlling the precision, rounding, and exponent
  scientific notation with one digit before the decimal point.
 * `int getFlags()`<br>
  Gets the flags that are set from converting numbers according to this
- precision context.
+ arithmetic context.
 * `boolean getHasExponentRange()`<br>
  Gets a value indicating whether this context defines a minimum and maximum
  exponent.
@@ -127,39 +131,39 @@ Contains parameters for controlling the precision, rounding, and exponent
 * `String toString()`<br>
  Gets a string representation of this object.
 * `EContext WithAdjustExponent(boolean adjustExponent)`<br>
- Copies this PrecisionContext and sets the copy's "AdjustExponent" property
- to the given value.
+ Copies this EContext and sets the copy's "AdjustExponent" property to the
+ given value.
 * `EContext WithBigExponentRange(EInteger exponentMin,
                     EInteger exponentMax)`<br>
- Copies this precision context and sets the copy's exponent range.
+ Copies this arithmetic context and sets the copy's exponent range.
 * `EContext WithBigPrecision(EInteger bigintPrecision)`<br>
- Copies this PrecisionContext and gives it a particular precision value.
-* `EContext WithBlankFlags()`<br>
- Copies this PrecisionContext with HasFlags set to true and a Flags value of
+ Copies this EContext and gives it a particular precision value.
+* `EContext WithBlankFlags() HasFlags`<br>
+ Copies this EContext with HasFlags set to true and a Flags value of
  0.
 * `EContext WithExponentClamp(boolean clamp)`<br>
- Copies this precision context and sets the copy's
+ Copies this arithmetic context and sets the copy's
  "ClampNormalExponents" flag to the given value.
 * `EContext WithExponentRange(int exponentMinSmall,
                  int exponentMaxSmall)`<br>
- Copies this precision context and sets the copy's exponent range.
-* `EContext WithNoFlags()`<br>
- Copies this PrecisionContext with HasFlags set to false and a Flags value of
+ Copies this arithmetic context and sets the copy's exponent range.
+* `EContext WithNoFlags() HasFlags`<br>
+ Copies this EContext with HasFlags set to false and a Flags value of
  0.
 * `EContext WithPrecision(int precision)`<br>
- Copies this PrecisionContext and gives it a particular precision value.
+ Copies this EContext and gives it a particular precision value.
 * `EContext WithPrecisionInBits(boolean isPrecisionBits)`<br>
- Copies this PrecisionContext and sets the copy's "IsPrecisionInBits"
- property to the given value.
+ Copies this EContext and sets the copy's "IsPrecisionInBits" property to the
+ given value.
 * `EContext WithRounding(ERounding rounding)`<br>
- Copies this PrecisionContext with the specified rounding mode.
+ Copies this EContext with the specified rounding mode.
 * `EContext WithSimplified(boolean simplified)`<br>
- Copies this PrecisionContext and sets the copy's "IsSimplified" property to
- the given value.
+ Copies this EContext and sets the copy's "IsSimplified" property to the
+ given value.
 * `EContext WithTraps(int traps)`<br>
- Copies this PrecisionContext with Traps set to the given value.
+ Copies this EContext with Traps set to the given value.
 * `EContext WithUnlimitedExponents()`<br>
- Copies this PrecisionContext with an unlimited exponent range.
+ Copies this EContext with an unlimited exponent range.
 
 ## Field Details
 
@@ -199,48 +203,51 @@ Signals that the result&#x27;s exponent, before rounding, is lower than the
  mathematical value, but as close as possible to the original.
 ### Basic
     public static final EContext Basic
-Basic precision context, 9 digits precision, rounding mode half-up,
+A basic arithmetic context, 9 digits precision, rounding mode half-up,
  unlimited exponent range. The default rounding mode is HalfUp.
 ### BigDecimalJava
     public static final EContext BigDecimalJava
-Precision context for Java's BigDecimal format. The default rounding mode is
- HalfUp.
+An arithmetic context for Java's BigDecimal format. The default rounding
+ mode is HalfUp.
 ### Binary128
     public static final EContext Binary128
-Precision context for the IEEE-754-2008 binary128 format, 113 bits
+An arithmetic context for the IEEE-754-2008 binary128 format, 113 bits
  precision. The default rounding mode is HalfEven.
 ### Binary16
     public static final EContext Binary16
-Precision context for the IEEE-754-2008 binary16 format, 11 bits precision.
- The default rounding mode is HalfEven.
+An arithmetic context for the IEEE-754-2008 binary16 format, 11 bits
+ precision. The default rounding mode is HalfEven.
 ### Binary32
     public static final EContext Binary32
-Precision context for the IEEE-754-2008 binary32 format, 24 bits precision.
- The default rounding mode is HalfEven.
+An arithmetic context for the IEEE-754-2008 binary32 format, 24 bits
+ precision. The default rounding mode is HalfEven.
 ### Binary64
     public static final EContext Binary64
-Precision context for the IEEE-754-2008 binary64 format, 53 bits precision.
- The default rounding mode is HalfEven.
+An arithmetic context for the IEEE-754-2008 binary64 format, 53 bits
+ precision. The default rounding mode is HalfEven.
 ### CliDecimal
     public static final EContext CliDecimal
-Precision context for the Common Language Infrastructure (.NET Framework)
- decimal format, 96 bits precision, and a valid exponent range of -28
- to 0. The default rounding mode is HalfEven.
+An arithmetic context for the Common Language Infrastructure (.NET
+ Framework) decimal format, 96 bits precision, and a valid exponent
+ range of -28 to 0. The default rounding mode is HalfEven.
 ### Decimal128
     public static final EContext Decimal128
-Precision context for the IEEE-754-2008 decimal128 format. The default
+An arithmetic context for the IEEE-754-2008 decimal128 format. The default
  rounding mode is HalfEven.
 ### Decimal32
     public static final EContext Decimal32
-Precision context for the IEEE-754-2008 decimal32 format. The default
+An arithmetic context for the IEEE-754-2008 decimal32 format. The default
  rounding mode is HalfEven.
 ### Decimal64
     public static final EContext Decimal64
-Precision context for the IEEE-754-2008 decimal64 format. The default
+An arithmetic context for the IEEE-754-2008 decimal64 format. The default
  rounding mode is HalfEven.
 ### Unlimited
     public static final EContext Unlimited
-No specific limit on precision. Rounding mode HalfUp.
+No specific (theoretical) limit on precision. Rounding mode HalfUp.
+### UnlimitedHalfEven
+    public static final EContext UnlimitedHalfEven
+No specific (theoretical) limit on precision. Rounding mode HalfEven.
 ## Method Details
 
 ### getAdjustExponent
@@ -308,16 +315,16 @@ Gets the lowest exponent possible when a converted number is expressed in
 ### getFlags
     public final int getFlags()
 Gets the flags that are set from converting numbers according to this
- precision context. If HasFlags is false, this value will be 0. This
- value is a combination of bit fields. To retrieve a particular flag,
- use the AND operation on the return value of this method. For
- example: <code>(this.getFlags() &amp; PrecisionContext.FlagInexact) != 0</code>
- returns TRUE if the Inexact flag is set.
+ arithmetic context. If <code>HasFlags</code> is false, this value will be
+ 0. This value is a combination of bit fields. To retrieve a
+ particular flag, use the AND operation on the return value of this
+ method. For example: <code>(this.getFlags() &amp; EContext.FlagInexact) !=
+ 0</code> returns TRUE if the Inexact flag is set.
 
 **Returns:**
 
 * The flags that are set from converting numbers according to this
- precision context. If HasFlags is false, this value will be 0.
+ arithmetic context. If HasFlags is false, this value will be 0.
 
 ### setFlags
     public final void setFlags(int value)
@@ -395,12 +402,12 @@ Gets the desired rounding mode when converting numbers that can&#x27;t be
 ### getTraps
     public final int getTraps()
 Gets the traps that are set for each flag in the context. Whenever a flag is
- signaled, even if HasFlags is false, and the flag's trap is enabled,
- the operation will throw a TrapException. <p>For example, if Traps
- equals FlagInexact and FlagSubnormal, a TrapException will be thrown
- if an operation's return value is not the same as the exact result
- (FlagInexact) or if the return value's exponent is lower than the
- lowest allowed (FlagSubnormal).</p>
+ signaled, even if <code>HasFlags</code> is false, and the flag's trap is
+ enabled, the operation will throw a TrapException. <p>For example, if
+ Traps equals FlagInexact and FlagSubnormal, a TrapException will be
+ thrown if an operation's return value is not the same as the exact
+ result (FlagInexact) or if the return value's exponent is lower than
+ the lowest allowed (FlagSubnormal).</p>
 
 **Returns:**
 
@@ -408,8 +415,8 @@ Gets the traps that are set for each flag in the context. Whenever a flag is
 
 ### ForPrecision
     public static EContext ForPrecision(int precision)
-Creates a new precision context using the given maximum number of digits, an
- unlimited exponent range, and the HalfUp rounding mode.
+Creates a new arithmetic context using the given maximum number of digits,
+ an unlimited exponent range, and the HalfUp rounding mode.
 
 **Parameters:**
 
@@ -421,8 +428,8 @@ Creates a new precision context using the given maximum number of digits, an
 
 ### ForPrecisionAndRounding
     public static EContext ForPrecisionAndRounding(int precision, ERounding rounding)
-Creates a new PrecisionContext object initialized with an unlimited exponent
- range, and the given rounding mode and maximum precision.
+Creates a new EContext object initialized with an unlimited exponent range,
+ and the given rounding mode and maximum precision.
 
 **Parameters:**
 
@@ -436,8 +443,8 @@ Creates a new PrecisionContext object initialized with an unlimited exponent
 
 ### ForRounding
     public static EContext ForRounding(ERounding rounding)
-Creates a new PrecisionContext object initialized with an unlimited
- precision, an unlimited exponent range, and the given rounding mode.
+Creates a new EContext object initialized with an unlimited precision, an
+ unlimited exponent range, and the given rounding mode.
 
 **Parameters:**
 
@@ -449,8 +456,7 @@ Creates a new PrecisionContext object initialized with an unlimited
 
 ### Copy
     public EContext Copy()
-Initializes a new PrecisionContext that is a copy of another
- PrecisionContext.
+Initializes a new EContext that is a copy of another EContext.
 
 **Returns:**
 
@@ -459,7 +465,7 @@ Initializes a new PrecisionContext that is a copy of another
 ### ExponentWithinRange
     public boolean ExponentWithinRange(EInteger exponent)
 Determines whether a number can have the given Exponent property under this
- precision context.
+ arithmetic context.
 
 **Parameters:**
 
@@ -469,9 +475,9 @@ Determines whether a number can have the given Exponent property under this
 **Returns:**
 
 * True if a number can have the given Exponent property under this
- precision context; otherwise, false. If this context allows unlimited
- precision, returns true for the exponent EMax and any exponent less
- than EMax.
+ arithmetic context; otherwise, false. If this context allows
+ unlimited precision, returns true for the exponent EMax and any
+ exponent less than EMax.
 
 **Throws:**
 
@@ -492,8 +498,8 @@ Gets a string representation of this object. Note that the format is not
 
 ### WithAdjustExponent
     public EContext WithAdjustExponent(boolean adjustExponent)
-Copies this PrecisionContext and sets the copy's "AdjustExponent" property
- to the given value.
+Copies this EContext and sets the copy's "AdjustExponent" property to the
+ given value.
 
 **Parameters:**
 
@@ -506,7 +512,7 @@ Copies this PrecisionContext and sets the copy's "AdjustExponent" property
 
 ### WithBigExponentRange
     public EContext WithBigExponentRange(EInteger exponentMin, EInteger exponentMax)
-Copies this precision context and sets the copy's exponent range.
+Copies this arithmetic context and sets the copy's exponent range.
 
 **Parameters:**
 
@@ -528,7 +534,7 @@ Copies this precision context and sets the copy's exponent range.
 
 ### WithBigPrecision
     public EContext WithBigPrecision(EInteger bigintPrecision)
-Copies this PrecisionContext and gives it a particular precision value.
+Copies this EContext and gives it a particular precision value.
 
 **Parameters:**
 
@@ -546,7 +552,7 @@ Copies this PrecisionContext and gives it a particular precision value.
 
 ### WithBlankFlags
     public EContext WithBlankFlags()
-Copies this PrecisionContext with HasFlags set to true and a Flags value of
+Copies this EContext with <code>HasFlags</code> set to true and a Flags value of
  0.
 
 **Returns:**
@@ -555,7 +561,7 @@ Copies this PrecisionContext with HasFlags set to true and a Flags value of
 
 ### WithExponentClamp
     public EContext WithExponentClamp(boolean clamp)
-Copies this precision context and sets the copy&#x27;s
+Copies this arithmetic context and sets the copy&#x27;s
  &#x22;ClampNormalExponents&#x22; flag to the given value.
 
 **Parameters:**
@@ -568,7 +574,7 @@ Copies this precision context and sets the copy&#x27;s
 
 ### WithExponentRange
     public EContext WithExponentRange(int exponentMinSmall, int exponentMaxSmall)
-Copies this precision context and sets the copy&#x27;s exponent range.
+Copies this arithmetic context and sets the copy&#x27;s exponent range.
 
 **Parameters:**
 
@@ -582,7 +588,7 @@ Copies this precision context and sets the copy&#x27;s exponent range.
 
 ### WithNoFlags
     public EContext WithNoFlags()
-Copies this PrecisionContext with HasFlags set to false and a Flags value of
+Copies this EContext with <code>HasFlags</code> set to false and a Flags value of
  0.
 
 **Returns:**
@@ -591,7 +597,7 @@ Copies this PrecisionContext with HasFlags set to false and a Flags value of
 
 ### WithPrecision
     public EContext WithPrecision(int precision)
-Copies this PrecisionContext and gives it a particular precision value.
+Copies this EContext and gives it a particular precision value.
 
 **Parameters:**
 
@@ -603,8 +609,8 @@ Copies this PrecisionContext and gives it a particular precision value.
 
 ### WithPrecisionInBits
     public EContext WithPrecisionInBits(boolean isPrecisionBits)
-Copies this PrecisionContext and sets the copy's "IsPrecisionInBits"
- property to the given value.
+Copies this EContext and sets the copy's "IsPrecisionInBits" property to the
+ given value.
 
 **Parameters:**
 
@@ -617,7 +623,7 @@ Copies this PrecisionContext and sets the copy's "IsPrecisionInBits"
 
 ### WithRounding
     public EContext WithRounding(ERounding rounding)
-Copies this PrecisionContext with the specified rounding mode.
+Copies this EContext with the specified rounding mode.
 
 **Parameters:**
 
@@ -629,8 +635,8 @@ Copies this PrecisionContext with the specified rounding mode.
 
 ### WithSimplified
     public EContext WithSimplified(boolean simplified)
-Copies this PrecisionContext and sets the copy's "IsSimplified" property to
- the given value.
+Copies this EContext and sets the copy's "IsSimplified" property to the
+ given value.
 
 **Parameters:**
 
@@ -642,7 +648,7 @@ Copies this PrecisionContext and sets the copy's "IsSimplified" property to
 
 ### WithTraps
     public EContext WithTraps(int traps)
-Copies this PrecisionContext with Traps set to the given value.
+Copies this EContext with Traps set to the given value.
 
 **Parameters:**
 
@@ -655,7 +661,7 @@ Copies this PrecisionContext with Traps set to the given value.
 
 ### WithUnlimitedExponents
     public EContext WithUnlimitedExponents()
-Copies this PrecisionContext with an unlimited exponent range.
+Copies this EContext with an unlimited exponent range.
 
 **Returns:**
 

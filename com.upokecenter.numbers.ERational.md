@@ -821,12 +821,43 @@ Converts this rational number to a decimal number, but if the result would
 ### ToExtendedDecimal
     @Deprecated public EDecimal ToExtendedDecimal()
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToEDecimal.</span>
+
+**Returns:**
+
+* The exact value of the rational number, or not-a-number (NaN) if the
+ result can't be exact because it has a nonterminating decimal
+ expansion.
+
 ### ToExtendedDecimal
     @Deprecated public EDecimal ToExtendedDecimal(EContext ctx)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToEDecimal.</span>
+
+**Parameters:**
+
+* <code>ctx</code> - An EContext object.
+
+**Returns:**
+
+* An arbitrary-precision decimal.
+
 ### ToExtendedDecimalExactIfPossible
     @Deprecated public EDecimal ToExtendedDecimalExactIfPossible(EContext ctx)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToEDecimalExactIfPossible.</span>
+
+**Parameters:**
+
+* <code>ctx</code> - An arithmetic context object to control the precision. The
+ rounding and exponent range settings of this context are ignored.
+ This context will be used only if the exact result would have a
+ nonterminating decimal expansion. If <code>HasFlags</code> of the context
+ is true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case this method is the same as ToExtendedDecimal.
+
+**Returns:**
+
+* An arbitrary-precision decimal.
+
 ### ToEFloat
     public EFloat ToEFloat()
 Converts this rational number to a binary number.
@@ -873,12 +904,43 @@ Converts this rational number to a binary number, but if the result would
 ### ToExtendedFloat
     @Deprecated public EFloat ToExtendedFloat()
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToEFloat.</span>
+
+**Returns:**
+
+* The exact value of the rational number, or not-a-number (NaN) if the
+ result can't be exact because it has a nonterminating binary
+ expansion.
+
 ### ToExtendedFloat
     @Deprecated public EFloat ToExtendedFloat(EContext ctx)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToEFloat.</span>
+
+**Parameters:**
+
+* <code>ctx</code> - An EContext object.
+
+**Returns:**
+
+* An arbitrary-precision binary float.
+
 ### ToExtendedFloatExactIfPossible
     @Deprecated public EFloat ToExtendedFloatExactIfPossible(EContext ctx)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToEFloatExactIfPossible.</span>
+
+**Parameters:**
+
+* <code>ctx</code> - An arithmetic context object to control the precision. The
+ rounding and exponent range settings of this context are ignored.
+ This context will be used only if the exact result would have a
+ nonterminating binary expansion. If <code>HasFlags</code> of the context
+ is true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case this method is the same as ToExtendedFloat.
+
+**Returns:**
+
+* An arbitrary-precision binary float.
+
 ### ToSingle
     public float ToSingle()
 Converts this value to a 32-bit floating-point number. The half-even
