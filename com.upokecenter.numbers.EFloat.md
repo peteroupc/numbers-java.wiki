@@ -392,11 +392,6 @@ Renamed to DivRemNaturalScale.
  would be inexact.
 * `EFloat RoundToExponentExact(EInteger exponent,
                     ERounding rounding)`<br>
- Deprecated.
-This overload is unnecessary because this method works regardless of
- rounding mode.
- This overload is unnecessary because this method works regardless of
- rounding mode.
 * `EFloat RoundToExponentExact(int exponentSmall,
                     EContext ctx)`<br>
  Returns a binary number with the same value as this object but rounded to
@@ -2389,9 +2384,7 @@ Returns a binary number with the same value as this object but rounded to
  the valid range of the precision context.
 
 ### RoundToExponentExact
-    @Deprecated public EFloat RoundToExponentExact(EInteger exponent, ERounding rounding)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>This overload is unnecessary because this method works regardless of
- rounding mode.</span>
+    public EFloat RoundToExponentExact(EInteger exponent, ERounding rounding)
 ### RoundToExponentExact
     public EFloat RoundToExponentExact(int exponentSmall, EContext ctx)
 Returns a binary number with the same value as this object but rounded to

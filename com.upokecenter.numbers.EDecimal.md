@@ -487,11 +487,6 @@ Renamed to FromEFloat.
  inexact.
 * `EDecimal RoundToExponentExact(int exponentSmall,
                     ERounding rounding)`<br>
- Deprecated.
-This overload is unnecessary because this method works regardless of
- rounding mode.
- This overload is unnecessary because this method works regardless of
- rounding mode.
 * `EDecimal RoundToIntegerExact(EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to
  an integer, and signals an invalid operation if the result would be
@@ -2867,9 +2862,7 @@ Returns a decimal number with the same value as this object but rounded to
  the valid range of the arithmetic context.
 
 ### RoundToExponentExact
-    @Deprecated public EDecimal RoundToExponentExact(int exponentSmall, ERounding rounding)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>This overload is unnecessary because this method works regardless of
- rounding mode.</span>
+    public EDecimal RoundToExponentExact(int exponentSmall, ERounding rounding)
 ### RoundToIntegerExact
     public EDecimal RoundToIntegerExact(EContext ctx)
 Returns a decimal number with the same value as this object but rounded to
