@@ -2,10 +2,12 @@
 
     public final class ERational extends Object implements Comparable<ERational>
 
-Arbitrary-precision rational number. This class cannot be inherited.
- <p><b>Thread safety:</b>Instances of this class are immutable, so
- they are inherently safe for use by multiple threads. Multiple
- instances of this object with the same properties are
+Arbitrary-precision rational number. This class cannot be inherited. (The
+ "E" stands for "extended", meaning that instances of this class can
+ be values other than numbers proper, such as infinity and
+ not-a-number.) <p><b>Thread safety:</b>Instances of this class are
+ immutable, so they are inherently safe for use by multiple threads.
+ Multiple instances of this object with the same properties are
  interchangeable, so they should not be compared using the "=="
  operator (which only checks if each side of the operator is the same
  instance).</p>
@@ -92,6 +94,12 @@ Renamed to FromEFloat.
  Not documented yet.
 * `static ERational FromSingle(float flt)`<br>
  Converts a 32-bit floating-point number to a rational number.
+* `static ERational FromString(String str)`<br>
+* `static ERational FromString(String str,
+          EContext ctx)`<br>
+* `static ERational FromString(String str,
+          int offset,
+          int length)`<br>
 * `EInteger getDenominator()`<br>
  Gets this object's denominator.
 * `EInteger getNumerator()`<br>
@@ -125,7 +133,7 @@ Renamed to FromEFloat.
  Multiplies this instance by the value of an arbitrary-precision rational
  number.
 * `ERational Negate()`<br>
- Not documented yet.
+ Returns a rational number with the sign reversed.
 * `ERational Remainder(ERational otherValue)`<br>
  Finds the remainder that results when this instance is divided by the value
  of an arbitrary-precision rational number.
@@ -449,7 +457,7 @@ Not documented yet.
 
 **Returns:**
 
-* An ERational object.
+* An arbitrary-precision rational number.
 
 ### FromInt64
     public static ERational FromInt64(long longInt)
@@ -461,7 +469,7 @@ Not documented yet.
 
 **Returns:**
 
-* An ERational object.
+* An arbitrary-precision rational number.
 
 ### FromSingle
     public static ERational FromSingle(float flt)
@@ -478,13 +486,60 @@ Converts a 32-bit floating-point number to a rational number. This method
 
 * A rational number with the same value as <code>flt</code>.
 
+### FromString
+    public static ERational FromString(String str)
+
+**Parameters:**
+
+* <code>str</code> - Not documented yet.
+
+**Returns:**
+
+* An ERational object.
+
+### FromString
+    public static ERational FromString(String str, EContext ctx)
+
+**Parameters:**
+
+* <code>str</code> - Not documented yet.
+
+* <code>ctx</code> - Not documented yet.
+
+**Returns:**
+
+* An ERational object.
+
+### FromString
+    public static ERational FromString(String str, int offset, int length)
+
+**Parameters:**
+
+* <code>str</code> - Not documented yet.
+
+* <code>offset</code> - A zero-based index showing where the desired portion of <code>str</code> begins.
+
+* <code>length</code> - The length, in code units, of the desired portion of <code>str</code> (but not more than <code>str</code> 's length).
+
+**Returns:**
+
+* An ERational object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
+
+* <code>IllegalArgumentException</code> - Either "offset" or "length" is less than 0 or
+ greater than "str"'s length, or "str"'s length minus "offset" is less
+ than "length".
+
 ### Abs
     public ERational Abs()
 Not documented yet.
 
 **Returns:**
 
-* An ERational object.
+* An arbitrary-precision rational number.
 
 ### Add
     public ERational Add(ERational otherValue)
@@ -694,11 +749,11 @@ Multiplies this instance by the value of an arbitrary-precision rational
 
 ### Negate
     public ERational Negate()
-Not documented yet.
+Returns a rational number with the sign reversed.
 
 **Returns:**
 
-* An ERational object.
+* An arbitrary-precision rational number.
 
 ### Remainder
     public ERational Remainder(ERational otherValue)
@@ -806,13 +861,13 @@ Converts this rational number to a decimal number, but if the result would
 
 **Parameters:**
 
-* <code>ctx</code> - An arithmetic context object to control the precision. The
- rounding and exponent range settings of this context are ignored.
- This context will be used only if the exact result would have a
- nonterminating decimal expansion. If <code>HasFlags</code> of the context
- is true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null, in
- which case this method is the same as ToExtendedDecimal.
+* <code>ctx</code> - An arithmetic context object to control the precision, rounding,
+ and exponent range of the result. This context will be used only if
+ the exact result would have a nonterminating decimal expansion. If
+ <code>HasFlags</code> of the context is true, will also store the flags
+ resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case this method is the
+ same as ToExtendedDecimal.
 
 **Returns:**
 
@@ -875,7 +930,13 @@ Converts this rational number to a binary number and rounds the result to
 
 **Parameters:**
 
-* <code>ctx</code> - An EContext object.
+* <code>ctx</code> - An arithmetic context object to control the precision, rounding,
+ and exponent range of the result. This context will be used only if
+ the exact result would have a nonterminating binary expansion. If
+ <code>HasFlags</code> of the context is true, will also store the flags
+ resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case this method is the
+ same as ToExtendedFloat.
 
 **Returns:**
 
@@ -889,13 +950,13 @@ Converts this rational number to a binary number, but if the result would
 
 **Parameters:**
 
-* <code>ctx</code> - An arithmetic context object to control the precision. The
- rounding and exponent range settings of this context are ignored.
- This context will be used only if the exact result would have a
- nonterminating binary expansion. If <code>HasFlags</code> of the context
- is true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null, in
- which case this method is the same as ToExtendedFloat.
+* <code>ctx</code> - An arithmetic context object to control the precision, rounding,
+ and exponent range of the result. This context will be used only if
+ the exact result would have a nonterminating binary expansion. If
+ <code>HasFlags</code> of the context is true, will also store the flags
+ resulting from the operation (the flags are in addition to the
+ pre-existing flags). Can be null, in which case this method is the
+ same as ToExtendedFloat.
 
 **Returns:**
 
@@ -962,6 +1023,7 @@ Converts this object to a text string.
 
 **Returns:**
 
-* A string representation of this object. The result can be Infinity,
- NaN, or sNaN (with a minus sign before it for negative values), or a
- number of the following form: [-]numerator/denominator.
+* A string representation of this object. If this object's value is
+ infinity or not-a-number, the result is the analogous return value of
+ the EDecimal.toString method. Otherwise, the return value has the
+ following form: [-]numerator/denominator.
