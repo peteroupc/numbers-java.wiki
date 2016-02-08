@@ -2870,9 +2870,10 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>exponentSmall</code> - Not documented yet.
+* <code>exponentSmall</code> - The parameter <code>exponentSmall</code> is not documented
+ yet.
 
-* <code>rounding</code> - Not documented yet.
+* <code>rounding</code> - The parameter <code>rounding</code> is not documented yet.
 
 **Returns:**
 

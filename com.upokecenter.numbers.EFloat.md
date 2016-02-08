@@ -2392,9 +2392,9 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>exponent</code> - Not documented yet.
+* <code>exponent</code> - The parameter <code>exponent</code> is not documented yet.
 
-* <code>rounding</code> - Not documented yet.
+* <code>rounding</code> - The parameter <code>rounding</code> is not documented yet.
 
 **Returns:**
 
