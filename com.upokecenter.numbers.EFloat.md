@@ -2,9 +2,11 @@
 
     public final class EFloat extends Object implements Comparable<EFloat>
 
-Represents an arbitrary-precision binary floating-point number. Consists of
- an integer mantissa and an integer exponent, both
- arbitrary-precision. The value of the number equals mantissa *
+Represents an arbitrary-precision binary floating-point number. (The "E"
+ stands for "extended", meaning that instances of this class can be
+ values other than numbers proper, such as infinity and not-a-number.)
+ Each number consists of an integer mantissa and an integer exponent,
+ both arbitrary-precision. The value of the number equals mantissa *
  2^exponent. This class also supports values for negative zero,
  not-a-number (NaN) values, and infinity. <p>Passing a signaling NaN
  to any arithmetic operation shown here will signal the flag
@@ -392,6 +394,7 @@ Renamed to DivRemNaturalScale.
  would be inexact.
 * `EFloat RoundToExponentExact(EInteger exponent,
                     ERounding rounding)`<br>
+ Not documented yet.
 * `EFloat RoundToExponentExact(int exponentSmall,
                     EContext ctx)`<br>
  Returns a binary number with the same value as this object but rounded to
@@ -2385,6 +2388,18 @@ Returns a binary number with the same value as this object but rounded to
 
 ### RoundToExponentExact
     public EFloat RoundToExponentExact(EInteger exponent, ERounding rounding)
+Not documented yet.
+
+**Parameters:**
+
+* <code>exponent</code> - Not documented yet.
+
+* <code>rounding</code> - Not documented yet.
+
+**Returns:**
+
+* An EFloat object.
+
 ### RoundToExponentExact
     public EFloat RoundToExponentExact(int exponentSmall, EContext ctx)
 Returns a binary number with the same value as this object but rounded to

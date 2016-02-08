@@ -50,6 +50,12 @@ Arbitrary-precision rational number. This class cannot be inherited. (The
  Compares an arbitrary-precision binary float with this instance.
 * `int CompareToDecimal(EDecimal other)`<br>
  Compares an arbitrary-precision decimal number with this instance.
+* `int CompareToTotal(ERational other)`<br>
+ Compares the values of this object and another object, imposing a total
+ ordering on all possible values.
+* `int CompareToTotalMagnitude(ERational other)`<br>
+ Compares the absolute values of this object and another object, imposing a
+ total ordering on all possible values (ignoring their signs).
 * `ERational CopySign(ERational other)`<br>
  Returns a number with the same value as this one, but copying the sign
  (positive or negative) of another number.
@@ -95,11 +101,11 @@ Renamed to FromEFloat.
 * `static ERational FromSingle(float flt)`<br>
  Converts a 32-bit floating-point number to a rational number.
 * `static ERational FromString(String str)`<br>
-* `static ERational FromString(String str,
-          EContext ctx)`<br>
+ Creates a rational number from a string that represents a number.
 * `static ERational FromString(String str,
           int offset,
           int length)`<br>
+ Creates a rational number from a string that represents a number.
 * `EInteger getDenominator()`<br>
  Gets this object's denominator.
 * `EInteger getNumerator()`<br>
@@ -488,50 +494,107 @@ Converts a 32-bit floating-point number to a rational number. This method
 
 ### FromString
     public static ERational FromString(String str)
+Creates a rational number from a string that represents a number. See
+ <code>FromString(String, int, int)</code> for more information.
 
 **Parameters:**
 
-* <code>str</code> - Not documented yet.
+* <code>str</code> - A string that represents a number.
 
 **Returns:**
 
-* An ERational object.
-
-### FromString
-    public static ERational FromString(String str, EContext ctx)
-
-**Parameters:**
-
-* <code>str</code> - Not documented yet.
-
-* <code>ctx</code> - Not documented yet.
-
-**Returns:**
-
-* An ERational object.
-
-### FromString
-    public static ERational FromString(String str, int offset, int length)
-
-**Parameters:**
-
-* <code>str</code> - Not documented yet.
-
-* <code>offset</code> - A zero-based index showing where the desired portion of <code>str</code> begins.
-
-* <code>length</code> - The length, in code units, of the desired portion of <code>str</code> (but not more than <code>str</code> 's length).
-
-**Returns:**
-
-* An ERational object.
+* An arbitrary-precision rational number with the same value as the
+ given string.
 
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>IllegalArgumentException</code> - Either "offset" or "length" is less than 0 or
- greater than "str"'s length, or "str"'s length minus "offset" is less
- than "length".
+* <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
+ formatted number string.
+
+### FromString
+    public static ERational FromString(String str, int offset, int length)
+<p>Creates a rational number from a string that represents a number.</p>
+ <p>The format of the string generally consists of:</p> <ul> <li>An
+ optional plus sign ("+" , U+002B) or minus sign ("-", U+002D) (if '-'
+ , the value is negative.)</li> <li>The numerator in the form of one
+ or more digits.</li> <li>Optionally, "/" followed by the denominator
+ in the form of one or more digits. If a denominator is not given,
+ it's equal to 1.</li></ul> <p>The string can also be "-INF",
+ "-Infinity", "Infinity", "INF" , quiet NaN ("NaN" /"-NaN") followed
+ by any number of digits, or signaling NaN ("sNaN" /"-sNaN") followed
+ by any number of digits, all in any combination of upper and lower
+ case.</p> <p>All characters mentioned above are the corresponding
+ characters in the Basic Latin range. In particular, the digits must
+ be the basic digits 0 to 9 (U + 0030 to U + 0039). The string is not
+ allowed to contain white space characters, including spaces.</p>
+
+**Parameters:**
+
+* <code>str</code> - A text string, a portion of which represents a number.
+
+* <code>offset</code> - A zero-based index that identifies the start of the number.
+
+* <code>length</code> - The length of the number within the string.
+
+**Returns:**
+
+* Not documented yet.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
+
+* <code>NumberFormatException</code> - The parameter <code>str</code> is not a correctly
+ formatted number string.
+
+### CompareToTotalMagnitude
+    public int CompareToTotalMagnitude(ERational other)
+Compares the absolute values of this object and another object, imposing a
+ total ordering on all possible values (ignoring their signs). In this
+ method: <ul> <li>For objects with the same value, the one with the
+ higher denominator has a greater "absolute value".</li> <li>Negative
+ zero and positive zero are considered equal.</li> <li>Quiet NaN has a
+ higher "absolute value" than signaling NaN. If both objects are quiet
+ NaN or both are signaling NaN, the one with the higher diagnostic
+ information has a greater "absolute value".</li> <li>NaN has a higher
+ "absolute value" than infinity.</li> <li>Infinity has a higher
+ "absolute value" than any finite number.</li></ul>
+
+**Parameters:**
+
+* <code>other</code> - An arbitrary-precision rational number to compare with this
+ one.
+
+**Returns:**
+
+* The number 0 if both objects have the same value, or -1 if this
+ object is less than the other value, or 1 if this object is greater.
+
+### CompareToTotal
+    public int CompareToTotal(ERational other)
+Compares the values of this object and another object, imposing a total
+ ordering on all possible values. In this method: <ul> <li>For objects
+ with the same value, the one with the higher denominator has a
+ greater "absolute value".</li> <li>Negative zero is less than
+ positive zero.</li> <li>Quiet NaN has a higher "absolute value" than
+ signaling NaN. If both objects are quiet NaN or both are signaling
+ NaN, the one with the higher diagnostic information has a greater
+ "absolute value".</li> <li>NaN has a higher "absolute value" than
+ infinity.</li> <li>Infinity has a higher "absolute value" than any
+ finite number.</li> <li>Negative numbers are less than positive
+ numbers.</li></ul>
+
+**Parameters:**
+
+* <code>other</code> - An arbitrary-precision rational number to compare with this
+ one.
+
+**Returns:**
+
+* The number 0 if both objects have the same value, or -1 if this
+ object is less than the other value, or 1 if this object is greater.
 
 ### Abs
     public ERational Abs()
