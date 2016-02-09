@@ -243,7 +243,7 @@ Gets a value indicating whether this object is finite (not infinity or NaN).
 
 **Returns:**
 
-* True if this object is finite (not infinity or NaN); otherwise,
+* true if this object is finite (not infinity or NaN), otherwise,
  false.
 
 ### isNegative
@@ -253,7 +253,7 @@ Gets a value indicating whether this object's value is negative (including
 
 **Returns:**
 
-* True if this object's value is negative; otherwise, false.
+* true if this object's value is negative, otherwise, false.
 
 ### isZero
     public final boolean isZero()
@@ -261,7 +261,7 @@ Gets a value indicating whether this object's value equals 0.
 
 **Returns:**
 
-* True if this object's value equals 0; otherwise, false.
+* true if this object's value equals 0, otherwise, false.
 
 ### getNumerator
     public final EInteger getNumerator()
@@ -714,7 +714,7 @@ Determines whether this object and another object are equal.
 
 **Returns:**
 
-* True if the objects are equal; otherwise, false.
+* true if the objects are equal, otherwise, false.
 
 ### equals
     public boolean equals(ERational other)
@@ -746,7 +746,7 @@ Gets a value indicating whether this object's value is infinity.
 
 **Returns:**
 
-* True if this object's value is infinity; otherwise, false.
+* true if this object's value is infinity, otherwise, false.
 
 ### IsNaN
     public boolean IsNaN()
@@ -754,7 +754,7 @@ Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* True if this object is a not-a-number value; otherwise, false.
+* true if this object is a not-a-number value, otherwise, false.
 
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
@@ -762,7 +762,7 @@ Returns whether this object is negative infinity.
 
 **Returns:**
 
-* True if this object is negative infinity; otherwise, false.
+* true if this object is negative infinity, otherwise, false.
 
 ### IsPositiveInfinity
     public boolean IsPositiveInfinity()
@@ -770,7 +770,7 @@ Returns whether this object is positive infinity.
 
 **Returns:**
 
-* True if this object is positive infinity; otherwise, false.
+* true if this object is positive infinity, otherwise, false.
 
 ### IsQuietNaN
     public boolean IsQuietNaN()
@@ -778,7 +778,7 @@ Returns whether this object is a quiet not-a-number value.
 
 **Returns:**
 
-* True if this object is a quiet not-a-number value; otherwise, false.
+* true if this object is a quiet not-a-number value, otherwise, false.
 
 ### IsSignalingNaN
     public boolean IsSignalingNaN()
@@ -788,9 +788,9 @@ Returns whether this object is a signaling not-a-number value (which causes
 
 **Returns:**
 
-* True if this object is a signaling not-a-number value (which causes
+* true if this object is a signaling not-a-number value (which causes
  an error if the value is passed to any arithmetic operation in this
- class); otherwise, false.
+ class), otherwise, false.
 
 ### Multiply
     public ERational Multiply(ERational otherValue)
