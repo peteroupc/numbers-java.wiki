@@ -275,19 +275,19 @@ Renamed to FromEFloat.
 * `static EDecimal FromSingle(float flt)`<br>
  Creates a decimal number from a 32-bit binary floating-point number.
 * `static EDecimal FromString(String str)`<br>
- Creates a decimal number from a string that represents a number.
+ Creates a decimal number from a text string that represents a number.
 * `static EDecimal FromString(String str,
           EContext ctx)`<br>
- Creates a decimal number from a string that represents a number.
+ Creates a decimal number from a text string that represents a number.
 * `static EDecimal FromString(String str,
           int offset,
           int length)`<br>
- Creates a decimal number from a string that represents a number.
+ Creates a decimal number from a text string that represents a number.
 * `static EDecimal FromString(String str,
           int offset,
           int length,
           EContext ctx)`<br>
- Creates a decimal number from a string that represents a number.
+ Creates a decimal number from a text string that represents a number.
 * `EInteger getExponent()`<br>
  Gets this object's exponent.
 * `EInteger getMantissa()`<br>
@@ -459,16 +459,19 @@ Renamed to FromEFloat.
  the result of dividing this object's value by another
  object's value.
 * `EDecimal RoundToExponent(EInteger exponent)`<br>
- Not documented yet.
+ Returns a decimal number with the same value as this object but rounded to a
+ new exponent if necessary, using the HalfEven rounding mode.
 * `EDecimal RoundToExponent(EInteger exponent,
                EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to a
  new exponent if necessary.
 * `EDecimal RoundToExponent(EInteger exponent,
                ERounding rounding)`<br>
- Not documented yet.
+ Returns a decimal number with the same value as this object but rounded to a
+ new exponent if necessary, using the given rounding mode.
 * `EDecimal RoundToExponent(int exponentSmall)`<br>
- Not documented yet.
+ Returns a decimal number with the same value as this object but rounded to a
+ new exponent if necessary, using the HalfEven rounding mode.
 * `EDecimal RoundToExponent(int exponentSmall,
                EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to a
@@ -480,19 +483,21 @@ Renamed to FromEFloat.
 * `EDecimal RoundToExponentExact(EInteger exponent,
                     EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to
- the given exponent, and signals an invalid operation if the result
- would be inexact.
+ the given exponent, and signals an inexact flag if the result would
+ be inexact.
 * `EDecimal RoundToExponentExact(int exponentSmall,
                     EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to
- an integer, and signals an invalid operation if the result would be
+ an integer, and signals an inexact flag if the result would be
  inexact.
 * `EDecimal RoundToExponentExact(int exponentSmall,
                     ERounding rounding)`<br>
- Not documented yet.
+ Returns a decimal number with the same value as this object but rounded to
+ an integer, and signals an inexact flag if the result would be
+ inexact.
 * `EDecimal RoundToIntegerExact(EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to
- an integer, and signals an invalid operation if the result would be
+ an integer, and signals an inexact flag if the result would be
  inexact.
 * `EDecimal RoundToIntegerNoRoundedFlag(EContext ctx)`<br>
  Returns a decimal number with the same value as this object but rounded to
@@ -617,7 +622,7 @@ Gets a value indicating whether this object is finite (not infinity or NaN).
 
 **Returns:**
 
-* True if this object is finite (not infinity or NaN); otherwise,
+* true if this object is finite (not infinity or NaN), otherwise,
  false.
 
 ### isNegative
@@ -627,7 +632,7 @@ Gets a value indicating whether this object is negative, including negative
 
 **Returns:**
 
-* True if this object is negative, including negative zero; otherwise,
+* true if this object is negative, including negative zero, otherwise,
  false.
 
 ### isZero
@@ -636,7 +641,7 @@ Gets a value indicating whether this object&#x27;s value equals 0.
 
 **Returns:**
 
-* True if this object's value equals 0; otherwise, false.
+* true if this object's value equals 0, otherwise, false.
 
 ### getMantissa
     public final EInteger getMantissa()
@@ -859,7 +864,7 @@ Creates a decimal number from a 32-bit binary floating-point number. This
 
 ### FromString
     public static EDecimal FromString(String str)
-Creates a decimal number from a string that represents a number. See
+Creates a decimal number from a text string that represents a number. See
  <code>FromString(String, int, int, EContext)</code> for more information.
 
 **Parameters:**
@@ -880,7 +885,7 @@ Creates a decimal number from a string that represents a number. See
 
 ### FromString
     public static EDecimal FromString(String str, EContext ctx)
-Creates a decimal number from a string that represents a number. See
+Creates a decimal number from a text string that represents a number. See
  <code>FromString(String, int, int, EContext)</code> for more information.
 
 **Parameters:**
@@ -907,7 +912,7 @@ Creates a decimal number from a string that represents a number. See
 
 ### FromString
     public static EDecimal FromString(String str, int offset, int length)
-Creates a decimal number from a string that represents a number. See
+Creates a decimal number from a text string that represents a number. See
  <code>FromString(String, int, int, EContext)</code> for more information.
 
 **Parameters:**
@@ -932,7 +937,7 @@ Creates a decimal number from a string that represents a number. See
 
 ### FromString
     public static EDecimal FromString(String str, int offset, int length, EContext ctx)
-<p>Creates a decimal number from a string that represents a number.</p>
+<p>Creates a decimal number from a text string that represents a number.</p>
  <p>The format of the string generally consists of:</p> <ul> <li>An
  optional plus sign ("+" , U+002B) or minus sign ("-", U+002D) (if '-'
  , the value is negative.)</li> <li>One or more digits, with a single
@@ -1129,9 +1134,10 @@ Finds the constant &#x3c0;.
 
 **Returns:**
 
-* π rounded to the given precision. Signals FlagInvalid and returns
- not-a-number (NaN) if the parameter <code>ctx</code> is null or the
- precision is unlimited (the context's Precision property is 0).
+* The constant π rounded to the given precision. Signals FlagInvalid
+ and returns not-a-number (NaN) if the parameter <code>ctx</code> is null
+ or the precision is unlimited (the context's Precision property is
+ 0).
 
 ### Abs
     public EDecimal Abs()
@@ -1771,7 +1777,7 @@ Divides this object by another object, and returns the integer part of the
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - An arithmetic context object to control the precision, rounding,
  and exponent range of the integer part of the result. Flags will be
@@ -1798,7 +1804,7 @@ Divides this object by another object, and returns the integer part of the
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - An arithmetic context object to control the precision. The
  rounding and exponent range settings of this context are ignored. If
@@ -1822,7 +1828,7 @@ Divides this object by another decimal number and returns a result with the
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>rounding</code> - The rounding mode to use if the result must be scaled down
  to have the same exponent as this value.
@@ -1847,8 +1853,8 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 
 **Returns:**
 
-* True if this object's mantissa and exponent are equal to those of
- another object; otherwise, false.
+* true if this object's mantissa and exponent are equal to those of
+ another object, otherwise, false.
 
 ### equals
     public boolean equals(Object obj)
@@ -1866,7 +1872,7 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 
 **Returns:**
 
-* True if the objects are equal; otherwise, false.
+* true if the objects are equal, otherwise, false.
 
 ### Exp
     public EDecimal Exp(EContext ctx)
@@ -1881,7 +1887,7 @@ Finds e (the base of natural logarithms) raised to the power of this
  flags are in addition to the pre-existing flags). <i>This parameter
  cannot be null, as the exponential function's results are generally
  not exact.</i> (Unlike in the General Decimal Arithmetic
- Specification, any rounding mode is allowed.)
+ Specification, any rounding mode is allowed.).
 
 **Returns:**
 
@@ -1910,7 +1916,7 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* True if this object is positive or negative infinity; otherwise,
+* true if this object is positive or negative infinity, otherwise,
  false.
 
 ### IsNaN
@@ -1919,7 +1925,7 @@ Gets a value indicating whether this object is not a number (NaN).
 
 **Returns:**
 
-* True if this object is not a number (NaN); otherwise, false.
+* true if this object is not a number (NaN), otherwise, false.
 
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
@@ -1927,7 +1933,7 @@ Returns whether this object is negative infinity.
 
 **Returns:**
 
-* True if this object is negative infinity; otherwise, false.
+* true if this object is negative infinity, otherwise, false.
 
 ### IsPositiveInfinity
     public boolean IsPositiveInfinity()
@@ -1935,7 +1941,7 @@ Returns whether this object is positive infinity.
 
 **Returns:**
 
-* True if this object is positive infinity; otherwise, false.
+* true if this object is positive infinity, otherwise, false.
 
 ### IsQuietNaN
     public boolean IsQuietNaN()
@@ -1943,7 +1949,7 @@ Gets a value indicating whether this object is a quiet not-a-number value.
 
 **Returns:**
 
-* True if this object is a quiet not-a-number value; otherwise, false.
+* true if this object is a quiet not-a-number value, otherwise, false.
 
 ### IsSignalingNaN
     public boolean IsSignalingNaN()
@@ -1952,7 +1958,7 @@ Gets a value indicating whether this object is a signaling not-a-number
 
 **Returns:**
 
-* True if this object is a signaling not-a-number value; otherwise,
+* true if this object is a signaling not-a-number value, otherwise,
  false.
 
 ### Log
@@ -1969,7 +1975,7 @@ Finds the natural logarithm of this object, that is, the power (exponent)
  flags are in addition to the pre-existing flags). <i>This parameter
  cannot be null, as the ln function's results are generally not
  exact.</i> (Unlike in the General Decimal Arithmetic Specification,
- any rounding mode is allowed.)
+ any rounding mode is allowed.).
 
 **Returns:**
 
@@ -1996,7 +2002,7 @@ Finds the base-10 logarithm of this object, that is, the power (exponent)
  flags are in addition to the pre-existing flags). <i>This parameter
  cannot be null, as the ln function's results are generally not
  exact.</i> (Unlike in the General Decimal Arithmetic Specification,
- any rounding mode is allowed.)
+ any rounding mode is allowed.).
 
 **Returns:**
 
@@ -2713,42 +2719,62 @@ Returns a decimal number with the same value as this object but rounded to a
 
 ### RoundToExponent
     public EDecimal RoundToExponent(EInteger exponent)
-Not documented yet.
+Returns a decimal number with the same value as this object but rounded to a
+ new exponent if necessary, using the HalfEven rounding mode.
 
 **Parameters:**
 
-* <code>exponent</code> - The parameter <code>exponent</code> is not documented yet.
+* <code>exponent</code> - The minimum exponent the result can have. This is the
+ maximum number of fractional digits in the result, expressed as a
+ negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
 
 **Returns:**
 
-* An EDecimal object.
+* A decimal number rounded to the closest value representable for the
+ given exponent.
 
 ### RoundToExponent
     public EDecimal RoundToExponent(EInteger exponent, ERounding rounding)
-Not documented yet.
+Returns a decimal number with the same value as this object but rounded to a
+ new exponent if necessary, using the given rounding mode.
 
 **Parameters:**
 
-* <code>exponent</code> - The parameter <code>exponent</code> is not documented yet.
+* <code>exponent</code> - The minimum exponent the result can have. This is the
+ maximum number of fractional digits in the result, expressed as a
+ negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
 
-* <code>rounding</code> - An ERounding object.
+* <code>rounding</code> - Desired mode for rounding this number's value.
 
 **Returns:**
 
-* An EDecimal object.
+* A decimal number rounded to the closest value representable for the
+ given exponent.
 
 ### RoundToExponent
     public EDecimal RoundToExponent(int exponentSmall)
-Not documented yet.
+Returns a decimal number with the same value as this object but rounded to a
+ new exponent if necessary, using the HalfEven rounding mode.
 
 **Parameters:**
 
-* <code>exponentSmall</code> - The parameter <code>exponentSmall</code> is not documented
- yet.
+* <code>exponentSmall</code> - The minimum exponent the result can have. This is the
+ maximum number of fractional digits in the result, expressed as a
+ negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
 
 **Returns:**
 
-* An EDecimal object.
+* A decimal number rounded to the closest value representable for the
+ given exponent.
 
 ### RoundToExponent
     public EDecimal RoundToExponent(int exponentSmall, EContext ctx)
@@ -2805,8 +2831,8 @@ Returns a decimal number with the same value as this object but rounded to a
 ### RoundToExponentExact
     public EDecimal RoundToExponentExact(EInteger exponent, EContext ctx)
 Returns a decimal number with the same value as this object but rounded to
- the given exponent, and signals an invalid operation if the result
- would be inexact.
+ the given exponent, and signals an inexact flag if the result would
+ be inexact.
 
 **Parameters:**
 
@@ -2836,7 +2862,7 @@ Returns a decimal number with the same value as this object but rounded to
 ### RoundToExponentExact
     public EDecimal RoundToExponentExact(int exponentSmall, EContext ctx)
 Returns a decimal number with the same value as this object but rounded to
- an integer, and signals an invalid operation if the result would be
+ an integer, and signals an inexact flag if the result would be
  inexact.
 
 **Parameters:**
@@ -2866,23 +2892,30 @@ Returns a decimal number with the same value as this object but rounded to
 
 ### RoundToExponentExact
     public EDecimal RoundToExponentExact(int exponentSmall, ERounding rounding)
-Not documented yet.
+Returns a decimal number with the same value as this object but rounded to
+ an integer, and signals an inexact flag if the result would be
+ inexact.
 
 **Parameters:**
 
-* <code>exponentSmall</code> - The parameter <code>exponentSmall</code> is not documented
- yet.
+* <code>exponentSmall</code> - The minimum exponent the result can have. This is the
+ maximum number of fractional digits in the result, expressed as a
+ negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
 
-* <code>rounding</code> - The parameter <code>rounding</code> is not documented yet.
+* <code>rounding</code> - Desired mode for rounding this object's value.
 
 **Returns:**
 
-* An EDecimal object.
+* A decimal number rounded to the closest value representable using
+ the given exponent.
 
 ### RoundToIntegerExact
     public EDecimal RoundToIntegerExact(EContext ctx)
 Returns a decimal number with the same value as this object but rounded to
- an integer, and signals an invalid operation if the result would be
+ an integer, and signals an inexact flag if the result would be
  inexact.
 
 **Parameters:**
@@ -3063,7 +3096,7 @@ Finds the square root of this object&#x27;s value.
  flags are in addition to the pre-existing flags). <i>This parameter
  cannot be null, as the square root function's results are generally
  not exact for many inputs.</i> (Unlike in the General Decimal
- Arithmetic Specification, any rounding mode is allowed.)
+ Arithmetic Specification, any rounding mode is allowed.).
 
 **Returns:**
 
@@ -3085,7 +3118,7 @@ Finds the square root of this object&#x27;s value.
  flags are in addition to the pre-existing flags). <i>This parameter
  cannot be null, as the square root function's results are generally
  not exact for many inputs.</i> (Unlike in the General Decimal
- Arithmetic Specification, any rounding mode is allowed.)
+ Arithmetic Specification, any rounding mode is allowed.).
 
 **Returns:**
 

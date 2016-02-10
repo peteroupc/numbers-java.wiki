@@ -2,11 +2,13 @@
 
     public final class EInteger extends Object implements Comparable<EInteger>
 
-An arbitrary-precision integer. <p>Instances of this class are immutable, so
- they are inherently safe for use by multiple threads. Multiple
- instances of this object with the same value are interchangeable, but
- they should be compared using the "Equals" method rather than the
- "==" operator.</p>
+An arbitrary-precision integer. (The "E" stands for "extended", and has this
+ prefix to group it with the other classes common to this library,
+ particularly EDecimal, EFloat, and ERational.) <p>Instances of this
+ class are immutable, so they are inherently safe for use by multiple
+ threads. Multiple instances of this object with the same value are
+ interchangeable, but they should be compared using the "Equals"
+ method rather than the "==" operator.</p>
 
 ## Methods
 
@@ -33,7 +35,7 @@ Renamed to ToInt64Unchecked.
 * `boolean CanFitInInt32()`<br>
  Returns whether this object's value can fit in a 32-bit signed integer.
 * `boolean CanFitInInt64()`<br>
- Not documented yet.
+ Returns whether this object's value can fit in a 64-bit signed integer.
 * `int compareTo(EInteger other)`<br>
  Compares an arbitrary-precision integer with this instance.
 * `EInteger Divide(EInteger bigintDivisor)`<br>
@@ -185,7 +187,7 @@ Gets a value indicating whether this value is even.
 
 **Returns:**
 
-* True if this value is even; otherwise, false.
+* true if this value is even, otherwise, false.
 
 ### isPowerOfTwo
     public final boolean isPowerOfTwo()
@@ -193,7 +195,7 @@ Gets a value indicating whether this object&#x27;s value is a power of two.
 
 **Returns:**
 
-* True if this object's value is a power of two; otherwise, false.
+* true if this object's value is a power of two, otherwise, false.
 
 ### isZero
     public final boolean isZero()
@@ -201,7 +203,7 @@ Gets a value indicating whether this value is 0.
 
 **Returns:**
 
-* True if this value is 0; otherwise, false.
+* true if this value is 0, otherwise, false.
 
 ### signum
     public final int signum()
@@ -474,16 +476,17 @@ Returns whether this object's value can fit in a 32-bit signed integer.
 
 **Returns:**
 
-* True if this object's value is MinValue or greater, and MaxValue or
- less; otherwise, false.
+* true if this object's value is Integer.MIN_VALUE or greater, and
+ Integer.MAX_VALUE or less, otherwise, false.
 
 ### CanFitInInt64
     public boolean CanFitInInt64()
-Not documented yet.
+Returns whether this object's value can fit in a 64-bit signed integer.
 
 **Returns:**
 
-* A Boolean object.
+* true if this object's value is Long.MIN_VALUE or greater, and
+ Long.MAX_VALUE or less, otherwise, false.
 
 ### compareTo
     public int compareTo(EInteger other)
@@ -534,7 +537,7 @@ Divides this object by another arbitrary-precision integer and returns the
 
 **Parameters:**
 
-* <code>divisor</code> - The parameter <code>divisor</code> is not documented yet.
+* <code>divisor</code> - The number to divide by.
 
 **Returns:**
 
@@ -563,7 +566,7 @@ Determines whether this object and another object are equal.
 
 **Returns:**
 
-* True if this object and another object are equal; otherwise, false.
+* true if this object and another object are equal, otherwise, false.
 
 ### Gcd
     public EInteger Gcd(EInteger bigintSecond)
@@ -606,7 +609,7 @@ Returns the hash code for this instance.
 ### GetLowBit
     public int GetLowBit()
 Gets the lowest set bit in this number's absolute value. (This will also be
- the lowest set bit in the number's two's-complement representation.)
+ the lowest set bit in the number's two's-complement representation.).
 
 **Returns:**
 
@@ -616,7 +619,7 @@ Gets the lowest set bit in this number's absolute value. (This will also be
 ### GetLowBitAsEInteger
     public EInteger GetLowBitAsEInteger()
 Gets the lowest set bit in this number's absolute value. (This will also be
- the lowest set bit in the number's two's-complement representation.)
+ the lowest set bit in the number's two's-complement representation.).
 
 **Returns:**
 
@@ -635,8 +638,8 @@ Returns whether a bit is set in the two's-complement representation of this
 
 **Returns:**
 
-* True if a bit is set in the two's-complement representation of this
- object's value; otherwise, false.
+* true if a bit is set in the two's-complement representation of this
+ object's value, otherwise, false.
 
 ### GetSignedBitLength
     public int GetSignedBitLength()
