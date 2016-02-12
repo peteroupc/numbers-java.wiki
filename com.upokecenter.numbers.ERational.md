@@ -2,12 +2,12 @@
 
     public final class ERational extends Object implements Comparable<ERational>
 
-Arbitrary-precision rational number. This class cannot be inherited. (The
- "E" stands for "extended", meaning that instances of this class can
- be values other than numbers proper, such as infinity and
- not-a-number.) <p><b>Thread safety:</b> Instances of this class are
- immutable, so they are inherently safe for use by multiple threads.
- Multiple instances of this object with the same properties are
+Arbitrary-precision rational number. This class can't be inherited. (The "E"
+ stands for "extended", meaning that instances of this class can be
+ values other than numbers proper, such as infinity and not-a-number.)
+ <p><b>Thread safety:</b> Instances of this class are immutable, so
+ they are inherently safe for use by multiple threads. Multiple
+ instances of this object with the same properties are
  interchangeable, so they should not be compared using the "=="
  operator (which only checks if each side of the operator is the same
  instance).</p>
@@ -160,12 +160,12 @@ Renamed to FromEFloat.
  have a nonterminating decimal expansion, rounds that result to the
  given precision.
 * `EFloat ToEFloat()`<br>
- Converts this rational number to a binary number.
+ Converts this rational number to a binary float.
 * `EFloat ToEFloat(EContext ctx)`<br>
- Converts this rational number to a binary number and rounds the result to
+ Converts this rational number to a binary float and rounds that result to
  the given precision.
 * `EFloat ToEFloatExactIfPossible(EContext ctx)`<br>
- Converts this rational number to a binary number, but if the result would
+ Converts this rational number to a binary float, but if the result would
  have a nonterminating binary expansion, rounds that result to the
  given precision.
 * `EInteger ToEInteger()`<br>
@@ -244,9 +244,8 @@ Gets a value indicating whether this object is finite (not infinity or NaN).
 
 **Returns:**
 
-* <code>true</code> if this object is finite (not infinity or NaN);
- otherwise, <code>false</code>. true if this object is finite (not infinity
- or not-a-number (NaN)); otherwise, false.
+* true if this object is finite (not infinity or not-a-number (NaN));
+ otherwise, false.
 
 ### isNegative
     public final boolean isNegative()
@@ -255,9 +254,7 @@ Gets a value indicating whether this object's value is negative (including
 
 **Returns:**
 
-* <code>true</code> if this object's value is negative (including negative
- zero); otherwise, <code>false</code>. true if this object's value is
- negative; otherwise, false.
+* true if this object's value is negative; otherwise, false.
 
 ### isZero
     public final boolean isZero()
@@ -265,8 +262,7 @@ Gets a value indicating whether this object's value equals 0.
 
 **Returns:**
 
-* <code>true</code> if this object's value equals 0; otherwise,
- <code>false</code>. true if this object's value equals 0; otherwise, false.
+* true if this object's value equals 0; otherwise, false.
 
 ### getNumerator
     public final EInteger getNumerator()
@@ -302,13 +298,17 @@ Creates a rational number with the given numerator and denominator.
 
 **Parameters:**
 
-* <code>numeratorSmall</code> - A 32-bit signed integer.
+* <code>numeratorSmall</code> - The numerator.
 
-* <code>denominatorSmall</code> - A 32-bit signed integer. (2).
+* <code>denominatorSmall</code> - The denominator.
 
 **Returns:**
 
 * An arbitrary-precision rational number.
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The denominator is zero.
 
 ### Create
     public static ERational Create(EInteger numerator, EInteger denominator)
@@ -316,13 +316,17 @@ Creates a rational number with the given numerator and denominator.
 
 **Parameters:**
 
-* <code>numerator</code> - An arbitrary-precision integer.
+* <code>numerator</code> - The numerator.
 
-* <code>denominator</code> - Another arbitrary-precision integer.
+* <code>denominator</code> - The denominator.
 
 **Returns:**
 
 * An arbitrary-precision rational number.
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The denominator is zero.
 
 ### CreateNaN
     public static ERational CreateNaN(EInteger diag)
@@ -919,11 +923,17 @@ Converts this rational number to a decimal number and rounds the result to
 
 **Parameters:**
 
-* <code>ctx</code> - An EContext object.
+* <code>ctx</code> - An arithmetic context object to control the precision, rounding,
+ and exponent range of the result. If HasFlags of the context is true,
+ will also store the flags resulting from the operation (the flags are
+ in addition to the pre-existing flags). Can be null, in which case
+ the precision is unlimited and no rounding is needed.
 
 **Returns:**
 
-* An arbitrary-precision decimal.
+* The value of the rational number, rounded to the given precision.
+ Returns not-a-number (NaN) if the context is null and the result
+ can't be exact because it has a nonterminating decimal expansion.
 
 ### ToEDecimalExactIfPossible
     public EDecimal ToEDecimalExactIfPossible(EContext ctx)
@@ -936,14 +946,17 @@ Converts this rational number to a decimal number, but if the result would
 * <code>ctx</code> - An arithmetic context object to control the precision, rounding,
  and exponent range of the result. This context will be used only if
  the exact result would have a nonterminating decimal expansion. If
- <code>HasFlags</code> of the context is true, will also store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null, in which case this method is the
- same as ToExtendedDecimal.
+ HasFlags of the context is true, will also store the flags resulting
+ from the operation (the flags are in addition to the pre-existing
+ flags). Can be null, in which case the precision is unlimited and no
+ rounding is needed.
 
 **Returns:**
 
-* An arbitrary-precision decimal.
+* The exact value of the rational number if possible; otherwise, the
+ rounded version of the result if a context is given. Returns
+ not-a-number (NaN) if the context is null and the result can't be
+ exact because it has a nonterminating decimal expansion.
 
 ### ToExtendedDecimal
     @Deprecated public EDecimal ToExtendedDecimal()
@@ -961,11 +974,17 @@ Converts this rational number to a decimal number, but if the result would
 
 **Parameters:**
 
-* <code>ctx</code> - An EContext object.
+* <code>ctx</code> - An arithmetic context object to control the precision, rounding,
+ and exponent range of the result. If HasFlags of the context is true,
+ will also store the flags resulting from the operation (the flags are
+ in addition to the pre-existing flags). Can be null, in which case
+ the precision is unlimited and no rounding is needed.
 
 **Returns:**
 
-* An arbitrary-precision decimal.
+* The value of the rational number, rounded to the given precision.
+ Returns not-a-number (NaN) if the context is null and the result
+ can't be exact because it has a nonterminating decimal expansion.
 
 ### ToExtendedDecimalExactIfPossible
     @Deprecated public EDecimal ToExtendedDecimalExactIfPossible(EContext ctx)
@@ -973,21 +992,24 @@ Converts this rational number to a decimal number, but if the result would
 
 **Parameters:**
 
-* <code>ctx</code> - An arithmetic context object to control the precision. The
- rounding and exponent range settings of this context are ignored.
- This context will be used only if the exact result would have a
- nonterminating decimal expansion. If <code>HasFlags</code> of the context
- is true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null, in
- which case this method is the same as ToExtendedDecimal.
+* <code>ctx</code> - An arithmetic context object to control the precision, rounding,
+ and exponent range of the result. This context will be used only if
+ the exact result would have a nonterminating decimal expansion. If
+ HasFlags of the context is true, will also store the flags resulting
+ from the operation (the flags are in addition to the pre-existing
+ flags). Can be null, in which case the precision is unlimited and no
+ rounding is needed.
 
 **Returns:**
 
-* An arbitrary-precision decimal.
+* The exact value of the rational number if possible; otherwise, the
+ rounded version of the result if a context is given. Returns
+ not-a-number (NaN) if the context is null and the result can't be
+ exact because it has a nonterminating decimal expansion.
 
 ### ToEFloat
     public EFloat ToEFloat()
-Converts this rational number to a binary number.
+Converts this rational number to a binary float.
 
 **Returns:**
 
@@ -997,26 +1019,26 @@ Converts this rational number to a binary number.
 
 ### ToEFloat
     public EFloat ToEFloat(EContext ctx)
-Converts this rational number to a binary number and rounds the result to
+Converts this rational number to a binary float and rounds that result to
  the given precision.
 
 **Parameters:**
 
 * <code>ctx</code> - An arithmetic context object to control the precision, rounding,
- and exponent range of the result. This context will be used only if
- the exact result would have a nonterminating binary expansion. If
- <code>HasFlags</code> of the context is true, will also store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null, in which case this method is the
- same as ToExtendedFloat.
+ and exponent range of the result. If HasFlags of the context is true,
+ will also store the flags resulting from the operation (the flags are
+ in addition to the pre-existing flags). Can be null, in which case
+ the precision is unlimited and no rounding is needed.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* The value of the rational number, rounded to the given precision.
+ Returns not-a-number (NaN) if the context is null and the result
+ can't be exact because it has a nonterminating binary expansion.
 
 ### ToEFloatExactIfPossible
     public EFloat ToEFloatExactIfPossible(EContext ctx)
-Converts this rational number to a binary number, but if the result would
+Converts this rational number to a binary float, but if the result would
  have a nonterminating binary expansion, rounds that result to the
  given precision.
 
@@ -1025,14 +1047,17 @@ Converts this rational number to a binary number, but if the result would
 * <code>ctx</code> - An arithmetic context object to control the precision, rounding,
  and exponent range of the result. This context will be used only if
  the exact result would have a nonterminating binary expansion. If
- <code>HasFlags</code> of the context is true, will also store the flags
- resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null, in which case this method is the
- same as ToExtendedFloat.
+ HasFlags of the context is true, will also store the flags resulting
+ from the operation (the flags are in addition to the pre-existing
+ flags). Can be null, in which case the precision is unlimited and no
+ rounding is needed.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* The exact value of the rational number if possible; otherwise, the
+ rounded version of the result if a context is given. Returns
+ not-a-number (NaN) if the context is null and the result can't be
+ exact because it has a nonterminating binary expansion.
 
 ### ToExtendedFloat
     @Deprecated public EFloat ToExtendedFloat()
@@ -1050,11 +1075,17 @@ Converts this rational number to a binary number, but if the result would
 
 **Parameters:**
 
-* <code>ctx</code> - An EContext object.
+* <code>ctx</code> - An arithmetic context object to control the precision, rounding,
+ and exponent range of the result. If HasFlags of the context is true,
+ will also store the flags resulting from the operation (the flags are
+ in addition to the pre-existing flags). Can be null, in which case
+ the precision is unlimited and no rounding is needed.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* The value of the rational number, rounded to the given precision.
+ Returns not-a-number (NaN) if the context is null and the result
+ can't be exact because it has a nonterminating binary expansion.
 
 ### ToExtendedFloatExactIfPossible
     @Deprecated public EFloat ToExtendedFloatExactIfPossible(EContext ctx)
@@ -1062,17 +1093,20 @@ Converts this rational number to a binary number, but if the result would
 
 **Parameters:**
 
-* <code>ctx</code> - An arithmetic context object to control the precision. The
- rounding and exponent range settings of this context are ignored.
- This context will be used only if the exact result would have a
- nonterminating binary expansion. If <code>HasFlags</code> of the context
- is true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null, in
- which case this method is the same as ToExtendedFloat.
+* <code>ctx</code> - An arithmetic context object to control the precision, rounding,
+ and exponent range of the result. This context will be used only if
+ the exact result would have a nonterminating binary expansion. If
+ HasFlags of the context is true, will also store the flags resulting
+ from the operation (the flags are in addition to the pre-existing
+ flags). Can be null, in which case the precision is unlimited and no
+ rounding is needed.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* The exact value of the rational number if possible; otherwise, the
+ rounded version of the result if a context is given. Returns
+ not-a-number (NaN) if the context is null and the result can't be
+ exact because it has a nonterminating binary expansion.
 
 ### ToSingle
     public float ToSingle()
@@ -1098,4 +1132,4 @@ Converts this object to a text string.
 * A string representation of this object. If this object's value is
  infinity or not-a-number, the result is the analogous return value of
  the EDecimal.toString method. Otherwise, the return value has the
- following form: [-]numerator/denominator .
+ following form: [-]numerator/denominator.
