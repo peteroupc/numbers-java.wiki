@@ -3,7 +3,9 @@
     public final class EContext extends Object
 
 Contains parameters for controlling the precision, rounding, and exponent
- range of arbitrary-precision numbers.
+ range of arbitrary-precision numbers. (The "E" stands for "extended",
+ and has this prefix to group it with the other classes common to this
+ library, particularly EDecimal, EFloat, and ERational.).
 
 ## Fields
 
@@ -142,8 +144,8 @@ Contains parameters for controlling the precision, rounding, and exponent
  Copies this EContext with HasFlags set to true and a Flags value of
  0.
 * `EContext WithExponentClamp(boolean clamp)`<br>
- Copies this arithmetic context and sets the copy's
- "ClampNormalExponents" flag to the given value.
+ Copies this arithmetic context and sets the copy's "ClampNormalExponents"
+ flag to the given value.
 * `EContext WithExponentRange(int exponentMinSmall,
                  int exponentMaxSmall)`<br>
  Copies this arithmetic context and sets the copy's exponent range.
@@ -257,14 +259,21 @@ Gets a value indicating whether the EMax and EMin properties refer to the
  just the number's Exponent property. The default value is true,
  meaning that EMax and EMin refer to the adjusted exponent. Setting
  this value to false (using WithAdjustExponent) is useful for modeling
- floating point representations with an integer mantissa and an
- integer exponent, such as Java's BigDecimal.
+ floating point representations with an integer mantissa (significand)
+ and an integer exponent, such as Java's BigDecimal.
 
 **Returns:**
 
-* True if the EMax and EMin properties refer to the number's Exponent
- property adjusted to the number's precision, or false if they refer
- to just the number's Exponent property.
+* <code>true</code> if the EMax and EMin properties refer to the number's
+ Exponent property adjusted to the number's precision, or just the
+ number's Exponent property; otherwise, <code>false</code>.. The default
+ value is true, meaning that EMax and EMin refer to the adjusted
+ exponent. Setting this value to false (using WithAdjustExponent) is
+ useful for modeling floating point representations with an integer
+ mantissa (significand) and an integer exponent, such as Java's
+ BigDecimal. true if the EMax and EMin properties refer to the
+ number's Exponent property adjusted to the number's precision, or
+ false if they refer to just the number's Exponent property.
 
 ### getClampNormalExponents
     public final boolean getClampNormalExponents()
@@ -272,8 +281,8 @@ Gets a value indicating whether a converted number&#x27;s Exponent property
  will not be higher than EMax + 1 - Precision. If a number&#x27;s
  exponent is higher than that value, but not high enough to cause
  overflow, the exponent is clamped to that value and enough zeros are
- added to the number&#x27;s mantissa to account for the adjustment. If
- HasExponentRange is false, this value is always false.
+ added to the number&#x27;s mantissa (significand) to account for the
+ adjustment. If HasExponentRange is false, this value is always false.
 
 **Returns:**
 
@@ -319,12 +328,12 @@ Gets the flags that are set from converting numbers according to this
  0. This value is a combination of bit fields. To retrieve a
  particular flag, use the AND operation on the return value of this
  method. For example: <code>(this.getFlags() &amp; EContext.FlagInexact) !=
- 0</code> returns TRUE if the Inexact flag is set.
+ 0</code> returns <code>true</code> if the Inexact flag is set.
 
 **Returns:**
 
 * The flags that are set from converting numbers according to this
- arithmetic context. If HasFlags is false, this value will be 0.
+ arithmetic context. If. HasFlags is false, this value will be 0.
 
 ### setFlags
     public final void setFlags(int value)
@@ -336,8 +345,11 @@ Gets a value indicating whether this context defines a minimum and maximum
 
 **Returns:**
 
-* True if this context defines a minimum and maximum exponent;
- otherwise, false.
+* <code>true</code> if this context defines a minimum and maximum exponent;
+ otherwise, <code>false</code>.. If false, converted exponents can have any
+ exponent and operations can't cause overflow or underflow. true if
+ this context defines a minimum and maximum exponent; otherwise, false
+ .
 
 ### getHasFlags
     public final boolean getHasFlags()
@@ -345,7 +357,9 @@ Gets a value indicating whether this context has a mutable Flags field.
 
 **Returns:**
 
-* True if this context has a mutable Flags field; otherwise, false.
+* <code>true</code> if this context has a mutable Flags field; otherwise,
+ <code>false</code>. true if this context has a mutable Flags field;
+ otherwise, false .
 
 ### getHasMaxPrecision
     public final boolean getHasMaxPrecision()
@@ -353,7 +367,9 @@ Gets a value indicating whether this context defines a maximum precision.
 
 **Returns:**
 
-* True if this context defines a maximum precision; otherwise, false.
+* <code>true</code> if this context defines a maximum precision; otherwise,
+ <code>false</code>. true if this context defines a maximum precision;
+ otherwise, false .
 
 ### isPrecisionInBits
     public final boolean isPrecisionInBits()
@@ -362,27 +378,34 @@ Gets a value indicating whether this context's Precision property is in
 
 **Returns:**
 
-* True if this context's Precision property is in bits, rather than
- digits; otherwise, false. The default is false.
+* <code>true</code> if this context's Precision property is in bits, rather
+ than digits; otherwise, <code>false</code>.. The default is false. true if
+ this context's Precision property is in bits, rather than digits;
+ otherwise, false. The default is false.
 
 ### isSimplified
     public final boolean isSimplified()
 Gets a value indicating whether to use a "simplified" arithmetic. In the
  simplified arithmetic, infinity, not-a-number, and subnormal numbers
  are not allowed, and negative zero is treated the same as positive
- zero. For further details, see
- <code>http://speleotrove.com/decimal/dax3274.html</code>
+ zero. For further details, see http://speleotrove.com/decimal/dax3274.html
 
 **Returns:**
 
-* True if a "simplified" arithmetic will be used; otherwise, false.
+* <code>true</code> if to use a "simplified" arithmetic; otherwise,
+ <code>false</code>.. In the simplified arithmetic, infinity, not-a-number,
+ and subnormal numbers are not allowed, and negative zero is treated
+ the same as positive zero. For further details, see
+ http://speleotrove.com/decimal/dax3274.html . true if a
+ "simplified" arithmetic will be used; otherwise, false.
 
 ### getPrecision
     public final EInteger getPrecision()
 Gets the maximum length of a converted number in digits, ignoring the
  decimal point and exponent. For example, if precision is 3, a
- converted number&#x27;s mantissa can range from 0 to 999 (up to three
- digits long). If 0, converted numbers can have any precision.
+ converted number&#x27;s mantissa (significand) can range from 0 to
+ 999 (up to three digits long). If 0, converted numbers can have any
+ precision.
 
 **Returns:**
 
@@ -404,10 +427,10 @@ Gets the desired rounding mode when converting numbers that can&#x27;t be
 Gets the traps that are set for each flag in the context. Whenever a flag is
  signaled, even if <code>HasFlags</code> is false, and the flag's trap is
  enabled, the operation will throw a TrapException. <p>For example, if
- Traps equals FlagInexact and FlagSubnormal, a TrapException will be
- thrown if an operation's return value is not the same as the exact
- result (FlagInexact) or if the return value's exponent is lower than
- the lowest allowed (FlagSubnormal).</p>
+ Traps equals <code>FlagInexact</code> and FlagSubnormal, a TrapException
+ will be thrown if an operation's return value is not the same as the
+ exact result (FlagInexact) or if the return value's exponent is lower
+ than the lowest allowed (FlagSubnormal).</p>
 
 **Returns:**
 
@@ -474,8 +497,8 @@ Determines whether a number can have the given Exponent property under this
 
 **Returns:**
 
-* True if a number can have the given Exponent property under this
- arithmetic context; otherwise, false. If this context allows
+* true if a number can have the given Exponent property under this
+ arithmetic context; otherwise, false . If this context allows
  unlimited precision, returns true for the exponent EMax and any
  exponent less than EMax.
 
@@ -503,8 +526,8 @@ Copies this EContext and sets the copy's "AdjustExponent" property to the
 
 **Parameters:**
 
-* <code>adjustExponent</code> - The parameter <code>adjustExponent</code> is not documented
- yet.
+* <code>adjustExponent</code> - The new value of the "AdjustExponent" property for the
+ copy.
 
 **Returns:**
 
@@ -561,8 +584,8 @@ Copies this EContext with <code>HasFlags</code> set to true and a Flags value of
 
 ### WithExponentClamp
     public EContext WithExponentClamp(boolean clamp)
-Copies this arithmetic context and sets the copy&#x27;s
- &#x22;ClampNormalExponents&#x22; flag to the given value.
+Copies this arithmetic context and sets the copy's "ClampNormalExponents"
+ flag to the given value.
 
 **Parameters:**
 
@@ -614,8 +637,8 @@ Copies this EContext and sets the copy's "IsPrecisionInBits" property to the
 
 **Parameters:**
 
-* <code>isPrecisionBits</code> - The parameter <code>isPrecisionBits</code> is not
- documented yet.
+* <code>isPrecisionBits</code> - The new value of the "IsPrecisionInBits" property for
+ the copy.
 
 **Returns:**
 
@@ -627,7 +650,7 @@ Copies this EContext with the specified rounding mode.
 
 **Parameters:**
 
-* <code>rounding</code> - The parameter <code>rounding</code> is not documented yet.
+* <code>rounding</code> - Desired value of the Rounding property.
 
 **Returns:**
 

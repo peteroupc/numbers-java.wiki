@@ -5,28 +5,28 @@
 Represents an arbitrary-precision binary floating-point number. (The "E"
  stands for "extended", meaning that instances of this class can be
  values other than numbers proper, such as infinity and not-a-number.)
- Each number consists of an integer mantissa and an integer exponent,
- both arbitrary-precision. The value of the number equals mantissa *
- 2^exponent. This class also supports values for negative zero,
- not-a-number (NaN) values, and infinity. <p>Passing a signaling NaN
- to any arithmetic operation shown here will signal the flag
- FlagInvalid and return a quiet NaN, even if another operand to that
- operation is a quiet NaN, unless noted otherwise.</p> <p>Passing a
- quiet NaN to any arithmetic operation shown here will return a quiet
- NaN, unless noted otherwise.</p> <p>Unless noted otherwise, passing a
- null arbitrary-precision binary float argument to any method here
- will throw an exception.</p> <p>When an arithmetic operation signals
- the flag FlagInvalid, FlagOverflow, or FlagDivideByZero, it will not
- throw an exception too, unless the operation's trap is enabled in the
- precision context (see EContext's Traps property).</p> <p>An
- arbitrary-precision binary float value can be serialized in one of
- the following ways:</p> <ul> <li>By calling the toString() method.
- However, not all strings can be converted back to an
- arbitrary-precision binary float without loss, especially if the
- string has a fractional part.</li> <li>By calling the
- UnsignedMantissa, Exponent, and IsNegative properties, and calling
- the IsInfinity, IsQuietNaN, and IsSignalingNaN methods. The return
- values combined will uniquely identify a particular
+ Each number consists of an integer mantissa (significand) and an
+ integer exponent, both arbitrary-precision. The value of the number
+ equals mantissa (significand) * 2^exponent. This class also supports
+ values for negative zero, not-a-number (NaN) values, and infinity.
+ <p>Passing a signaling NaN to any arithmetic operation shown here
+ will signal the flag FlagInvalid and return a quiet NaN, even if
+ another operand to that operation is a quiet NaN, unless noted
+ otherwise.</p> <p>Passing a quiet NaN to any arithmetic operation
+ shown here will return a quiet NaN, unless noted otherwise.</p>
+ <p>Unless noted otherwise, passing a null arbitrary-precision binary
+ float argument to any method here will throw an exception.</p>
+ <p>When an arithmetic operation signals the flag FlagInvalid,
+ FlagOverflow, or FlagDivideByZero, it will not throw an exception
+ too, unless the operation's trap is enabled in the precision context
+ (see EContext's Traps property).</p> <p>An arbitrary-precision binary
+ float value can be serialized in one of the following ways:</p> <ul>
+ <li>By calling the toString() method. However, not all strings can be
+ converted back to an arbitrary-precision binary float without loss,
+ especially if the string has a fractional part.</li> <li>By calling
+ the UnsignedMantissa, Exponent, and IsNegative properties, and
+ calling the IsInfinity, IsQuietNaN, and IsSignalingNaN methods. The
+ return values combined will uniquely identify a particular
  arbitrary-precision binary float value.</li></ul> <p>If an operation
  requires creating an intermediate value that might be too big to fit
  in memory (or might require more than 2 gigabytes of memory to store
@@ -73,7 +73,8 @@ Represents an arbitrary-precision binary floating-point number. (The "E"
 ## Methods
 
 * `EFloat Abs()`<br>
- Gets the absolute value of this object.
+ Finds the absolute value of this object (if it's negative, it becomes
+ positive).
 * `EFloat Abs(EContext context)`<br>
  Finds the absolute value of this object (if it's negative, it becomes
  positive).
@@ -107,10 +108,10 @@ Represents an arbitrary-precision binary floating-point number. (The "E"
  (positive or negative) of another number.
 * `static EFloat Create(EInteger mantissa,
       EInteger exponent)`<br>
- Creates a number with the value exponent*2^mantissa.
+ Creates a number with the value exponent*2^mantissa (significand).
 * `static EFloat Create(int mantissaSmall,
       int exponentSmall)`<br>
- Creates a number with the value exponent*2^mantissa.
+ Creates a number with the value exponent*2^mantissa (significand).
 * `static EFloat CreateNaN(EInteger diag)`<br>
  Creates a not-a-number arbitrary-precision binary float.
 * `static EFloat CreateNaN(EInteger diag,
@@ -123,7 +124,7 @@ Represents an arbitrary-precision binary floating-point number. (The "E"
 * `EFloat Divide(EFloat divisor,
       EContext ctx)`<br>
  Divides this arbitrary-precision binary float by another arbitrary-precision
- binary float object.
+ binary float.
 * `EFloat[] DivideAndRemainderNaturalScale(EFloat divisor)`<br>
  Deprecated.
 Renamed to DivRemNaturalScale.
@@ -160,8 +161,8 @@ Renamed to DivRemNaturalScale.
 * `EFloat DivideToIntegerNaturalScale(EFloat divisor,
                            EContext ctx)`<br>
  Divides this object by another object, and returns the integer part of the
- result, with the preferred exponent set to this value's exponent
- minus the divisor's exponent.
+ result (which is initially rounded down), with the preferred exponent
+ set to this value's exponent minus the divisor's exponent.
 * `EFloat DivideToIntegerZeroScale(EFloat divisor,
                         EContext ctx)`<br>
  Divides this object by another object, and returns the integer part of the
@@ -178,15 +179,15 @@ Renamed to DivRemNaturalScale.
  Calculates the quotient and remainder using the DivideToIntegerNaturalScale
  and the formula in RemainderNaturalScale.
 * `boolean equals(EFloat other)`<br>
- Determines whether this object's mantissa and exponent are equal to
- those of another object.
+ Determines whether this object's mantissa (significand) and exponent
+ are equal to those of another object.
 * `boolean equals(Object obj)`<br>
- Determines whether this object's mantissa and exponent are equal to
- those of another object and that other object is an
- arbitrary-precision decimal number.
+ Determines whether this object's mantissa (significand) and exponent
+ are equal to those of another object and that other object is an
+ arbitrary-precision binary float.
 * `boolean EqualsInternal(EFloat otherValue)`<br>
- Determines whether this object's mantissa and exponent are equal to
- those of another object.
+ Determines whether this object's mantissa (significand) and exponent
+ are equal to those of another object.
 * `EFloat Exp(EContext ctx)`<br>
  Finds e (the base of natural logarithms) raised to the power of this
  object's value.
@@ -201,19 +202,19 @@ Renamed to DivRemNaturalScale.
 * `static EFloat FromSingle(float flt)`<br>
  Creates a binary float from a 32-bit floating-point number.
 * `static EFloat FromString(String str)`<br>
- Creates a binary float from a string that represents a number.
+ Not documented yet.
 * `static EFloat FromString(String str,
           EContext ctx)`<br>
- Not documented yet.
+ Creates a binary float from a text string that represents a number.
 * `static EFloat FromString(String str,
           int offset,
           int length)`<br>
- Not documented yet.
+ Creates a binary float from a text string that represents a number.
 * `static EFloat FromString(String str,
           int offset,
           int length,
           EContext ctx)`<br>
- Creates a binary float from a string that represents a number.
+ Creates a binary float from a text string that represents a number.
 * `EInteger getExponent()`<br>
  Gets this object's exponent.
 * `EInteger getMantissa()`<br>
@@ -228,7 +229,7 @@ Renamed to DivRemNaturalScale.
  Gets a value indicating whether this object is positive or negative
  infinity.
 * `boolean IsNaN()`<br>
- Returns whether this object is a not-a-number value.
+ Gets a value indicating whether this object is not a number (NaN).
 * `boolean isNegative()`<br>
  Gets a value indicating whether this object is negative, including negative
  zero.
@@ -334,10 +335,11 @@ Renamed to DivRemNaturalScale.
  Finds the smallest value that's greater than the given value.
 * `EFloat NextToward(EFloat otherValue,
           EContext ctx)`<br>
- Finds the next value that is closer to the other object's value than this
- object's value.
+ Finds the next value that is closer to the other object's value than
+ this object's value.
 * `static EFloat PI(EContext ctx)`<br>
- Finds the constant π.
+ Finds the constant π, the circumference of a circle divided by its
+ diameter.
 * `EFloat Plus(EContext ctx)`<br>
  Rounds this object's value to a given precision, using the given
  rounding mode and range of exponent, and also converts negative zero
@@ -351,7 +353,7 @@ Renamed to DivRemNaturalScale.
    EContext ctx)`<br>
  Raises this object's value to the given exponent.
 * `EInteger Precision()`<br>
- Finds the number of digits in this number's mantissa.
+ Finds the number of digits in this number's mantissa (significand).
 * `EFloat Quantize(EFloat otherValue,
         EContext ctx)`<br>
  Returns a binary float with the same value as this object but with the same
@@ -363,17 +365,19 @@ Renamed to DivRemNaturalScale.
         EContext ctx)`<br>
  Returns a binary float with the same value but a new exponent.
 * `EFloat Reduce(EContext ctx)`<br>
- Removes trailing zeros from this object's mantissa.
+ Removes trailing zeros from this object's mantissa (significand).
 * `EFloat Remainder(EFloat divisor,
          EContext ctx)`<br>
  Finds the remainder that results when dividing two arbitrary-precision
  binary floats.
-* `EFloat RemainderNaturalScale(EFloat divisor)`<br>
- Not documented yet.
+* `EFloat RemainderNaturalScale(EFloat divisor) "this" - (("this" /
+ "divisor") * "divisor")`<br>
+ Calculates the remainder of a number by the formula "this" - (("this" /
+ "divisor") * "divisor")
 * `EFloat RemainderNaturalScale(EFloat divisor,
                      EContext ctx)`<br>
- Calculates the remainder of a number by the formula this - ((this / divisor)
- * divisor).
+ Calculates the remainder of a number by the formula "this" - (("this" /
+ "divisor") * "divisor").
 * `EFloat RemainderNear(EFloat divisor,
              EContext ctx)`<br>
  Finds the distance to the closest multiple of the given divisor, based on
@@ -381,31 +385,30 @@ Renamed to DivRemNaturalScale.
  object's value.
 * `EFloat RoundToExponent(EInteger exponent,
                EContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to a
+ Returns a binary float with the same value as this object but rounded to a
  new exponent if necessary.
 * `EFloat RoundToExponent(int exponentSmall,
                EContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to a
+ Returns a binary float with the same value as this object but rounded to a
  new exponent if necessary.
 * `EFloat RoundToExponentExact(EInteger exponent,
                     EContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to
- the given exponent, and signals an invalid operation if the result
- would be inexact.
+ Returns a binary float with the same value as this object but rounded to the
+ given exponent, and signals an inexact flag if the result would be
+ inexact.
 * `EFloat RoundToExponentExact(EInteger exponent,
                     ERounding rounding)`<br>
- Not documented yet.
+ Returns a binary number with the same value as this object but rounded to
+ the given exponent.
 * `EFloat RoundToExponentExact(int exponentSmall,
                     EContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to
- the given exponent, and signals an invalid operation if the result
- would be inexact.
+ Returns a binary float with the same value as this object but rounded to an
+ integer, and signals an inexact flag if the result would be inexact.
 * `EFloat RoundToIntegerExact(EContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to an
- integer, and signals an invalid operation if the result would be
- inexact.
-* `EFloat RoundToIntegerNoRoundedFlag(EContext ctx)`<br>
- Returns a binary number with the same value as this object but rounded to an
+ Returns a binary float with the same value as this object but rounded to an
+ integer, and signals an inexact flag if the result would be inexact.
+* `EFloat RoundToIntegerNoRoundedFlag(EContext ctx) FlagInexact`<br>
+ Returns a binary float with the same value as this object but rounded to an
  integer, without adding the FlagInexact or FlagRounded flags.
 * `EFloat RoundToIntegralExact(EContext ctx)`<br>
  Deprecated.
@@ -438,13 +441,12 @@ Renamed to Sqrt.
  Renamed to Sqrt.
 * `EFloat Subtract(EFloat otherValue)`<br>
  Subtracts an arbitrary-precision binary float from this instance and returns
- the result..
+ the result.
 * `EFloat Subtract(EFloat otherValue,
         EContext ctx)`<br>
  Subtracts an arbitrary-precision binary float from this instance.
 * `double ToDouble()`<br>
- Converts this value to its closest equivalent as a 64-bit floating-point
- number.
+ Not documented yet.
 * `EDecimal ToEDecimal()`<br>
  Converts this value to an arbitrary-precision decimal number.
 * `EInteger ToEInteger()`<br>
@@ -460,13 +462,17 @@ Renamed to Sqrt.
 Renamed to ToEDecimal.
  Renamed to ToEDecimal.
 * `int ToInt32Checked()`<br>
- Not documented yet.
+ Converts this value to a 32-bit signed integer, throwing an exception if the
+ value can't fit.
 * `int ToInt32Unchecked()`<br>
- Not documented yet.
+ Converts the lowest 32 bits of the truncated form of this number's value to
+ a 32-bit signed integer.
 * `long ToInt64Checked()`<br>
- Not documented yet.
+ Converts this value to a 64-bit signed integer, throwing an exception if the
+ value can't fit.
 * `long ToInt64Unchecked()`<br>
- Not documented yet.
+ Converts the lowest 64 bits of the truncated form of this number's value to
+ a 64-bit signed integer.
 * `String ToPlainString()`<br>
  Converts this value to a string, but without exponential notation.
 * `String ToShortestString(EContext ctx)`<br>
@@ -526,8 +532,9 @@ Gets a value indicating whether this object is finite (not infinity or NaN).
 
 **Returns:**
 
-* True if this object is finite (not infinity or NaN); otherwise,
- false.
+* <code>true</code> if this object is finite (not infinity or NaN);
+ otherwise, <code>false</code>. true if this object is finite (not infinity
+ or not-a-number (NaN)); otherwise, false.
 
 ### isNegative
     public final boolean isNegative()
@@ -536,8 +543,9 @@ Gets a value indicating whether this object is negative, including negative
 
 **Returns:**
 
-* True if this object is negative, including negative zero; otherwise,
- false.
+* <code>true</code> if this object is negative, including negative zero;
+ otherwise, <code>false</code>. true if this object is negative, including
+ negative zero; otherwise, false.
 
 ### isZero
     public final boolean isZero()
@@ -545,7 +553,8 @@ Gets a value indicating whether this object&#x27;s value equals 0.
 
 **Returns:**
 
-* True if this object's value equals 0; otherwise, false.
+* <code>true</code> if this object&#x27;s value equals 0; otherwise,
+ <code>false</code>. true if this object's value equals 0; otherwise, false.
 
 ### getMantissa
     public final EInteger getMantissa()
@@ -574,13 +583,7 @@ Gets the absolute value of this object&#x27;s un-scaled value.
 
 ### Create
     public static EFloat Create(int mantissaSmall, int exponentSmall)
-Creates a number with the value exponent*2^mantissa.
-
-**Parameters:**
-
-* <code>mantissaSmall</code> - The un-scaled value.
-
-* <code>exponentSmall</code> - The binary exponent.
+Creates a number with the value exponent*2^mantissa (significand).
 
 **Returns:**
 
@@ -588,13 +591,7 @@ Creates a number with the value exponent*2^mantissa.
 
 ### Create
     public static EFloat Create(EInteger mantissa, EInteger exponent)
-Creates a number with the value exponent*2^mantissa.
-
-**Parameters:**
-
-* <code>mantissa</code> - The un-scaled value.
-
-* <code>exponent</code> - The binary exponent.
+Creates a number with the value exponent*2^mantissa (significand).
 
 **Returns:**
 
@@ -602,8 +599,8 @@ Creates a number with the value exponent*2^mantissa.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>mantissa</code> or
- <code>exponent</code> is null.
+* <code>NullPointerException</code> - The parameter "mantissa (significand)"
+ or <code>exponent</code> is null.
 
 ### CreateNaN
     public static EFloat CreateNaN(EInteger diag)
@@ -723,10 +720,10 @@ Creates a binary float from a 32-bit floating-point number. This method
 
 ### FromString
     public static EFloat FromString(String str, int offset, int length, EContext ctx)
-Creates a binary float from a string that represents a number. Note that if
- the string contains a negative exponent, the resulting value might
- not be exact, in which case the resulting binary float will be an
- approximation of this decimal number's value. <p>The format of the
+Creates a binary float from a text string that represents a number. Note
+ that if the string contains a negative exponent, the resulting value
+ might not be exact, in which case the resulting binary float will be
+ an approximation of this decimal number's value. <p>The format of the
  string generally consists of:</p> <ul> <li>An optional plus sign ("+"
  , U+002B) or minus sign ("-", U+002D) (if '-' , the value is
  negative.)</li> <li>One or more digits, with a single optional
@@ -767,8 +764,7 @@ Creates a binary float from a string that represents a number. Note that if
 
 ### FromString
     public static EFloat FromString(String str)
-Creates a binary float from a string that represents a number. See the
- four-parameter FromString method.
+Not documented yet.
 
 **Parameters:**
 
@@ -776,11 +772,12 @@ Creates a binary float from a string that represents a number. See the
 
 **Returns:**
 
-* The parsed number, converted to arbitrary-precision binary float.
+* An EFloat object.
 
 ### FromString
     public static EFloat FromString(String str, EContext ctx)
-Not documented yet.
+Creates a binary float from a text string that represents a number. For more
+ information, see the FromString(String, int, int, EContext) method.
 
 **Parameters:**
 
@@ -799,7 +796,9 @@ Not documented yet.
 
 ### FromString
     public static EFloat FromString(String str, int offset, int length)
-Not documented yet.
+Creates a binary float from a text string that represents a number. For more
+ information, see the <code>FromString(String, int, int, EContext)</code>
+ method.
 
 **Parameters:**
 
@@ -827,18 +826,19 @@ Gets the greater value between two binary floats.
 
 **Parameters:**
 
-* <code>first</code> - An arbitrary-precision binary float.
+* <code>first</code> - The first value to compare.
 
-* <code>second</code> - Another arbitrary-precision binary float.
+* <code>second</code> - The second value to compare.
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
-* The larger value of the two objects.
+* The larger value of the two numbers.
 
 ### Max
     public static EFloat Max(EFloat first, EFloat second)
@@ -852,7 +852,7 @@ Gets the greater value between two binary floats.
 
 **Returns:**
 
-* The larger value of the two objects.
+* The larger value of the two numbers.
 
 ### MaxMagnitude
     public static EFloat MaxMagnitude(EFloat first, EFloat second, EContext ctx)
@@ -861,14 +861,15 @@ Gets the greater value between two values, ignoring their signs. If the
 
 **Parameters:**
 
-* <code>first</code> - Another arbitrary-precision binary float.
+* <code>first</code> - The first value to compare.
 
-* <code>second</code> - An arbitrary-precision binary float. (3).
+* <code>second</code> - The second value to compare.
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -881,9 +882,9 @@ Gets the greater value between two values, ignoring their signs. If the
 
 **Parameters:**
 
-* <code>first</code> - Another arbitrary-precision binary float.
+* <code>first</code> - The first value to compare.
 
-* <code>second</code> - An arbitrary-precision binary float. (3).
+* <code>second</code> - The second value to compare.
 
 **Returns:**
 
@@ -895,18 +896,19 @@ Gets the lesser value between two binary floats.
 
 **Parameters:**
 
-* <code>first</code> - An arbitrary-precision binary float.
+* <code>first</code> - The first value to compare.
 
-* <code>second</code> - Another arbitrary-precision binary float.
+* <code>second</code> - The second value to compare.
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
-* The smaller value of the two objects.
+* The smaller value of the two numbers.
 
 ### Min
     public static EFloat Min(EFloat first, EFloat second)
@@ -914,13 +916,13 @@ Gets the lesser value between two binary floats.
 
 **Parameters:**
 
-* <code>first</code> - An arbitrary-precision binary float.
+* <code>first</code> - The first value to compare.
 
-* <code>second</code> - Another arbitrary-precision binary float.
+* <code>second</code> - The second value to compare.
 
 **Returns:**
 
-* The smaller value of the two objects.
+* The smaller value of the two numbers.
 
 ### MinMagnitude
     public static EFloat MinMagnitude(EFloat first, EFloat second, EContext ctx)
@@ -929,14 +931,15 @@ Gets the lesser value between two values, ignoring their signs. If the
 
 **Parameters:**
 
-* <code>first</code> - Another arbitrary-precision binary float.
+* <code>first</code> - The first value to compare.
 
-* <code>second</code> - An arbitrary-precision binary float. (3).
+* <code>second</code> - The second value to compare.
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -949,9 +952,9 @@ Gets the lesser value between two values, ignoring their signs. If the
 
 **Parameters:**
 
-* <code>first</code> - Another arbitrary-precision binary float.
+* <code>first</code> - The first value to compare.
 
-* <code>second</code> - An arbitrary-precision binary float. (3).
+* <code>second</code> - The second value to compare.
 
 **Returns:**
 
@@ -959,7 +962,8 @@ Gets the lesser value between two values, ignoring their signs. If the
 
 ### PI
     public static EFloat PI(EContext ctx)
-Finds the constant &#x3c0;.
+Finds the constant &#x3c0;, the circumference of a circle divided by its
+ diameter.
 
 **Parameters:**
 
@@ -967,20 +971,19 @@ Finds the constant &#x3c0;.
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
  flags are in addition to the pre-existing flags). <i>This parameter
- cannot be null, as &#x3c0; can never be represented exactly.</i>
+ cannot be null, as &#x3c0; can never be represented exactly.</i>.
 
 **Returns:**
 
-* π rounded to the given precision.
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the
- precision is unlimited (the context's Precision property is 0).
+* The constant π rounded to the given precision. Signals FlagInvalid
+ and returns not-a-number (NaN) if the parameter <code>ctx</code> is null
+ or the precision is unlimited (the context's Precision property is
+ 0).
 
 ### Abs
     public EFloat Abs()
-Gets the absolute value of this object.
+Finds the absolute value of this object (if it&#x27;s negative, it becomes
+ positive).
 
 **Returns:**
 
@@ -997,7 +1000,8 @@ Finds the absolute value of this object (if it&#x27;s negative, it becomes
 * <code>context</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and no rounding is needed.
 
 **Returns:**
 
@@ -1028,7 +1032,8 @@ Finds the sum of this object and another object. The result&#x27;s exponent
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and no rounding is needed.
 
 **Returns:**
 
@@ -1110,6 +1115,7 @@ Compares the values of this object and another object, imposing a total
 
 * The number 0 if both objects have the same value, or -1 if this
  object is less than the other value, or 1 if this object is greater.
+ Does not signal flags if either value is signaling NaN.
 
 ### CompareToTotal
     public int CompareToTotal(EFloat other)
@@ -1133,7 +1139,6 @@ Compares the values of this object and another object, imposing a total
 
 * The number 0 if both objects have the same value, or -1 if this
  object is less than the other value, or 1 if this object is greater.
- Does not signal flags if either value is signaling NaN.
 
 ### CompareToTotalMagnitude
     public int CompareToTotalMagnitude(EFloat other)
@@ -1204,45 +1209,37 @@ Divides this object by another binary float and returns the result. When
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - An arbitrary-precision binary float to divide by.
 
 **Returns:**
 
-* The quotient of the two numbers. Signals FlagDivideByZero and
- returns infinity if the divisor is 0 and the dividend is nonzero.
- Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
- the dividend are 0.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - The result can't be exact because it would have
- a nonterminating binary expansion.
+* The quotient of the two numbers. Returns infinity if the divisor is
+ 0 and the dividend is nonzero. Returns not-a-number (NaN) if the
+ divisor and the dividend are 0. Returns NaN if the result can't be
+ exact because it would have a nonterminating binary expansion.
 
 ### Divide
     public EFloat Divide(EFloat divisor, EContext ctx)
 Divides this arbitrary-precision binary float by another arbitrary-precision
- binary float object. The preferred exponent for the result is this
- object's exponent minus the divisor's exponent.
+ binary float. The preferred exponent for the result is this
+ object&#x27;s exponent minus the divisor&#x27;s exponent.
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - An arbitrary-precision binary float to divide by.
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and no rounding is needed.
 
 **Returns:**
 
 * The quotient of the two objects. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
- the dividend are 0.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - Either <code>ctx</code> is null or <code>ctx</code> 's
+ the dividend are 0; or, either <code>ctx</code> is null or <code>ctx</code> 's
  precision is 0, and the result would have a nonterminating binary
  expansion; or, the rounding mode is ERounding.None and the result is
  not exact.
@@ -1253,7 +1250,7 @@ Divides this arbitrary-precision binary float by another arbitrary-precision
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
+* <code>divisor</code> - An arbitrary-precision binary float to divide by.
 
 **Returns:**
 
@@ -1266,7 +1263,7 @@ Divides this arbitrary-precision binary float by another arbitrary-precision
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision decimal number to divide by.
+* <code>divisor</code> - An arbitrary-precision binary float to divide by.
 
 * <code>ctx</code> - An arithmetic context object to control the precision, rounding,
  and exponent range of the result. This context will be used only in
@@ -1291,12 +1288,13 @@ Divides two arbitrary-precision binary floats, and gives a particular
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision binary float.
+* <code>divisor</code> - An arbitrary-precision binary float to divide by.
 
 * <code>desiredExponentSmall</code> - The desired exponent. A negative number places
- the cutoff point to the right of the usual decimal point. A positive
- number places the cutoff point to the left of the usual decimal
- point.
+ the cutoff point to the right of the usual radix point (so a negative
+ number means the number of binary digit places to round to). A
+ positive number places the cutoff point to the left of the usual
+ radix point.
 
 * <code>ctx</code> - An arithmetic context object to control the rounding mode to use
  if the result must be scaled down to have the same exponent as this
@@ -1315,11 +1313,8 @@ Divides two arbitrary-precision binary floats, and gives a particular
  Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
  the dividend are 0. Signals FlagInvalid and returns not-a-number
  (NaN) if the context defines an exponent range and the desired
- exponent is outside that range.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - The rounding mode is ERounding.None and the
+ exponent is outside that range. Signals FlagInvalid and returns
+ not-a-number (NaN) if the rounding mode is ERounding.None and the
  result is not exact.
 
 ### DivideToExponent
@@ -1329,12 +1324,13 @@ Divides two arbitrary-precision binary floats, and gives a particular
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision binary float.
+* <code>divisor</code> - An arbitrary-precision binary float to divide by.
 
 * <code>desiredExponentSmall</code> - The desired exponent. A negative number places
- the cutoff point to the right of the usual decimal point. A positive
- number places the cutoff point to the left of the usual decimal
- point.
+ the cutoff point to the right of the usual radix point (so a negative
+ number means the number of binary digit places to round to). A
+ positive number places the cutoff point to the left of the usual
+ radix point.
 
 * <code>rounding</code> - The rounding mode to use if the result must be scaled down
  to have the same exponent as this value.
@@ -1344,12 +1340,9 @@ Divides two arbitrary-precision binary floats, and gives a particular
 * The quotient of the two objects. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
- the dividend are 0.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - The rounding mode is ERounding.None and the
- result is not exact.
+ the dividend are 0. Signals FlagInvalid and returns not-a-number
+ (NaN) if the rounding mode is ERounding.None and the result is not
+ exact.
 
 ### DivideToExponent
     public EFloat DivideToExponent(EFloat divisor, EInteger exponent, EContext ctx)
@@ -1358,11 +1351,12 @@ Divides two arbitrary-precision binary floats, and gives a particular
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision binary float.
+* <code>divisor</code> - An arbitrary-precision binary float to divide by.
 
 * <code>exponent</code> - The desired exponent. A negative number places the cutoff
- point to the right of the usual decimal point. A positive number
- places the cutoff point to the left of the usual decimal point.
+ point to the right of the usual radix point (so a negative number
+ means the number of binary digit places to round to). A positive
+ number places the cutoff point to the left of the usual radix point.
 
 * <code>ctx</code> - An arithmetic context object to control the rounding mode to use
  if the result must be scaled down to have the same exponent as this
@@ -1381,11 +1375,8 @@ Divides two arbitrary-precision binary floats, and gives a particular
  Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
  the dividend are 0. Signals FlagInvalid and returns not-a-number
  (NaN) if the context defines an exponent range and the desired
- exponent is outside that range.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - The rounding mode is ERounding.None and the
+ exponent is outside that range. Signals FlagInvalid and returns
+ not-a-number (NaN) if the rounding mode is ERounding.None and the
  result is not exact.
 
 ### DivideToExponent
@@ -1395,12 +1386,13 @@ Divides two arbitrary-precision binary floats, and gives a particular
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision binary float.
+* <code>divisor</code> - An arbitrary-precision binary float to divide by.
 
 * <code>desiredExponent</code> - The desired exponent. A negative number places the
- cutoff point to the right of the usual decimal point. A positive
- number places the cutoff point to the left of the usual decimal
- point.
+ cutoff point to the right of the usual radix point (so a negative
+ number means the number of binary digit places to round to). A
+ positive number places the cutoff point to the left of the usual
+ radix point.
 
 * <code>rounding</code> - The rounding mode to use if the result must be scaled down
  to have the same exponent as this value.
@@ -1409,13 +1401,9 @@ Divides two arbitrary-precision binary floats, and gives a particular
 
 * The quotient of the two objects. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
- Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
- the dividend are 0.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - The rounding mode is ERounding.None and the
- result is not exact.
+ Returns not-a-number (NaN) if the divisor and the dividend are 0.
+ Returns NaN if the rounding mode is ERounding.None and the result is
+ not exact.
 
 ### DivideToIntegerNaturalScale
     public EFloat DivideToIntegerNaturalScale(EFloat divisor)
@@ -1425,7 +1413,7 @@ Divides two arbitrary-precision binary floats, and returns the integer part
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - An arbitrary-precision binary float to divide by.
 
 **Returns:**
 
@@ -1437,34 +1425,30 @@ Divides two arbitrary-precision binary floats, and returns the integer part
 ### DivideToIntegerNaturalScale
     public EFloat DivideToIntegerNaturalScale(EFloat divisor, EContext ctx)
 Divides this object by another object, and returns the integer part of the
- result, with the preferred exponent set to this value's exponent
- minus the divisor's exponent.
+ result (which is initially rounded down), with the preferred exponent
+ set to this value&#x27;s exponent minus the divisor&#x27;s exponent.
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - An arithmetic context object to control the precision, rounding,
  and exponent range of the integer part of the result. Flags will be
  set on the given context only if the context's <code>HasFlags</code> is
  true and the integer part of the result doesn't fit the precision and
- exponent range without rounding.
+ exponent range without rounding. Can be null, in which the precision
+ is unlimited and no additional rounding, other than the rounding down
+ to an integer after division, is needed.
 
 **Returns:**
 
-* The integer part of the quotient of the two objects. Returns null if
- the return value would overflow the exponent range. A caller can
- handle a null return value by treating it as positive infinity if
- both operands have the same sign or as negative infinity if both
- operands have different signs. Signals FlagDivideByZero and returns
+* The integer part of the quotient of the two objects. Signals
+ FlagInvalid and returns not-a-number (NaN) if the return value would
+ overflow the exponent range. Signals FlagDivideByZero and returns
  infinity if the divisor is 0 and the dividend is nonzero. Signals
  FlagInvalid and returns not-a-number (NaN) if the divisor and the
- dividend are 0.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - The rounding mode is ERounding.None and the
- integer part of the result is not exact.
+ dividend are 0. Signals FlagInvalid and returns not-a-number (NaN) if
+ the rounding mode is ERounding.None and the result is not exact.
 
 ### DivideToIntegerZeroScale
     public EFloat DivideToIntegerZeroScale(EFloat divisor, EContext ctx)
@@ -1473,13 +1457,14 @@ Divides this object by another object, and returns the integer part of the
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - An arithmetic context object to control the precision. The
  rounding and exponent range settings of this context are ignored. If
  <code>HasFlags</code> of the context is true, will also store the flags
  resulting from the operation (the flags are in addition to the
- pre-existing flags). Can be null.
+ pre-existing flags). Can be null, in which case the precision is
+ unlimited.
 
 **Returns:**
 
@@ -1496,7 +1481,7 @@ Divides this object by another binary float and returns a result with the
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>rounding</code> - The rounding mode to use if the result must be scaled down
  to have the same exponent as this value.
@@ -1506,22 +1491,18 @@ Divides this object by another binary float and returns a result with the
 * The quotient of the two numbers. Signals FlagDivideByZero and
  returns infinity if the divisor is 0 and the dividend is nonzero.
  Signals FlagInvalid and returns not-a-number (NaN) if the divisor and
- the dividend are 0.
-
-**Throws:**
-
-* <code>ArithmeticException</code> - The rounding mode is ERounding.None and the
- result is not exact.
+ the dividend are 0. Signals FlagInvalid and returns not-a-number
+ (NaN) if the rounding mode is ERounding.None and the result is not
+ exact.
 
 ### DivRemNaturalScale
     public EFloat[] DivRemNaturalScale(EFloat divisor)
 Calculates the quotient and remainder using the DivideToIntegerNaturalScale
- and the formula in RemainderNaturalScale. This is meant to be similar
- to the divideAndRemainder method in Java's BigDecimal.
+ and the formula in RemainderNaturalScale.
 
 **Parameters:**
 
-* <code>divisor</code> - The number to divide by.
+* <code>divisor</code> - An arbitrary-precision binary float to divide by.
 
 **Returns:**
 
@@ -1531,12 +1512,11 @@ Calculates the quotient and remainder using the DivideToIntegerNaturalScale
 ### DivRemNaturalScale
     public EFloat[] DivRemNaturalScale(EFloat divisor, EContext ctx)
 Calculates the quotient and remainder using the DivideToIntegerNaturalScale
- and the formula in RemainderNaturalScale. This is meant to be similar
- to the divideAndRemainder method in Java's BigDecimal.
+ and the formula in RemainderNaturalScale.
 
 **Parameters:**
 
-* <code>divisor</code> - The number to divide by.
+* <code>divisor</code> - An arbitrary-precision binary float to divide by.
 
 * <code>ctx</code> - An arithmetic context object to control the precision, rounding,
  and exponent range of the result. This context will be used only in
@@ -1545,7 +1525,9 @@ Calculates the quotient and remainder using the DivideToIntegerNaturalScale
  this context. Flags will be set on the given context only if the
  context's <code>HasFlags</code> is true and the integer part of the
  division result doesn't fit the precision and exponent range without
- rounding.
+ rounding. Can be null, in which the precision is unlimited and no
+ additional rounding, other than the rounding down to an integer after
+ division, is needed.
 
 **Returns:**
 
@@ -1554,8 +1536,8 @@ Calculates the quotient and remainder using the DivideToIntegerNaturalScale
 
 ### equals
     public boolean equals(EFloat other)
-Determines whether this object&#x27;s mantissa and exponent are equal to
- those of another object.
+Determines whether this object&#x27;s mantissa (significand) and exponent
+ are equal to those of another object.
 
 **Parameters:**
 
@@ -1563,14 +1545,14 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 
 **Returns:**
 
-* True if this object's mantissa and exponent are equal to those of
- another object; otherwise, false.
+* true if this object's mantissa (significand) and exponent are equal
+ to those of another object; otherwise, false .
 
 ### equals
     public boolean equals(Object obj)
-Determines whether this object&#x27;s mantissa and exponent are equal to
- those of another object and that other object is an
- arbitrary-precision decimal number.
+Determines whether this object&#x27;s mantissa (significand) and exponent
+ are equal to those of another object and that other object is an
+ arbitrary-precision binary float.
 
 **Overrides:**
 
@@ -1582,12 +1564,12 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 
 **Returns:**
 
-* True if the objects are equal; otherwise, false.
+* true if the objects are equal; otherwise, false .
 
 ### EqualsInternal
     public boolean EqualsInternal(EFloat otherValue)
-Determines whether this object&#x27;s mantissa and exponent are equal to
- those of another object.
+Determines whether this object&#x27;s mantissa (significand) and exponent
+ are equal to those of another object.
 
 **Parameters:**
 
@@ -1595,13 +1577,13 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 
 **Returns:**
 
-* True if this object's mantissa and exponent are equal to those of
- another object; otherwise, false.
+* true if this object's mantissa (significand) and exponent are equal
+ to those of another object; otherwise, false .
 
 ### Exp
     public EFloat Exp(EContext ctx)
 Finds e (the base of natural logarithms) raised to the power of this
- object's value.
+ object&#x27;s value.
 
 **Parameters:**
 
@@ -1610,17 +1592,16 @@ Finds e (the base of natural logarithms) raised to the power of this
  true, will also store the flags resulting from the operation (the
  flags are in addition to the pre-existing flags). <i>This parameter
  cannot be null, as the exponential function's results are generally
- not exact.</i>
+ not exact.</i> (Unlike in the General Binary Arithmetic
+ Specification, any rounding mode is allowed.).
 
 **Returns:**
 
 * Exponential of this object. If this object's value is 1, returns an
- approximation to " e" within the given precision.
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the
- precision is unlimited (the context's Precision property is 0).
+ approximation to " e" within the given precision. Signals FlagInvalid
+ and returns not-a-number (NaN) if the parameter <code>ctx</code> is null
+ or the precision is unlimited (the context's Precision property is
+ 0).
 
 ### hashCode
     public int hashCode()
@@ -1641,16 +1622,16 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* True if this object is positive or negative infinity; otherwise,
- false.
+* true if this object is positive or negative infinity; otherwise,
+ false .
 
 ### IsNaN
     public boolean IsNaN()
-Returns whether this object is a not-a-number value.
+Gets a value indicating whether this object is not a number (NaN).
 
 **Returns:**
 
-* True if this object is a not-a-number value; otherwise, false.
+* true if this object is not a number (NaN); otherwise, false .
 
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
@@ -1658,7 +1639,7 @@ Returns whether this object is negative infinity.
 
 **Returns:**
 
-* True if this object is negative infinity; otherwise, false.
+* true if this object is negative infinity; otherwise, false .
 
 ### IsPositiveInfinity
     public boolean IsPositiveInfinity()
@@ -1666,7 +1647,7 @@ Returns whether this object is positive infinity.
 
 **Returns:**
 
-* True if this object is positive infinity; otherwise, false.
+* true if this object is positive infinity; otherwise, false .
 
 ### IsQuietNaN
     public boolean IsQuietNaN()
@@ -1674,7 +1655,8 @@ Gets a value indicating whether this object is a quiet not-a-number value.
 
 **Returns:**
 
-* True if this object is a quiet not-a-number value; otherwise, false.
+* true if this object is a quiet not-a-number value; otherwise, false
+ .
 
 ### IsSignalingNaN
     public boolean IsSignalingNaN()
@@ -1683,14 +1665,14 @@ Gets a value indicating whether this object is a signaling not-a-number
 
 **Returns:**
 
-* True if this object is a signaling not-a-number value; otherwise,
- false.
+* true if this object is a signaling not-a-number value; otherwise,
+ false .
 
 ### Log
     public EFloat Log(EContext ctx)
 Finds the natural logarithm of this object, that is, the power (exponent)
  that e (the base of natural logarithms) must be raised to in order to
- equal this object's value.
+ equal this object&#x27;s value.
 
 **Parameters:**
 
@@ -1699,7 +1681,8 @@ Finds the natural logarithm of this object, that is, the power (exponent)
  true, will also store the flags resulting from the operation (the
  flags are in addition to the pre-existing flags). <i>This parameter
  cannot be null, as the ln function's results are generally not
- exact.</i>
+ exact.</i> (Unlike in the General Binary Arithmetic Specification,
+ any rounding mode is allowed.).
 
 **Returns:**
 
@@ -1707,11 +1690,10 @@ Finds the natural logarithm of this object, that is, the power (exponent)
  this object is less than 0 (the result would be a complex number with
  a real part equal to Ln of this object's absolute value and an
  imaginary part equal to pi, but the return value is still NaN.).
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the
- precision is unlimited (the context's Precision property is 0).
+ Signals FlagInvalid and returns not-a-number (NaN) if the parameter
+ <code>ctx</code> is null or the precision is unlimited (the context's
+ Precision property is 0). Signals no flags and returns negative
+ infinity if this object's value is 0.
 
 ### Log10
     public EFloat Log10(EContext ctx)
@@ -1726,7 +1708,8 @@ Finds the base-10 logarithm of this object, that is, the power (exponent)
  true, will also store the flags resulting from the operation (the
  flags are in addition to the pre-existing flags). <i>This parameter
  cannot be null, as the ln function's results are generally not
- exact.</i>
+ exact.</i> (Unlike in the General Binary Arithmetic Specification,
+ any rounding mode is allowed.).
 
 **Returns:**
 
@@ -1743,11 +1726,14 @@ Returns a number similar to this number but with the radix point moved to
 
 **Parameters:**
 
-* <code>places</code> - A 32-bit signed integer.
+* <code>places</code> - The number of binary digit places to move the radix point to
+ the left. If this number is negative, instead moves the radix point
+ to the right by this number's absolute value.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* A number whose exponent is decreased by <code>places</code>, but not to
+ more than 0.
 
 ### MovePointLeft
     public EFloat MovePointLeft(int places, EContext ctx)
@@ -1756,16 +1742,20 @@ Returns a number similar to this number but with the radix point moved to
 
 **Parameters:**
 
-* <code>places</code> - A 32-bit signed integer.
+* <code>places</code> - The number of binary digit places to move the radix point to
+ the left. If this number is negative, instead moves the radix point
+ to the right by this number's absolute value.
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* A number whose exponent is decreased by <code>places</code>, but not to
+ more than 0.
 
 ### MovePointLeft
     public EFloat MovePointLeft(EInteger bigPlaces)
@@ -1774,11 +1764,14 @@ Returns a number similar to this number but with the radix point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - An arbitrary-precision integer.
+* <code>bigPlaces</code> - The number of binary digit places to move the radix point
+ to the left. If this number is negative, instead moves the radix
+ point to the right by this number's absolute value.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* A number whose exponent is decreased by <code>bigPlaces</code>, but not
+ to more than 0.
 
 ### MovePointLeft
     public EFloat MovePointLeft(EInteger bigPlaces, EContext ctx)
@@ -1787,16 +1780,20 @@ Returns a number similar to this number but with the radix point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - An arbitrary-precision integer.
+* <code>bigPlaces</code> - The number of binary digit places to move the radix point
+ to the left. If this number is negative, instead moves the radix
+ point to the right by this number's absolute value.
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* A number whose exponent is decreased by <code>bigPlaces</code>, but not
+ to more than 0.
 
 ### MovePointRight
     public EFloat MovePointRight(int places)
@@ -1805,11 +1802,14 @@ Returns a number similar to this number but with the radix point moved to
 
 **Parameters:**
 
-* <code>places</code> - A 32-bit signed integer.
+* <code>places</code> - The number of binary digit places to move the radix point to
+ the right. If this number is negative, instead moves the radix point
+ to the left by this number's absolute value.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* A number whose exponent is increased by <code>places</code>, but not to
+ more than 0.
 
 ### MovePointRight
     public EFloat MovePointRight(int places, EContext ctx)
@@ -1818,16 +1818,20 @@ Returns a number similar to this number but with the radix point moved to
 
 **Parameters:**
 
-* <code>places</code> - A 32-bit signed integer.
+* <code>places</code> - The number of binary digit places to move the radix point to
+ the right. If this number is negative, instead moves the radix point
+ to the left by this number's absolute value.
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* A number whose exponent is increased by <code>places</code>, but not to
+ more than 0.
 
 ### MovePointRight
     public EFloat MovePointRight(EInteger bigPlaces)
@@ -1836,11 +1840,14 @@ Returns a number similar to this number but with the radix point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - An arbitrary-precision integer.
+* <code>bigPlaces</code> - The number of binary digit places to move the radix point
+ to the right. If this number is negative, instead moves the radix
+ point to the left by this number's absolute value.
 
 **Returns:**
 
-* An arbitrary-precision binary float.
+* A number whose exponent is increased by <code>bigPlaces</code>, but not
+ to more than 0.
 
 ### MovePointRight
     public EFloat MovePointRight(EInteger bigPlaces, EContext ctx)
@@ -1849,12 +1856,15 @@ Returns a number similar to this number but with the radix point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - An arbitrary-precision integer.
+* <code>bigPlaces</code> - The number of binary digit places to move the radix point
+ to the right. If this number is negative, instead moves the radix
+ point to the left by this number's absolute value.
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -1888,7 +1898,8 @@ Multiplies two binary floats. The resulting scale will be the sum of the
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -1906,7 +1917,7 @@ Multiplies by one binary float, and then adds another binary float.
 
 **Returns:**
 
-* The result this * multiplicand + augend.
+* The result this * <code>multiplicand</code> + <code>augend</code>.
 
 ### MultiplyAndAdd
     public EFloat MultiplyAndAdd(EFloat op, EFloat augend, EContext ctx)
@@ -1921,7 +1932,11 @@ Multiplies by one value, and then adds another value.
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and rounding isn't needed. If
+ the precision doesn't indicate a simplified arithmetic, rounding and
+ precision/exponent adjustment is done only once, namely, after
+ multiplying and adding.
 
 **Returns:**
 
@@ -1940,7 +1955,11 @@ Multiplies by one value, and then subtracts another value.
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and rounding isn't needed. If
+ the precision doesn't indicate a simplified arithmetic, rounding and
+ precision/exponent adjustment is done only once, namely, after
+ multiplying and subtracting.
 
 **Returns:**
 
@@ -1970,7 +1989,8 @@ Returns a binary float with the same value as this object but with the sign
 * <code>context</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -1980,7 +2000,7 @@ Returns a binary float with the same value as this object but with the sign
 
 ### NextMinus
     public EFloat NextMinus(EContext ctx)
-Finds the largest value that's smaller than the given value.
+Finds the largest value that&#x27;s smaller than the given value.
 
 **Parameters:**
 
@@ -1993,16 +2013,13 @@ Finds the largest value that's smaller than the given value.
 **Returns:**
 
 * Returns the largest value that's less than the given value. Returns
- negative infinity if the result is negative infinity.
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null, the
- precision is 0, or <code>ctx</code> has an unlimited exponent range.
+ negative infinity if the result is negative infinity. Signals
+ FlagInvalid and returns not-a-number (NaN) if the parameter <code>ctx</code> is null, the precision is 0, or <code>ctx</code> has an unlimited
+ exponent range.
 
 ### NextPlus
     public EFloat NextPlus(EContext ctx)
-Finds the smallest value that's greater than the given value.
+Finds the smallest value that&#x27;s greater than the given value.
 
 **Parameters:**
 
@@ -2014,21 +2031,21 @@ Finds the smallest value that's greater than the given value.
 
 **Returns:**
 
-* Returns the smallest value that's greater than the given value.
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null, the
- precision is 0, or <code>ctx</code> has an unlimited exponent range.
+* Returns the smallest value that's greater than the given
+ value.Signals FlagInvalid and returns not-a-number (NaN) if the
+ parameter <code>ctx</code> is null, the precision is 0, or <code>ctx</code> has
+ an unlimited exponent range.
 
 ### NextToward
     public EFloat NextToward(EFloat otherValue, EContext ctx)
-Finds the next value that is closer to the other object's value than this
- object's value.
+Finds the next value that is closer to the other object&#x27;s value than
+ this object&#x27;s value. Returns a copy of this value with the same
+ sign as the other value if both values are equal.
 
 **Parameters:**
 
-* <code>otherValue</code> - An arbitrary-precision binary float.
+* <code>otherValue</code> - An arbitrary-precision binary float that the return value
+ will approach.
 
 * <code>ctx</code> - An arithmetic context object to control the precision and
  exponent range of the result. The rounding mode from this context is
@@ -2039,12 +2056,9 @@ Finds the next value that is closer to the other object's value than this
 **Returns:**
 
 * Returns the next value that is closer to the other object' s value
- than this object's value.
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null, the
- precision is 0, or <code>ctx</code> has an unlimited exponent range.
+ than this object's value. Signals FlagInvalid and returns NaN if the
+ parameter <code>ctx</code> is null, the precision is 0, or <code>ctx</code> has
+ an unlimited exponent range.
 
 ### Plus
     public EFloat Plus(EContext ctx)
@@ -2055,7 +2069,8 @@ Rounds this object&#x27;s value to a given precision, using the given
 **Parameters:**
 
 * <code>ctx</code> - A context for controlling the precision, rounding mode, and
- exponent range. Can be null.
+ exponent range. Can be null, in which case the precision is unlimited
+ and rounding isn't needed.
 
 **Returns:**
 
@@ -2065,25 +2080,26 @@ Rounds this object&#x27;s value to a given precision, using the given
 
 ### Pow
     public EFloat Pow(EFloat exponent, EContext ctx)
-Raises this object's value to the given exponent.
+Raises this object&#x27;s value to the given exponent.
 
 **Parameters:**
 
-* <code>exponent</code> - An arbitrary-precision binary float.
+* <code>exponent</code> - An arbitrary-precision binary float expressing the exponent
+ to raise this object's value to.
 
-* <code>ctx</code> - An EContext object.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
 * This^exponent. Signals the flag FlagInvalid and returns NaN if this
  object and exponent are both 0; or if this value is less than 0 and
- the exponent either has a fractional part or is infinity.
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the
- precision is unlimited (the context's Precision property is 0), and
- the exponent has a fractional part.
+ the exponent either has a fractional part or is infinity. Signals
+ FlagInvalid and returns not-a-number (NaN) if the parameter <code>ctx</code> is null or the precision is unlimited (the context's Precision
+ property is 0), and the exponent has a fractional part.
 
 ### Pow
     public EFloat Pow(int exponentSmall, EContext ctx)
@@ -2091,12 +2107,13 @@ Raises this object&#x27;s value to the given exponent.
 
 **Parameters:**
 
-* <code>exponentSmall</code> - A 32-bit signed integer.
+* <code>exponentSmall</code> - The exponent to raise this object's value to.
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags).
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
@@ -2109,7 +2126,7 @@ Raises this object&#x27;s value to the given exponent.
 
 **Parameters:**
 
-* <code>exponentSmall</code> - A 32-bit signed integer.
+* <code>exponentSmall</code> - The exponent to raise this object's value to.
 
 **Returns:**
 
@@ -2118,8 +2135,9 @@ Raises this object&#x27;s value to the given exponent.
 
 ### Precision
     public EInteger Precision()
-Finds the number of digits in this number's mantissa. Returns 1 if this
- value is 0, and 0 if this value is infinity or NaN.
+Finds the number of digits in this number's mantissa (significand). Returns
+ 1 if this value is 0, and 0 if this value is infinity or not-a-number
+ (NaN).
 
 **Returns:**
 
@@ -2127,54 +2145,33 @@ Finds the number of digits in this number's mantissa. Returns 1 if this
 
 ### Quantize
     public EFloat Quantize(EInteger desiredExponent, EContext ctx)
-Returns a binary float with the same value but a new exponent.
+Returns a binary float with the same value but a new exponent. <p>Note that
+ this is not always the same as rounding to a given number of binary
+ digit places, since it can fail if the difference between this
+ value's exponent and the desired exponent is too big, depending on
+ the maximum precision. If rounding to a number of binary digit places
+ is desired, it's better to use the RoundToExponent and
+ RoundToIntegral methods instead.</p> <p><b>Remark:</b> This method
+ can be used to implement fixed-point binary arithmetic, in which each
+ binary float has a fixed number of digits after the radix point. The
+ following code example returns a fixed-point number with up to 20
+ digits before and exactly 5 digits after the radix point:</p> <code>
+  // After performing arithmetic operations, adjust  // the number to 5
+ digits after the radix point number = number.Quantize(
+ EInteger.FromInt32(-5),  // five digits after the radix point
+ EContext.ForPrecision(25)  // 25-digit precision); </code> <p>A
+ fixed-point binary arithmetic in which no digits come after the radix
+ point (a desired exponent of 0) is considered an "integer
+ arithmetic".</p>
 
 **Parameters:**
 
-* <code>desiredExponent</code> - An arbitrary-precision integer.
-
-* <code>ctx</code> - An EContext object.
-
-**Returns:**
-
-* A binary float with the same value as this object but with the
- exponent changed. Signals FlagInvalid and returns not-a-number (NaN)
- if an overflow error occurred, or the rounded result can't fit the
- given precision, or if the context defines an exponent range and the
- given exponent is outside that range.
-
-### Quantize
-    public EFloat Quantize(int desiredExponentSmall, EContext ctx)
-Returns a binary float with the same value but a new exponent.
-
-**Parameters:**
-
-* <code>desiredExponentSmall</code> - A 32-bit signed integer.
-
-* <code>ctx</code> - An EContext object.
-
-**Returns:**
-
-* A binary float with the same value as this object but with the
- exponent changed. Signals FlagInvalid and returns not-a-number (NaN)
- if an overflow error occurred, or the rounded result can't fit the
- given precision, or if the context defines an exponent range and the
- given exponent is outside that range.
-
-### Quantize
-    public EFloat Quantize(EFloat otherValue, EContext ctx)
-Returns a binary float with the same value as this object but with the same
- exponent as another binary float.
-
-**Parameters:**
-
-* <code>otherValue</code> - A binary float containing the desired exponent of the
- result. The mantissa is ignored. The exponent is the number of
- fractional digits in the result, expressed as a negative number. Can
- also be positive, which eliminates lower-order places from the
- number. For example, -3 means round to the thousandth (10^-3,
- 0.0001), and 3 means round to the thousand (10^3, 1000). A value of 0
- rounds the number to an integer.
+* <code>desiredExponent</code> - The desired exponent for the result. The exponent is
+ the number of fractional digits in the result, expressed as a
+ negative number. Can also be positive, which eliminates lower-order
+ places from the number. For example, -3 means round to the sixteenth
+ (10b^-3, 0.0001b), and 3 means round to the sixteen-place (10b^3,
+ 1000b). A value of 0 rounds the number to an integer.
 
 * <code>ctx</code> - An arithmetic context to control precision and rounding of the
  result. If <code>HasFlags</code> of the context is true, will also store
@@ -2186,29 +2183,96 @@ Returns a binary float with the same value as this object but with the same
 
 * A binary float with the same value as this object but with the
  exponent changed. Signals FlagInvalid and returns not-a-number (NaN)
- if an overflow error occurred, or the result can't fit the given
- precision without rounding. Signals FlagInvalid and returns
- not-a-number (NaN) if the new exponent is outside of the valid range
- of the arithmetic context, if it defines an exponent range.
+ if this object is infinity, if the rounded result can't fit the given
+ precision, or if the context defines an exponent range and the given
+ exponent is outside that range.
+
+### Quantize
+    public EFloat Quantize(int desiredExponentSmall, EContext ctx)
+Returns a binary float with the same value but a new exponent. <p>Note that
+ this is not always the same as rounding to a given number of binary
+ digit places, since it can fail if the difference between this
+ value's exponent and the desired exponent is too big, depending on
+ the maximum precision. If rounding to a number of binary digit places
+ is desired, it's better to use the RoundToExponent and
+ RoundToIntegral methods instead.</p> <p><b>Remark:</b> This method
+ can be used to implement fixed-point binary arithmetic, in which each
+ binary float has a fixed number of digits after the radix point. The
+ following code example returns a fixed-point number with up to 20
+ digits before and exactly 5 digits after the radix point:</p> <code>
+  // After performing arithmetic operations, adjust  // the number to 5
+ digits after the radix point number = number.Quantize(-5,  // five
+ digits after the radix point EContext.ForPrecision(25)  // 25-digit
+ precision); </code> <p>A fixed-point binary arithmetic in which no
+ digits come after the radix point (a desired exponent of 0) is
+ considered an "integer arithmetic".</p>
+
+**Returns:**
+
+* A binary float with the same value as this object but with the
+ exponent changed. Signals FlagInvalid and returns not-a-number (NaN)
+ if this object is infinity, if the rounded result can't fit the given
+ precision, or if the context defines an exponent range and the given
+ exponent is outside that range.
+
+### Quantize
+    public EFloat Quantize(EFloat otherValue, EContext ctx)
+Returns a binary float with the same value as this object but with the same
+ exponent as another binary float. <p>Note that this is not always the
+ same as rounding to a given number of binary digit places, since it
+ can fail if the difference between this value's exponent and the
+ desired exponent is too big, depending on the maximum precision. If
+ rounding to a number of binary digit places is desired, it's better
+ to use the RoundToExponent and RoundToIntegral methods instead.</p>
+ <p><b>Remark:</b> This method can be used to implement fixed-point
+ binary arithmetic, in which a fixed number of digits come after the
+ radix point. A fixed-point binary arithmetic in which no digits come
+ after the radix point (a desired exponent of 0) is considered an
+ "integer arithmetic".</p>
+
+**Parameters:**
+
+* <code>otherValue</code> - A binary float containing the desired exponent of the
+ result. The mantissa (significand) is ignored. The exponent is the
+ number of fractional digits in the result, expressed as a negative
+ number. Can also be positive, which eliminates lower-order places
+ from the number. For example, -3 means round to the sixteenth
+ (10b^-3, 0.0001b), and 3 means round to the sixteen-place (10b^3,
+ 1000b). A value of 0 rounds the number to an integer.
+
+* <code>ctx</code> - An arithmetic context to control precision and rounding of the
+ result. If <code>HasFlags</code> of the context is true, will also store
+ the flags resulting from the operation (the flags are in addition to
+ the pre-existing flags). Can be null, in which case the default
+ rounding mode is HalfEven.
+
+**Returns:**
+
+* A binary float with the same value as this object but with the
+ exponent changed. Signals FlagInvalid and returns not-a-number (NaN)
+ if the result can't fit the given precision without rounding, or if
+ the arithmetic context defines an exponent range and the given
+ exponent is outside that range.
 
 ### Reduce
     public EFloat Reduce(EContext ctx)
-Removes trailing zeros from this object&#x27;s mantissa. For example, 1.00
- becomes 1. <p>If this object's value is 0, changes the exponent to
- 0.</p>
+Removes trailing zeros from this object&#x27;s mantissa (significand). For
+ example, 1.00 becomes 1. <p>If this object's value is 0, changes the
+ exponent to 0.</p>
 
 **Parameters:**
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and rounding isn't needed.
 
 **Returns:**
 
 * This value with trailing zeros removed. Note that if the result has
  a very high exponent and the context says to clamp high exponents,
- there may still be some trailing zeros in the mantissa.
+ there may still be some trailing zeros in the mantissa (significand).
 
 ### Remainder
     public EFloat Remainder(EFloat divisor, EContext ctx)
@@ -2220,21 +2284,31 @@ Finds the remainder that results when dividing two arbitrary-precision
 
 **Parameters:**
 
-* <code>divisor</code> - An arbitrary-precision binary float.
+* <code>divisor</code> - The number to divide by.
 
-* <code>ctx</code> - An EContext object.
+* <code>ctx</code> - An arithmetic context object to control the precision, rounding,
+ and exponent range of the result. This context will be used both in
+ the division portion and in the remainder portion of the remainder
+ calculation. If <code>HasFlags</code> of the context is true, will also
+ store the flags resulting from the operation (the flags are in
+ addition to the pre-existing flags). Can be null, in which case the
+ precision is unlimited and no additional rounding (other than the
+ rounding from integer division) is needed.
 
 **Returns:**
 
-* The remainder of the two objects.
+* The remainder of the two numbers. Signals FlagInvalid and returns
+ not-a-number (NaN) if the divisor is 0, or if the result doesn't fit
+ the given precision.
 
 ### RemainderNaturalScale
     public EFloat RemainderNaturalScale(EFloat divisor)
-Not documented yet.
+Calculates the remainder of a number by the formula <code>"this" - (("this" /
+ "divisor") * "divisor")</code>
 
 **Parameters:**
 
-* <code>divisor</code> - Another arbitrary-precision binary float.
+* <code>divisor</code> - The number to divide by.
 
 **Returns:**
 
@@ -2242,21 +2316,23 @@ Not documented yet.
 
 ### RemainderNaturalScale
     public EFloat RemainderNaturalScale(EFloat divisor, EContext ctx)
-Calculates the remainder of a number by the formula this - ((this / divisor)
- * divisor). This is meant to be similar to the remainder operation in
- Java's BigDecimal.
+Calculates the remainder of a number by the formula "this" - (("this" /
+ "divisor") * "divisor").
 
 **Parameters:**
 
-* <code>divisor</code> - Another arbitrary-precision binary float.
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - An arithmetic context object to control the precision, rounding,
- and exponent range of the integer part of the result. This context
- will be used only in the division portion of the remainder
- calculation. Flags will be set on the given context only if the
+ and exponent range of the result. This context will be used only in
+ the division portion of the remainder calculation; as a result, it's
+ possible for the return value to have a higher precision than given
+ in this context. Flags will be set on the given context only if the
  context's <code>HasFlags</code> is true and the integer part of the
  division result doesn't fit the precision and exponent range without
- rounding.
+ rounding. Can be null, in which the precision is unlimited and no
+ additional rounding, other than the rounding down to an integer after
+ division, is needed.
 
 **Returns:**
 
@@ -2283,14 +2359,14 @@ Finds the distance to the closest multiple of the given divisor, based on
 
 **Parameters:**
 
-* <code>divisor</code> - The divisor.
+* <code>divisor</code> - The number to divide by.
 
 * <code>ctx</code> - An arithmetic context object to control the precision. The
  rounding and exponent range settings of this context are ignored (the
  rounding mode is always treated as HalfEven). If <code>HasFlags</code> of
  the context is true, will also store the flags resulting from the
  operation (the flags are in addition to the pre-existing flags). Can
- be null.
+ be null, in which the precision is unlimited.
 
 **Returns:**
 
@@ -2301,7 +2377,7 @@ Finds the distance to the closest multiple of the given divisor, based on
 
 ### RoundToExponent
     public EFloat RoundToExponent(EInteger exponent, EContext ctx)
-Returns a binary number with the same value as this object but rounded to a
+Returns a binary float with the same value as this object but rounded to a
  new exponent if necessary.
 
 **Parameters:**
@@ -2321,17 +2397,17 @@ Returns a binary number with the same value as this object but rounded to a
 
 **Returns:**
 
-* A binary number rounded to the closest value representable in the
+* A binary float rounded to the closest value representable in the
  given precision. If the result can't fit the precision, additional
  digits are discarded to make it fit. Signals FlagInvalid and returns
- not-a-number (NaN) if the arithmetic context defines an exponent
+ not-a-number (NaN) if the precision context defines an exponent
  range, the new exponent must be changed to the given exponent when
  rounding, and the given exponent is outside of the valid range of the
  arithmetic context.
 
 ### RoundToExponent
     public EFloat RoundToExponent(int exponentSmall, EContext ctx)
-Returns a binary number with the same value as this object but rounded to a
+Returns a binary float with the same value as this object but rounded to a
  new exponent if necessary.
 
 **Parameters:**
@@ -2339,9 +2415,9 @@ Returns a binary number with the same value as this object but rounded to a
 * <code>exponentSmall</code> - The minimum exponent the result can have. This is the
  maximum number of fractional digits in the result, expressed as a
  negative number. Can also be positive, which eliminates lower-order
- places number. For example, -3 means round to the sixteenth (10b^-3,
- 0.0001b), and 3 means round to the sixteen-place (10b^3, 1000b). A
- value of 0 rounds the number to an integer.
+ places from the number. For example, -3 means round to the sixteenth
+ (10b^-3, 0.0001b), and 3 means round to the sixteen-place (10b^3,
+ 1000b). A value of 0 rounds the number to an integer.
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
@@ -2351,19 +2427,19 @@ Returns a binary number with the same value as this object but rounded to a
 
 **Returns:**
 
-* A binary number rounded to the closest value representable in the
+* A binary float rounded to the closest value representable in the
  given precision. If the result can't fit the precision, additional
  digits are discarded to make it fit. Signals FlagInvalid and returns
- not-a-number (NaN) if the arithmetic context defines an exponent
+ not-a-number (NaN) if the precision context defines an exponent
  range, the new exponent must be changed to the given exponent when
  rounding, and the given exponent is outside of the valid range of the
  arithmetic context.
 
 ### RoundToExponentExact
     public EFloat RoundToExponentExact(EInteger exponent, EContext ctx)
-Returns a binary number with the same value as this object but rounded to
- the given exponent, and signals an invalid operation if the result
- would be inexact.
+Returns a binary float with the same value as this object but rounded to the
+ given exponent, and signals an inexact flag if the result would be
+ inexact.
 
 **Parameters:**
 
@@ -2374,76 +2450,84 @@ Returns a binary number with the same value as this object but rounded to
  (10b^-3, 0.0001b), and 3 means round to the sixteen-place (10b^3,
  1000b). A value of 0 rounds the number to an integer.
 
-* <code>ctx</code> - An EContext object.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the default rounding mode is HalfEven.
 
 **Returns:**
 
-* A binary number rounded to the closest value representable in the
+* A binary float rounded to the closest value representable in the
  given precision. Signals FlagInvalid and returns not-a-number (NaN)
  if the result can't fit the given precision without rounding. Signals
  FlagInvalid and returns not-a-number (NaN) if the arithmetic context
  defines an exponent range, the new exponent must be changed to the
  given exponent when rounding, and the given exponent is outside of
- the valid range of the precision context.
+ the valid range of the arithmetic context.
 
 ### RoundToExponentExact
     public EFloat RoundToExponentExact(EInteger exponent, ERounding rounding)
-Not documented yet.
+Returns a binary number with the same value as this object but rounded to
+ the given exponent.
 
 **Parameters:**
 
-* <code>exponent</code> - The parameter <code>exponent</code> is not documented yet.
+* <code>exponent</code> - An EInteger object.
 
-* <code>rounding</code> - The parameter <code>rounding</code> is not documented yet.
+* <code>rounding</code> - An ERounding object.
 
 **Returns:**
 
-* An EFloat object.
+* A binary number rounded to the closest value representable in the
+ given precision.
 
 ### RoundToExponentExact
     public EFloat RoundToExponentExact(int exponentSmall, EContext ctx)
-Returns a binary number with the same value as this object but rounded to
- the given exponent, and signals an invalid operation if the result
- would be inexact.
+Returns a binary float with the same value as this object but rounded to an
+ integer, and signals an inexact flag if the result would be inexact.
 
 **Parameters:**
 
 * <code>exponentSmall</code> - The minimum exponent the result can have. This is the
  maximum number of fractional digits in the result, expressed as a
  negative number. Can also be positive, which eliminates lower-order
- places number. For example, -3 means round to the sixteenth (10b^-3,
- 0.0001b), and 3 means round to the sixteen-place (10b^3, 1000b). A
- value of 0 rounds the number to an integer.
+ places from the number. For example, -3 means round to the sixteenth
+ (10b^-3, 0.0001b), and 3 means round to the sixteen-place (10b^3,
+ 1000b). A value of 0 rounds the number to an integer.
 
-* <code>ctx</code> - An EContext object.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the default rounding mode is HalfEven.
 
 **Returns:**
 
-* A binary number rounded to the closest value representable in the
+* A binary float rounded to the closest value representable in the
  given precision. Signals FlagInvalid and returns not-a-number (NaN)
  if the result can't fit the given precision without rounding. Signals
  FlagInvalid and returns not-a-number (NaN) if the arithmetic context
  defines an exponent range, the new exponent must be changed to the
  given exponent when rounding, and the given exponent is outside of
- the valid range of the precision context.
+ the valid range of the arithmetic context.
 
 ### RoundToIntegerExact
     public EFloat RoundToIntegerExact(EContext ctx)
-Returns a binary number with the same value as this object but rounded to an
- integer, and signals an invalid operation if the result would be
- inexact.
+Returns a binary float with the same value as this object but rounded to an
+ integer, and signals an inexact flag if the result would be inexact.
 
 **Parameters:**
 
-* <code>ctx</code> - An arithmetic context to control precision and rounding of the
- result. If <code>HasFlags</code> of the context is true, will also store
- the flags resulting from the operation (the flags are in addition to
- the pre-existing flags). Can be null, in which case the default
- rounding mode is HalfEven.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the default rounding mode is HalfEven.
 
 **Returns:**
 
-* A binary number rounded to the closest integer representable in the
+* A binary float rounded to the closest integer representable in the
  given precision. Signals FlagInvalid and returns not-a-number (NaN)
  if the result can't fit the given precision without rounding. Signals
  FlagInvalid and returns not-a-number (NaN) if the arithmetic context
@@ -2453,8 +2537,8 @@ Returns a binary number with the same value as this object but rounded to an
 
 ### RoundToIntegerNoRoundedFlag
     public EFloat RoundToIntegerNoRoundedFlag(EContext ctx)
-Returns a binary number with the same value as this object but rounded to an
- integer, without adding the FlagInexact or FlagRounded flags.
+Returns a binary float with the same value as this object but rounded to an
+ integer, without adding the <code>FlagInexact</code> or FlagRounded flags.
 
 **Parameters:**
 
@@ -2462,13 +2546,13 @@ Returns a binary number with the same value as this object but rounded to an
  result. If <code>HasFlags</code> of the context is true, will also store
  the flags resulting from the operation (the flags are in addition to
  the pre-existing flags), except that this function will never add the
- FlagRounded and FlagInexact flags (the only difference between this
- and RoundToExponentExact). Can be null, in which case the default
- rounding mode is HalfEven.
+ FlagRounded and <code>FlagInexact</code> flags (the only difference
+ between this and RoundToExponentExact). Can be null, in which case
+ the default rounding mode is HalfEven.
 
 **Returns:**
 
-* A binary number rounded to the closest integer representable in the
+* A binary float rounded to the closest integer representable in the
  given precision. If the result can't fit the precision, additional
  digits are discarded to make it fit. Signals FlagInvalid and returns
  not-a-number (NaN) if the precision context defines an exponent
@@ -2481,15 +2565,15 @@ Returns a binary number with the same value as this object but rounded to an
 
 **Parameters:**
 
-* <code>ctx</code> - An arithmetic context to control precision and rounding of the
- result. If <code>HasFlags</code> of the context is true, will also store
- the flags resulting from the operation (the flags are in addition to
- the pre-existing flags). Can be null, in which case the default
- rounding mode is HalfEven.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the default rounding mode is HalfEven.
 
 **Returns:**
 
-* A binary number rounded to the closest integer representable in the
+* A binary float rounded to the closest integer representable in the
  given precision. Signals FlagInvalid and returns not-a-number (NaN)
  if the result can't fit the given precision without rounding. Signals
  FlagInvalid and returns not-a-number (NaN) if the arithmetic context
@@ -2507,13 +2591,13 @@ Returns a binary number with the same value as this object but rounded to an
  result. If <code>HasFlags</code> of the context is true, will also store
  the flags resulting from the operation (the flags are in addition to
  the pre-existing flags), except that this function will never add the
- FlagRounded and FlagInexact flags (the only difference between this
- and RoundToExponentExact). Can be null, in which case the default
- rounding mode is HalfEven.
+ FlagRounded and <code>FlagInexact</code> flags (the only difference
+ between this and RoundToExponentExact). Can be null, in which case
+ the default rounding mode is HalfEven.
 
 **Returns:**
 
-* A binary number rounded to the closest integer representable in the
+* A binary float rounded to the closest integer representable in the
  given precision. If the result can't fit the precision, additional
  digits are discarded to make it fit. Signals FlagInvalid and returns
  not-a-number (NaN) if the precision context defines an exponent
@@ -2527,10 +2611,11 @@ Rounds this object&#x27;s value to a given precision, using the given
 
 **Parameters:**
 
-* <code>ctx</code> - An arithmetic context to control precision and rounding of the
- result. If <code>HasFlags</code> of the context is true, will also store
- the flags resulting from the operation (the flags are in addition to
- the pre-existing flags). Can be null.
+* <code>ctx</code> - An arithmetic context to control precision, rounding, and
+ exponent range of the result. If <code>HasFlags</code> of the context is
+ true, will also store the flags resulting from the operation (the
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and no rounding is needed.
 
 **Returns:**
 
@@ -2598,7 +2683,7 @@ Returns a number similar to this number but with its scale adjusted.
 
 ### Sqrt
     public EFloat Sqrt(EContext ctx)
-Finds the square root of this object's value.
+Finds the square root of this object&#x27;s value.
 
 **Parameters:**
 
@@ -2607,18 +2692,16 @@ Finds the square root of this object's value.
  true, will also store the flags resulting from the operation (the
  flags are in addition to the pre-existing flags). <i>This parameter
  cannot be null, as the square root function's results are generally
- not exact for many inputs.</i>
+ not exact for many inputs.</i> (Unlike in the General Binary
+ Arithmetic Specification, any rounding mode is allowed.).
 
 **Returns:**
 
 * The square root. Signals the flag FlagInvalid and returns NaN if
  this object is less than 0 (the square root would be a complex
- number, but the return value is still NaN).
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the
- precision is unlimited (the context's Precision property is 0).
+ number, but the return value is still NaN). Signals FlagInvalid and
+ returns not-a-number (NaN) if the parameter <code>ctx</code> is null or
+ the precision is unlimited (the context's Precision property is 0).
 
 ### SquareRoot
     @Deprecated public EFloat SquareRoot(EContext ctx)
@@ -2631,27 +2714,25 @@ Finds the square root of this object's value.
  true, will also store the flags resulting from the operation (the
  flags are in addition to the pre-existing flags). <i>This parameter
  cannot be null, as the square root function's results are generally
- not exact for many inputs.</i>
+ not exact for many inputs.</i> (Unlike in the General Binary
+ Arithmetic Specification, any rounding mode is allowed.).
 
 **Returns:**
 
 * The square root. Signals the flag FlagInvalid and returns NaN if
  this object is less than 0 (the square root would be a complex
- number, but the return value is still NaN).
-
-**Throws:**
-
-* <code>IllegalArgumentException</code> - The parameter <code>ctx</code> is null or the
- precision is unlimited (the context's Precision property is 0).
+ number, but the return value is still NaN). Signals FlagInvalid and
+ returns not-a-number (NaN) if the parameter <code>ctx</code> is null or
+ the precision is unlimited (the context's Precision property is 0).
 
 ### Subtract
     public EFloat Subtract(EFloat otherValue)
 Subtracts an arbitrary-precision binary float from this instance and returns
- the result..
+ the result.
 
 **Parameters:**
 
-* <code>otherValue</code> - An arbitrary-precision binary float.
+* <code>otherValue</code> - The number to subtract from this instance's value.
 
 **Returns:**
 
@@ -2663,12 +2744,13 @@ Subtracts an arbitrary-precision binary float from this instance.
 
 **Parameters:**
 
-* <code>otherValue</code> - An arbitrary-precision binary float.
+* <code>otherValue</code> - The number to subtract from this instance's value.
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
- flags are in addition to the pre-existing flags). Can be null.
+ flags are in addition to the pre-existing flags). Can be null, in
+ which case the precision is unlimited and no rounding is needed.
 
 **Returns:**
 
@@ -2681,19 +2763,11 @@ Subtracts an arbitrary-precision binary float from this instance.
 
 ### ToDouble
     public double ToDouble()
-Converts this value to its closest equivalent as a 64-bit floating-point
- number. The half-even rounding mode is used. <p>If this value is a
- NaN, sets the high bit of the 64-bit floating point number's mantissa
- for a quiet NaN, and clears it for a signaling NaN. Then the next
- highest bit of the mantissa is cleared for a quiet NaN, and set for a
- signaling NaN. Then the other bits of the mantissa are set to the
- lowest bits of this object's unsigned mantissa.</p>
+Not documented yet.
 
 **Returns:**
 
-* The closest 64-bit floating-point number to this value. The return
- value can be positive infinity or negative infinity if this value
- exceeds the range of a 64-bit floating point number.
+* A 64-bit floating-point number.
 
 ### ToEDecimal
     public EDecimal ToEDecimal()
@@ -2715,7 +2789,8 @@ Converts this value to an arbitrary-precision integer. Any fractional part
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+* <code>ArithmeticException</code> - This object's value is infinity or
+ not-a-number (NaN).
 
 ### ToEIntegerExact
     public EInteger ToEIntegerExact()
@@ -2728,7 +2803,8 @@ Converts this value to an arbitrary-precision integer, checking whether the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+* <code>ArithmeticException</code> - This object's value is infinity or
+ not-a-number (NaN).
 
 * <code>ArithmeticException</code> - This object's value is not an exact integer.
 
@@ -2751,7 +2827,8 @@ Converts this value to an arbitrary-precision decimal number, then returns
 
 ### ToInt32Checked
     public int ToInt32Checked()
-Not documented yet.
+Converts this value to a 32-bit signed integer, throwing an exception if the
+ value can't fit.
 
 **Returns:**
 
@@ -2759,7 +2836,8 @@ Not documented yet.
 
 ### ToInt32Unchecked
     public int ToInt32Unchecked()
-Not documented yet.
+Converts the lowest 32 bits of the truncated form of this number's value to
+ a 32-bit signed integer.
 
 **Returns:**
 
@@ -2767,7 +2845,8 @@ Not documented yet.
 
 ### ToInt64Checked
     public long ToInt64Checked()
-Not documented yet.
+Converts this value to a 64-bit signed integer, throwing an exception if the
+ value can't fit.
 
 **Returns:**
 
@@ -2775,7 +2854,8 @@ Not documented yet.
 
 ### ToInt64Unchecked
     public long ToInt64Unchecked()
-Not documented yet.
+Converts the lowest 64 bits of the truncated form of this number's value to
+ a 64-bit signed integer.
 
 **Returns:**
 
@@ -2820,10 +2900,11 @@ Returns a string representation of this number's value after rounding to the
 Converts this value to its closest equivalent as 32-bit floating-point
  number. The half-even rounding mode is used. <p>If this value is a
  NaN, sets the high bit of the 32-bit floating point number's mantissa
- for a quiet NaN, and clears it for a signaling NaN. Then the next
- highest bit of the mantissa is cleared for a quiet NaN, and set for a
- signaling NaN. Then the other bits of the mantissa are set to the
- lowest bits of this object's unsigned mantissa.</p>
+ (significand) for a quiet NaN, and clears it for a signaling NaN.
+ Then the next highest bit of the mantissa (significand) is cleared
+ for a quiet NaN, and set for a signaling NaN. Then the other bits of
+ the mantissa (significand) are set to the lowest bits of this
+ object's unsigned mantissa (significand).</p>
 
 **Returns:**
 
@@ -2849,9 +2930,9 @@ Converts this number's value to a text string.
 
 ### Ulp
     public EFloat Ulp()
-Returns the unit in the last place. The mantissa will be 1 and the exponent
- will be this number's exponent. Returns 1 with an exponent of 0 if
- this number is infinity or NaN.
+Returns the unit in the last place. The mantissa (significand) will be 1 and
+ the exponent will be this number's exponent. Returns 1 with an
+ exponent of 0 if this number is infinity or not-a-number (NaN).
 
 **Returns:**
 

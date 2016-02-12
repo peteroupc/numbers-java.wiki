@@ -5,7 +5,7 @@
 Arbitrary-precision rational number. This class cannot be inherited. (The
  "E" stands for "extended", meaning that instances of this class can
  be values other than numbers proper, such as infinity and
- not-a-number.) <p><b>Thread safety:</b>Instances of this class are
+ not-a-number.) <p><b>Thread safety:</b> Instances of this class are
  immutable, so they are inherently safe for use by multiple threads.
  Multiple instances of this object with the same properties are
  interchangeable, so they should not be compared using the "=="
@@ -101,11 +101,12 @@ Renamed to FromEFloat.
 * `static ERational FromSingle(float flt)`<br>
  Converts a 32-bit floating-point number to a rational number.
 * `static ERational FromString(String str)`<br>
- Creates a rational number from a string that represents a number.
+ Creates a rational number from a text string that represents a number.
 * `static ERational FromString(String str,
           int offset,
           int length)`<br>
- Creates a rational number from a string that represents a number.
+ Creates a rational number from a text string that represents a
+ number.
 * `EInteger getDenominator()`<br>
  Gets this object's denominator.
 * `EInteger getNumerator()`<br>
@@ -243,8 +244,9 @@ Gets a value indicating whether this object is finite (not infinity or NaN).
 
 **Returns:**
 
-* true if this object is finite (not infinity or NaN), otherwise,
- false.
+* <code>true</code> if this object is finite (not infinity or NaN);
+ otherwise, <code>false</code>. true if this object is finite (not infinity
+ or not-a-number (NaN)); otherwise, false.
 
 ### isNegative
     public final boolean isNegative()
@@ -253,7 +255,9 @@ Gets a value indicating whether this object's value is negative (including
 
 **Returns:**
 
-* true if this object's value is negative, otherwise, false.
+* <code>true</code> if this object's value is negative (including negative
+ zero); otherwise, <code>false</code>. true if this object's value is
+ negative; otherwise, false.
 
 ### isZero
     public final boolean isZero()
@@ -261,7 +265,8 @@ Gets a value indicating whether this object's value equals 0.
 
 **Returns:**
 
-* true if this object's value equals 0, otherwise, false.
+* <code>true</code> if this object's value equals 0; otherwise,
+ <code>false</code>. true if this object's value equals 0; otherwise, false.
 
 ### getNumerator
     public final EInteger getNumerator()
@@ -494,7 +499,7 @@ Converts a 32-bit floating-point number to a rational number. This method
 
 ### FromString
     public static ERational FromString(String str)
-Creates a rational number from a string that represents a number. See
+Creates a rational number from a text string that represents a number. See
  <code>FromString(String, int, int)</code> for more information.
 
 **Parameters:**
@@ -515,20 +520,21 @@ Creates a rational number from a string that represents a number. See
 
 ### FromString
     public static ERational FromString(String str, int offset, int length)
-<p>Creates a rational number from a string that represents a number.</p>
- <p>The format of the string generally consists of:</p> <ul> <li>An
- optional plus sign ("+" , U+002B) or minus sign ("-", U+002D) (if '-'
- , the value is negative.)</li> <li>The numerator in the form of one
- or more digits.</li> <li>Optionally, "/" followed by the denominator
- in the form of one or more digits. If a denominator is not given,
- it's equal to 1.</li></ul> <p>The string can also be "-INF",
- "-Infinity", "Infinity", "INF" , quiet NaN ("NaN" /"-NaN") followed
- by any number of digits, or signaling NaN ("sNaN" /"-sNaN") followed
- by any number of digits, all in any combination of upper and lower
- case.</p> <p>All characters mentioned above are the corresponding
- characters in the Basic Latin range. In particular, the digits must
- be the basic digits 0 to 9 (U + 0030 to U + 0039). The string is not
- allowed to contain white space characters, including spaces.</p>
+<p>Creates a rational number from a text string that represents a
+ number.</p> <p>The format of the string generally consists of:</p>
+ <ul> <li>An optional plus sign ("+" , U+002B) or minus sign ("-",
+ U+002D) (if '-' , the value is negative.)</li> <li>The numerator in
+ the form of one or more digits.</li> <li>Optionally, "/" followed by
+ the denominator in the form of one or more digits. If a denominator
+ is not given, it's equal to 1.</li></ul> <p>The string can also be
+ "-INF", "-Infinity", "Infinity", "INF", quiet NaN ("NaN" /"-NaN")
+ followed by any number of digits, or signaling NaN ("sNaN" /"-sNaN")
+ followed by any number of digits, all in any combination of upper and
+ lower case.</p> <p>All characters mentioned above are the
+ corresponding characters in the Basic Latin range. In particular, the
+ digits must be the basic digits 0 to 9 (U + 0030 to U + 0039). The string
+ is not allowed to contain white space characters, including
+ spaces.</p>
 
 **Parameters:**
 
@@ -540,7 +546,7 @@ Creates a rational number from a string that represents a number. See
 
 **Returns:**
 
-* Not documented yet.
+* An ERational object.
 
 **Throws:**
 
@@ -714,7 +720,7 @@ Determines whether this object and another object are equal.
 
 **Returns:**
 
-* true if the objects are equal, otherwise, false.
+* true if the objects are equal; otherwise, false .
 
 ### equals
     public boolean equals(ERational other)
@@ -746,7 +752,7 @@ Gets a value indicating whether this object's value is infinity.
 
 **Returns:**
 
-* true if this object's value is infinity, otherwise, false.
+* true if this object's value is infinity; otherwise, false .
 
 ### IsNaN
     public boolean IsNaN()
@@ -754,7 +760,7 @@ Returns whether this object is a not-a-number value.
 
 **Returns:**
 
-* true if this object is a not-a-number value, otherwise, false.
+* true if this object is a not-a-number value; otherwise, false .
 
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
@@ -762,7 +768,7 @@ Returns whether this object is negative infinity.
 
 **Returns:**
 
-* true if this object is negative infinity, otherwise, false.
+* true if this object is negative infinity; otherwise, false .
 
 ### IsPositiveInfinity
     public boolean IsPositiveInfinity()
@@ -770,7 +776,7 @@ Returns whether this object is positive infinity.
 
 **Returns:**
 
-* true if this object is positive infinity, otherwise, false.
+* true if this object is positive infinity; otherwise, false .
 
 ### IsQuietNaN
     public boolean IsQuietNaN()
@@ -778,7 +784,8 @@ Returns whether this object is a quiet not-a-number value.
 
 **Returns:**
 
-* true if this object is a quiet not-a-number value, otherwise, false.
+* true if this object is a quiet not-a-number value; otherwise, false
+ .
 
 ### IsSignalingNaN
     public boolean IsSignalingNaN()
@@ -790,7 +797,7 @@ Returns whether this object is a signaling not-a-number value (which causes
 
 * true if this object is a signaling not-a-number value (which causes
  an error if the value is passed to any arithmetic operation in this
- class), otherwise, false.
+ class); otherwise, false .
 
 ### Multiply
     public ERational Multiply(ERational otherValue)
@@ -829,7 +836,7 @@ Finds the remainder that results when this instance is divided by the value
 
 **Returns:**
 
-* The remainder of the two objects.
+* The remainder of the two numbers.
 
 **Throws:**
 
@@ -876,7 +883,8 @@ Converts this value to an arbitrary-precision integer. Any fractional part
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+* <code>ArithmeticException</code> - This object's value is infinity or
+ not-a-number (NaN).
 
 ### ToEIntegerExact
     public EInteger ToEIntegerExact()
@@ -889,7 +897,8 @@ Converts this value to an arbitrary-precision integer, checking whether the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+* <code>ArithmeticException</code> - This object's value is infinity or
+ not-a-number (NaN).
 
 * <code>ArithmeticException</code> - This object's value is not an exact integer.
 
@@ -1089,4 +1098,4 @@ Converts this object to a text string.
 * A string representation of this object. If this object's value is
  infinity or not-a-number, the result is the analogous return value of
  the EDecimal.toString method. Otherwise, the return value has the
- following form: [-]numerator/denominator.
+ following form: [-]numerator/denominator .

@@ -5,7 +5,7 @@
 Represents an arbitrary-precision decimal floating-point number. (The "E"
  stands for "extended", meaning that instances of this class can be
  values other than numbers proper, such as infinity and not-a-number.)
- <p><b>About decimal arithmetic</b></p> <p> Decimal (base-10)
+ <p><b>About decimal arithmetic</b></p> <p>Decimal (base-10)
  arithmetic, such as that provided by this class, is appropriate for
  calculations involving such real-world data as prices and other sums
  of money, tax rates, and measurements. These calculations often
@@ -14,7 +14,7 @@ Represents an arbitrary-precision decimal floating-point number. (The "E"
  calculations also rely on rounding behavior in which the result after
  rounding is a decimal number (for example, multiplying a price by a
  premium rate, then rounding, should result in a decimal amount of
- money). </p> <p>On the other hand, most implementations of
+ money).</p> <p>On the other hand, most implementations of
  <code>float</code> and <code>double</code>, including in C# and Java, store
  numbers in a binary (base-2) floating-point format and use binary
  floating-point arithmetic. Many decimal numbers can't be represented
@@ -22,73 +22,74 @@ Represents an arbitrary-precision decimal floating-point number. (The "E"
  Applying binary arithmetic to numbers intended to be decimals can
  sometimes lead to unintuitive results, as is shown in the description
  for the FromDouble() method of this class.</p> <p><b>About EDecimal
- instances</b></p> <p> Each instance of this class consists of an
- integer mantissa and an integer exponent, both arbitrary-precision.
- The value of the number equals mantissa * 10^exponent.</p> <p>The
- mantissa is the value of the digits that make up a number, ignoring
- the decimal point and exponent. For example, in the number 2356.78,
- the mantissa is 235678. The exponent is where the "floating" decimal
+ instances</b></p> <p>Each instance of this class consists of an
+ integer mantissa (significand) and an integer exponent, both
+ arbitrary-precision. The value of the number equals mantissa
+ (significand) * 10^exponent.</p> <p>The mantissa (significand) is the
+ value of the digits that make up a number, ignoring the decimal point
+ and exponent. For example, in the number 2356.78, the mantissa
+ (significand) is 235678. The exponent is where the "floating" decimal
  point of the number is located. A positive exponent means "move it to
  the right", and a negative exponent means "move it to the left." In
  the example 2, 356.78, the exponent is -2, since it has 2 decimal
  places and the decimal point is "moved to the left by 2." Therefore,
  in the arbitrary-precision decimal representation, this number would
- be stored as 235678 * 10^-2.</p> <p>The mantissa and exponent format
- preserves trailing zeros in the number's value. This may give rise to
- multiple ways to store the same value. For example, 1.00 and 1 would
- be stored differently, even though they have the same value. In the
- first case, 100 * 10^-2 (100 with decimal point moved left by 2), and
- in the second case, 1 * 10^0 (1 with decimal point moved 0).</p>
- <p>This class also supports values for negative zero, not-a-number
- (NaN) values, and infinity. <b>Negative zero</b> is generally used
- when a negative number is rounded to 0; it has the same mathematical
- value as positive zero. <b>Infinity</b> is generally used when a
- non-zero number is divided by zero, or when a very high number can't
- be represented in a given exponent range. <b>Not-a-number</b> is
- generally used to signal errors.</p> <p>This class implements the
- General Decimal Arithmetic Specification version 1.70 (except part of
- chapter 6): <code>http://speleotrove.com/decimal/decarith.html</code></p>
- <p><b>Errors and Exceptions</b></p> <p>Passing a signaling NaN to any
- arithmetic operation shown here will signal the flag FlagInvalid and
- return a quiet NaN, even if another operand to that operation is a
- quiet NaN, unless noted otherwise.</p> <p>Passing a quiet NaN to any
- arithmetic operation shown here will return a quiet NaN, unless noted
- otherwise. Invalid operations will also return a quiet NaN, as stated
- in the individual methods.</p> <p>Unless noted otherwise, passing a
- null arbitrary-precision decimal argument to any method here will
- throw an exception.</p> <p>When an arithmetic operation signals the
- flag FlagInvalid, FlagOverflow, or FlagDivideByZero, it will not
- throw an exception too, unless the flag's trap is enabled in the
- arithmetic context (see EContext's Traps property).</p> <p>If an
- operation requires creating an intermediate value that might be too
- big to fit in memory (or might require more than 2 gigabytes of
- memory to store -- due to the current use of a 32-bit integer
- internally as a length), the operation may signal an
- invalid-operation flag and return not-a-number (NaN). In certain rare
- cases, the compareTo method may throw OutOfMemoryError (called
- OutOfMemoryError in Java) in the same circumstances.</p>
- <p><b>Serialization</b></p> <p>An arbitrary-precision decimal value
- can be serialized (converted to a stable format) in one of the
- following ways:</p> <ul> <li>By calling the toString() method, which
- will always return distinct strings for distinct arbitrary-precision
- decimal values.</li> <li>By calling the UnsignedMantissa, Exponent,
- and IsNegative properties, and calling the IsInfinity, IsQuietNaN,
- and IsSignalingNaN methods. The return values combined will uniquely
- identify a particular arbitrary-precision decimal value.</li></ul>
- <p><b>Thread safety</b></p> <p>Instances of this class are immutable,
- so they are inherently safe for use by multiple threads. Multiple
- instances of this object with the same properties are
- interchangeable, so they should not be compared using the "=="
- operator (which only checks if each side of the operator is the same
- instance).</p> <p><b>Comparison considerations</b></p> <p>This
- class's natural ordering (under the compareTo method) is not
- consistent with the Equals method. This means that two values that
- compare as equal under the compareTo method might not be equal under
- the Equals method. The compareTo method compares the mathematical
- values of the two instances passed to it (and considers two different
- NaN values as equal), while two instances with the same mathematical
- value, but different exponents, will be considered unequal under the
- Equals method.</p>
+ be stored as 235678 * 10^-2.</p> <p>The mantissa (significand) and
+ exponent format preserves trailing zeros in the number's value. This
+ may give rise to multiple ways to store the same value. For example,
+ 1.00 and 1 would be stored differently, even though they have the
+ same value. In the first case, 100 * 10^-2 (100 with decimal point
+ moved left by 2), and in the second case, 1 * 10^0 (1 with decimal
+ point moved 0).</p> <p>This class also supports values for negative
+ zero, not-a-number (NaN) values, and infinity. <b>Negative zero</b>
+ is generally used when a negative number is rounded to 0; it has the
+ same mathematical value as positive zero. <b>Infinity</b> is
+ generally used when a non-zero number is divided by zero, or when a
+ very high number can't be represented in a given exponent range.
+ <b>Not-a-number</b> is generally used to signal errors.</p> <p>This
+ class implements the General Decimal Arithmetic Specification version
+ 1.70 (except part of chapter 6):
+ <code>http://speleotrove.com/decimal/decarith.html</code></p> <p><b>Errors
+ and Exceptions</b></p> <p>Passing a signaling NaN to any arithmetic
+ operation shown here will signal the flag FlagInvalid and return a
+ quiet NaN, even if another operand to that operation is a quiet NaN,
+ unless noted otherwise.</p> <p>Passing a quiet NaN to any arithmetic
+ operation shown here will return a quiet NaN, unless noted otherwise.
+ Invalid operations will also return a quiet NaN, as stated in the
+ individual methods.</p> <p>Unless noted otherwise, passing a null
+ arbitrary-precision decimal argument to any method here will throw an
+ exception.</p> <p>When an arithmetic operation signals the flag
+ FlagInvalid, FlagOverflow, or FlagDivideByZero, it will not throw an
+ exception too, unless the flag's trap is enabled in the arithmetic
+ context (see EContext's Traps property).</p> <p>If an operation
+ requires creating an intermediate value that might be too big to fit
+ in memory (or might require more than 2 gigabytes of memory to store
+ -- due to the current use of a 32-bit integer internally as a
+ length), the operation may signal an invalid-operation flag and
+ return not-a-number (NaN). In certain rare cases, the compareTo
+ method may throw OutOfMemoryError (called OutOfMemoryError in
+ Java) in the same circumstances.</p> <p><b>Serialization</b></p>
+ <p>An arbitrary-precision decimal value can be serialized (converted
+ to a stable format) in one of the following ways:</p> <ul> <li>By
+ calling the toString() method, which will always return distinct
+ strings for distinct arbitrary-precision decimal values.</li> <li>By
+ calling the UnsignedMantissa, Exponent, and IsNegative properties,
+ and calling the IsInfinity, IsQuietNaN, and IsSignalingNaN methods.
+ The return values combined will uniquely identify a particular
+ arbitrary-precision decimal value.</li></ul> <p><b>Thread
+ safety</b></p> <p>Instances of this class are immutable, so they are
+ inherently safe for use by multiple threads. Multiple instances of
+ this object with the same properties are interchangeable, so they
+ should not be compared using the "==" operator (which only checks if
+ each side of the operator is the same instance).</p> <p><b>Comparison
+ considerations</b></p> <p>This class's natural ordering (under the
+ compareTo method) is not consistent with the Equals method. This
+ means that two values that compare as equal under the compareTo
+ method might not be equal under the Equals method. The compareTo
+ method compares the mathematical values of the two instances passed
+ to it (and considers two different NaN values as equal), while two
+ instances with the same mathematical value, but different exponents,
+ will be considered unequal under the Equals method.</p>
 
 ## Fields
 
@@ -151,10 +152,10 @@ Represents an arbitrary-precision decimal floating-point number. (The "E"
  (positive or negative) of another number.
 * `static EDecimal Create(EInteger mantissa,
       EInteger exponent)`<br>
- Creates a number with the value exponent*10^mantissa.
+ Creates a number with the value exponent*10^mantissa (significand).
 * `static EDecimal Create(int mantissaSmall,
       int exponentSmall)`<br>
- Creates a number with the value exponent*10^mantissa.
+ Creates a number with the value exponent*10^mantissa (significand).
 * `static EDecimal CreateNaN(EInteger diag)`<br>
  Creates a not-a-number arbitrary-precision decimal number.
 * `static EDecimal CreateNaN(EInteger diag,
@@ -248,11 +249,11 @@ Renamed to DivRemNaturalScale.
  Calculates the quotient and remainder using the DivideToIntegerNaturalScale
  and the formula in RemainderNaturalScale.
 * `boolean equals(EDecimal other)`<br>
- Determines whether this object's mantissa and exponent are equal to
- those of another object.
+ Determines whether this object's mantissa (significand) and exponent
+ are equal to those of another object.
 * `boolean equals(Object obj)`<br>
- Determines whether this object's mantissa and exponent are equal to
- those of another object and that other object is an
+ Determines whether this object's mantissa (significand) and exponent
+ are equal to those of another object and that other object is an
  arbitrary-precision decimal number.
 * `EDecimal Exp(EContext ctx)`<br>
  Finds e (the base of natural logarithms) raised to the power of this
@@ -411,7 +412,8 @@ Renamed to FromEFloat.
  Finds the next value that is closer to the other object's value than
  this object's value.
 * `static EDecimal PI(EContext ctx)`<br>
- Finds the constant π.
+ Finds the constant π, the circumference of a circle divided by its
+ diameter.
 * `EDecimal Plus(EContext ctx)`<br>
  Rounds this object's value to a given precision, using the given
  rounding mode and range of exponent, and also converts negative zero
@@ -425,7 +427,7 @@ Renamed to FromEFloat.
    EContext ctx)`<br>
  Raises this object's value to the given exponent.
 * `EInteger Precision()`<br>
- Finds the number of digits in this number's mantissa.
+ Finds the number of digits in this number's mantissa (significand).
 * `EDecimal Quantize(EDecimal otherValue,
         EContext ctx)`<br>
  Returns a decimal number with the same value as this object but with the
@@ -438,17 +440,17 @@ Renamed to FromEFloat.
  Returns a decimal number with the same value but a new exponent.
 * `EDecimal Quantize(int desiredExponentInt,
         ERounding rounding)`<br>
- Returns a decimal number with the same value as this one but a new
- exponent.
+ Returns a decimal number with the same value as this one but a new exponent.
 * `EDecimal Reduce(EContext ctx)`<br>
- Removes trailing zeros from this object's mantissa.
+ Removes trailing zeros from this object's mantissa (significand).
 * `EDecimal Remainder(EDecimal divisor,
          EContext ctx)`<br>
  Finds the remainder that results when dividing two arbitrary-precision
  decimal numbers.
-* `EDecimal RemainderNaturalScale(EDecimal divisor)`<br>
+* `EDecimal RemainderNaturalScale(EDecimal divisor) "this" - (("this" /
+ "divisor") * "divisor")`<br>
  Calculates the remainder of a number by the formula "this" - (("this" /
- "divisor") * "divisor").
+ "divisor") * "divisor")
 * `EDecimal RemainderNaturalScale(EDecimal divisor,
                      EContext ctx)`<br>
  Calculates the remainder of a number by the formula "this" - (("this" /
@@ -499,9 +501,10 @@ Renamed to FromEFloat.
  Returns a decimal number with the same value as this object but rounded to
  an integer, and signals an inexact flag if the result would be
  inexact.
-* `EDecimal RoundToIntegerNoRoundedFlag(EContext ctx)`<br>
+* `EDecimal RoundToIntegerNoRoundedFlag(EContext ctx) FlagInexact`<br>
  Returns a decimal number with the same value as this object but rounded to
- an integer, without adding the FlagInexact or FlagRounded flags.
+ an integer, without adding the FlagInexact or FlagRounded
+ flags.
 * `EDecimal RoundToIntegralExact(EContext ctx)`<br>
  Deprecated.
 Renamed to RoundToIntegerExact.
@@ -622,8 +625,9 @@ Gets a value indicating whether this object is finite (not infinity or NaN).
 
 **Returns:**
 
-* true if this object is finite (not infinity or NaN), otherwise,
- false.
+* <code>true</code> if this object is finite (not infinity or NaN);
+ otherwise, <code>false</code>. true if this object is finite (not infinity
+ or not-a-number (NaN)); otherwise, false.
 
 ### isNegative
     public final boolean isNegative()
@@ -632,8 +636,9 @@ Gets a value indicating whether this object is negative, including negative
 
 **Returns:**
 
-* true if this object is negative, including negative zero, otherwise,
- false.
+* <code>true</code> if this object is negative, including negative zero;
+ otherwise, <code>false</code>. true if this object is negative, including
+ negative zero; otherwise, false.
 
 ### isZero
     public final boolean isZero()
@@ -641,7 +646,8 @@ Gets a value indicating whether this object&#x27;s value equals 0.
 
 **Returns:**
 
-* true if this object's value equals 0, otherwise, false.
+* <code>true</code> if this object&#x27;s value equals 0; otherwise,
+ <code>false</code>. true if this object's value equals 0; otherwise, false.
 
 ### getMantissa
     public final EInteger getMantissa()
@@ -670,13 +676,7 @@ Gets the absolute value of this object&#x27;s un-scaled value.
 
 ### Create
     public static EDecimal Create(int mantissaSmall, int exponentSmall)
-Creates a number with the value exponent*10^mantissa.
-
-**Parameters:**
-
-* <code>mantissaSmall</code> - The un-scaled value.
-
-* <code>exponentSmall</code> - The decimal exponent.
+Creates a number with the value exponent*10^mantissa (significand).
 
 **Returns:**
 
@@ -684,13 +684,7 @@ Creates a number with the value exponent*10^mantissa.
 
 ### Create
     public static EDecimal Create(EInteger mantissa, EInteger exponent)
-Creates a number with the value exponent*10^mantissa.
-
-**Parameters:**
-
-* <code>mantissa</code> - The un-scaled value.
-
-* <code>exponent</code> - The decimal exponent.
+Creates a number with the value exponent*10^mantissa (significand).
 
 **Returns:**
 
@@ -698,8 +692,8 @@ Creates a number with the value exponent*10^mantissa.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>mantissa</code> or
- <code>exponent</code> is null.
+* <code>NullPointerException</code> - The parameter "mantissa (significand)"
+ or <code>exponent</code> is null.
 
 ### CreateNaN
     public static EDecimal CreateNaN(EInteger diag)
@@ -942,10 +936,10 @@ Creates a decimal number from a text string that represents a number. See
  optional plus sign ("+" , U+002B) or minus sign ("-", U+002D) (if '-'
  , the value is negative.)</li> <li>One or more digits, with a single
  optional decimal point after the first digit and before the last
- digit.</li> <li>Optionally, "E"/"e" followed by an optional "+"
- (positive exponent) or "-" (negative exponent) and followed by one or
- more digits specifying the exponent.</li></ul> <p>The string can also
- be "-INF", "-Infinity", "Infinity", "INF" , quiet NaN ("NaN" /"-NaN")
+ digit.</li> <li>Optionally, "E"/"e" followed by an optional (positive
+ exponent) or "-" (negative exponent) and followed by one or more
+ digits specifying the exponent.</li></ul> <p>The string can also be
+ "-INF", "-Infinity", "Infinity", "INF", quiet NaN ("NaN" /"-NaN")
  followed by any number of digits, or signaling NaN ("sNaN" /"-sNaN")
  followed by any number of digits, all in any combination of upper and
  lower case.</p> <p>All characters mentioned above are the
@@ -998,7 +992,7 @@ Gets the greater value between two decimal numbers.
 
 **Returns:**
 
-* The larger value of the two objects.
+* The larger value of the two numbers.
 
 ### Max
     public static EDecimal Max(EDecimal first, EDecimal second)
@@ -1012,7 +1006,7 @@ Gets the greater value between two decimal numbers.
 
 **Returns:**
 
-* The larger value of the two objects.
+* The larger value of the two numbers.
 
 ### MaxMagnitude
     public static EDecimal MaxMagnitude(EDecimal first, EDecimal second, EContext ctx)
@@ -1068,7 +1062,7 @@ Gets the lesser value between two decimal numbers.
 
 **Returns:**
 
-* The smaller value of the two objects.
+* The smaller value of the two numbers.
 
 ### Min
     public static EDecimal Min(EDecimal first, EDecimal second)
@@ -1082,7 +1076,7 @@ Gets the lesser value between two decimal numbers.
 
 **Returns:**
 
-* The smaller value of the two objects.
+* The smaller value of the two numbers.
 
 ### MinMagnitude
     public static EDecimal MinMagnitude(EDecimal first, EDecimal second, EContext ctx)
@@ -1122,7 +1116,8 @@ Gets the lesser value between two values, ignoring their signs. If the
 
 ### PI
     public static EDecimal PI(EContext ctx)
-Finds the constant &#x3c0;.
+Finds the constant &#x3c0;, the circumference of a circle divided by its
+ diameter.
 
 **Parameters:**
 
@@ -1130,7 +1125,7 @@ Finds the constant &#x3c0;.
  exponent range of the result. If <code>HasFlags</code> of the context is
  true, will also store the flags resulting from the operation (the
  flags are in addition to the pre-existing flags). <i>This parameter
- cannot be null, as &#x3c0; can never be represented exactly.</i>
+ cannot be null, as &#x3c0; can never be represented exactly.</i>.
 
 **Returns:**
 
@@ -1844,8 +1839,8 @@ Divides this object by another decimal number and returns a result with the
 
 ### equals
     public boolean equals(EDecimal other)
-Determines whether this object&#x27;s mantissa and exponent are equal to
- those of another object.
+Determines whether this object&#x27;s mantissa (significand) and exponent
+ are equal to those of another object.
 
 **Parameters:**
 
@@ -1853,13 +1848,13 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 
 **Returns:**
 
-* true if this object's mantissa and exponent are equal to those of
- another object, otherwise, false.
+* true if this object's mantissa (significand) and exponent are equal
+ to those of another object; otherwise, false .
 
 ### equals
     public boolean equals(Object obj)
-Determines whether this object&#x27;s mantissa and exponent are equal to
- those of another object and that other object is an
+Determines whether this object&#x27;s mantissa (significand) and exponent
+ are equal to those of another object and that other object is an
  arbitrary-precision decimal number.
 
 **Overrides:**
@@ -1872,7 +1867,7 @@ Determines whether this object&#x27;s mantissa and exponent are equal to
 
 **Returns:**
 
-* true if the objects are equal, otherwise, false.
+* true if the objects are equal; otherwise, false .
 
 ### Exp
     public EDecimal Exp(EContext ctx)
@@ -1916,8 +1911,8 @@ Gets a value indicating whether this object is positive or negative
 
 **Returns:**
 
-* true if this object is positive or negative infinity, otherwise,
- false.
+* true if this object is positive or negative infinity; otherwise,
+ false .
 
 ### IsNaN
     public boolean IsNaN()
@@ -1925,7 +1920,7 @@ Gets a value indicating whether this object is not a number (NaN).
 
 **Returns:**
 
-* true if this object is not a number (NaN), otherwise, false.
+* true if this object is not a number (NaN); otherwise, false .
 
 ### IsNegativeInfinity
     public boolean IsNegativeInfinity()
@@ -1933,7 +1928,7 @@ Returns whether this object is negative infinity.
 
 **Returns:**
 
-* true if this object is negative infinity, otherwise, false.
+* true if this object is negative infinity; otherwise, false .
 
 ### IsPositiveInfinity
     public boolean IsPositiveInfinity()
@@ -1941,7 +1936,7 @@ Returns whether this object is positive infinity.
 
 **Returns:**
 
-* true if this object is positive infinity, otherwise, false.
+* true if this object is positive infinity; otherwise, false .
 
 ### IsQuietNaN
     public boolean IsQuietNaN()
@@ -1949,7 +1944,8 @@ Gets a value indicating whether this object is a quiet not-a-number value.
 
 **Returns:**
 
-* true if this object is a quiet not-a-number value, otherwise, false.
+* true if this object is a quiet not-a-number value; otherwise, false
+ .
 
 ### IsSignalingNaN
     public boolean IsSignalingNaN()
@@ -1958,8 +1954,8 @@ Gets a value indicating whether this object is a signaling not-a-number
 
 **Returns:**
 
-* true if this object is a signaling not-a-number value, otherwise,
- false.
+* true if this object is a signaling not-a-number value; otherwise,
+ false .
 
 ### Log
     public EDecimal Log(EContext ctx)
@@ -2019,11 +2015,14 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>places</code> - The number of decimal places to move to the left.
+* <code>places</code> - The number of decimal places to move the decimal point to the
+ left. If this number is negative, instead moves the decimal point to
+ the right by this number's absolute value.
 
 **Returns:**
 
-* An arbitrary-precision decimal number.
+* A number whose exponent is decreased by <code>places</code>, but not to
+ more than 0.
 
 ### MovePointLeft
     public EDecimal MovePointLeft(int places, EContext ctx)
@@ -2032,7 +2031,9 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>places</code> - The number of decimal places to move to the left.
+* <code>places</code> - The number of decimal places to move the decimal point to the
+ left. If this number is negative, instead moves the decimal point to
+ the right by this number's absolute value.
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
@@ -2042,7 +2043,8 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal number.
+* A number whose exponent is decreased by <code>places</code>, but not to
+ more than 0.
 
 ### MovePointLeft
     public EDecimal MovePointLeft(EInteger bigPlaces)
@@ -2051,11 +2053,14 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - The number of decimal places to move to the left.
+* <code>bigPlaces</code> - The number of decimal places to move the decimal point to
+ the left. If this number is negative, instead moves the decimal point
+ to the right by this number's absolute value.
 
 **Returns:**
 
-* An arbitrary-precision decimal number.
+* A number whose exponent is decreased by <code>bigPlaces</code>, but not
+ to more than 0.
 
 ### MovePointLeft
     public EDecimal MovePointLeft(EInteger bigPlaces, EContext ctx)
@@ -2064,7 +2069,9 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - The number of decimal places to move to the left.
+* <code>bigPlaces</code> - The number of decimal places to move the decimal point to
+ the left. If this number is negative, instead moves the decimal point
+ to the right by this number's absolute value.
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
@@ -2074,7 +2081,8 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal number.
+* A number whose exponent is decreased by <code>bigPlaces</code>, but not
+ to more than 0.
 
 ### MovePointRight
     public EDecimal MovePointRight(int places)
@@ -2083,11 +2091,14 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>places</code> - The number of decimal places to move to the right.
+* <code>places</code> - The number of decimal places to move the decimal point to the
+ right. If this number is negative, instead moves the decimal point to
+ the left by this number's absolute value.
 
 **Returns:**
 
-* An arbitrary-precision decimal number.
+* A number whose exponent is increased by <code>places</code>, but not to
+ more than 0.
 
 ### MovePointRight
     public EDecimal MovePointRight(int places, EContext ctx)
@@ -2096,7 +2107,9 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>places</code> - The number of decimal places to move to the right.
+* <code>places</code> - The number of decimal places to move the decimal point to the
+ right. If this number is negative, instead moves the decimal point to
+ the left by this number's absolute value.
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
@@ -2106,7 +2119,8 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Returns:**
 
-* An arbitrary-precision decimal number.
+* A number whose exponent is increased by <code>places</code>, but not to
+ more than 0.
 
 ### MovePointRight
     public EDecimal MovePointRight(EInteger bigPlaces)
@@ -2115,11 +2129,14 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - The number of decimal places to move to the right.
+* <code>bigPlaces</code> - The number of decimal places to move the decimal point to
+ the right. If this number is negative, instead moves the decimal
+ point to the left by this number's absolute value.
 
 **Returns:**
 
-* An arbitrary-precision decimal number.
+* A number whose exponent is increased by <code>bigPlaces</code>, but not
+ to more than 0.
 
 ### MovePointRight
     public EDecimal MovePointRight(EInteger bigPlaces, EContext ctx)
@@ -2128,7 +2145,9 @@ Returns a number similar to this number but with the decimal point moved to
 
 **Parameters:**
 
-* <code>bigPlaces</code> - The number of decimal places to move to the right.
+* <code>bigPlaces</code> - The number of decimal places to move the decimal point to
+ the right. If this number is negative, instead moves the decimal
+ point to the left by this number's absolute value.
 
 * <code>ctx</code> - An arithmetic context to control precision, rounding, and
  exponent range of the result. If <code>HasFlags</code> of the context is
@@ -2405,8 +2424,9 @@ Raises this object&#x27;s value to the given exponent.
 
 ### Precision
     public EInteger Precision()
-Finds the number of digits in this number's mantissa. Returns 1 if this
- value is 0, and 0 if this value is infinity or NaN.
+Finds the number of digits in this number's mantissa (significand). Returns
+ 1 if this value is 0, and 0 if this value is infinity or not-a-number
+ (NaN).
 
 **Returns:**
 
@@ -2428,10 +2448,10 @@ Returns a decimal number with the same value but a new exponent. <p>Note
  <code>  // After performing arithmetic operations, adjust  // the
  number to 5 digits after the decimal point number = number.Quantize(
  EInteger.FromInt32(-5),  // five digits after the decimal point
- EContext.ForPrecision(25)  // 25-digit precision); </code><p> A
+ EContext.ForPrecision(25)  // 25-digit precision); </code> <p>A
  fixed-point decimal arithmetic in which no digits come after the
  decimal point (a desired exponent of 0) is considered an "integer
- arithmetic". </p>
+ arithmetic".</p>
 
 **Parameters:**
 
@@ -2458,12 +2478,12 @@ Returns a decimal number with the same value but a new exponent. <p>Note
 
 ### Quantize
     public EDecimal Quantize(int desiredExponentInt, ERounding rounding)
-Returns a decimal number with the same value as this one but a new
- exponent.<p><b>Remark:</b> This method can be used to implement
- fixed-point decimal arithmetic, in which a fixed number of digits
- come after the decimal point. A fixed-point decimal arithmetic in
- which no digits come after the decimal point (a desired exponent of
- 0) is considered an "integer arithmetic".</p>
+Returns a decimal number with the same value as this one but a new exponent.
+ <p><b>Remark:</b> This method can be used to implement fixed-point
+ decimal arithmetic, in which a fixed number of digits come after the
+ decimal point. A fixed-point decimal arithmetic in which no digits
+ come after the decimal point (a desired exponent of 0) is considered
+ an "integer arithmetic".</p>
 
 **Parameters:**
 
@@ -2498,11 +2518,12 @@ Returns a decimal number with the same value but a new exponent. <p>Note
  following code example returns a fixed-point number with up to 20
  digits before and exactly 5 digits after the decimal point:</p>
  <code>  // After performing arithmetic operations, adjust  // the
- number to 5 digits after the decimal point number = number.Quantize(
- -5,  // five digits after the decimal point EContext.ForPrecision(25)
-  // 25-digit precision); </code><p> A fixed-point decimal arithmetic
- in which no digits come after the decimal point (a desired exponent
- of 0) is considered an "integer arithmetic". </p>
+ number to 5 digits after the decimal point number =
+ number.Quantize(-5,  // five digits after the decimal point
+ EContext.ForPrecision(25)  // 25-digit precision); </code> <p>A
+ fixed-point decimal arithmetic in which no digits come after the
+ decimal point (a desired exponent of 0) is considered an "integer
+ arithmetic".</p>
 
 **Parameters:**
 
@@ -2545,12 +2566,12 @@ Returns a decimal number with the same value as this object but with the
 **Parameters:**
 
 * <code>otherValue</code> - A decimal number containing the desired exponent of the
- result. The mantissa is ignored. The exponent is the number of
- fractional digits in the result, expressed as a negative number. Can
- also be positive, which eliminates lower-order places from the
- number. For example, -3 means round to the thousandth (10^-3,
- 0.0001), and 3 means round to the thousand (10^3, 1000). A value of 0
- rounds the number to an integer.
+ result. The mantissa (significand) is ignored. The exponent is the
+ number of fractional digits in the result, expressed as a negative
+ number. Can also be positive, which eliminates lower-order places
+ from the number. For example, -3 means round to the thousandth
+ (10^-3, 0.0001), and 3 means round to the thousand (10^3, 1000). A
+ value of 0 rounds the number to an integer.
 
 * <code>ctx</code> - An arithmetic context to control precision and rounding of the
  result. If <code>HasFlags</code> of the context is true, will also store
@@ -2568,9 +2589,9 @@ Returns a decimal number with the same value as this object but with the
 
 ### Reduce
     public EDecimal Reduce(EContext ctx)
-Removes trailing zeros from this object&#x27;s mantissa. For example, 1.00
- becomes 1. <p>If this object's value is 0, changes the exponent to
- 0.</p>
+Removes trailing zeros from this object&#x27;s mantissa (significand). For
+ example, 1.00 becomes 1. <p>If this object's value is 0, changes the
+ exponent to 0.</p>
 
 **Parameters:**
 
@@ -2584,7 +2605,7 @@ Removes trailing zeros from this object&#x27;s mantissa. For example, 1.00
 
 * This value with trailing zeros removed. Note that if the result has
  a very high exponent and the context says to clamp high exponents,
- there may still be some trailing zeros in the mantissa.
+ there may still be some trailing zeros in the mantissa (significand).
 
 ### Remainder
     public EDecimal Remainder(EDecimal divisor, EContext ctx)
@@ -2609,14 +2630,14 @@ Finds the remainder that results when dividing two arbitrary-precision
 
 **Returns:**
 
-* The remainder of the two objects. Signals FlagInvalid and returns
+* The remainder of the two numbers. Signals FlagInvalid and returns
  not-a-number (NaN) if the divisor is 0, or if the result doesn't fit
  the given precision.
 
 ### RemainderNaturalScale
     public EDecimal RemainderNaturalScale(EDecimal divisor)
-Calculates the remainder of a number by the formula "this" - (("this" /
- "divisor") * "divisor").
+Calculates the remainder of a number by the formula <code>"this" - (("this" /
+ "divisor") * "divisor")</code>
 
 **Parameters:**
 
@@ -2939,7 +2960,8 @@ Returns a decimal number with the same value as this object but rounded to
 ### RoundToIntegerNoRoundedFlag
     public EDecimal RoundToIntegerNoRoundedFlag(EContext ctx)
 Returns a decimal number with the same value as this object but rounded to
- an integer, without adding the FlagInexact or FlagRounded flags.
+ an integer, without adding the <code>FlagInexact</code> or FlagRounded
+ flags.
 
 **Parameters:**
 
@@ -2947,9 +2969,9 @@ Returns a decimal number with the same value as this object but rounded to
  result. If <code>HasFlags</code> of the context is true, will also store
  the flags resulting from the operation (the flags are in addition to
  the pre-existing flags), except that this function will never add the
- FlagRounded and FlagInexact flags (the only difference between this
- and RoundToExponentExact). Can be null, in which case the default
- rounding mode is HalfEven.
+ FlagRounded and <code>FlagInexact</code> flags (the only difference
+ between this and RoundToExponentExact). Can be null, in which case
+ the default rounding mode is HalfEven.
 
 **Returns:**
 
@@ -2992,9 +3014,9 @@ Returns a decimal number with the same value as this object but rounded to
  result. If <code>HasFlags</code> of the context is true, will also store
  the flags resulting from the operation (the flags are in addition to
  the pre-existing flags), except that this function will never add the
- FlagRounded and FlagInexact flags (the only difference between this
- and RoundToExponentExact). Can be null, in which case the default
- rounding mode is HalfEven.
+ FlagRounded and <code>FlagInexact</code> flags (the only difference
+ between this and RoundToExponentExact). Can be null, in which case
+ the default rounding mode is HalfEven.
 
 **Returns:**
 
@@ -3169,10 +3191,11 @@ Subtracts an arbitrary-precision decimal number from this instance.
 Converts this value to its closest equivalent as a 64-bit floating-point
  number. The half-even rounding mode is used. <p>If this value is a
  NaN, sets the high bit of the 64-bit floating point number's mantissa
- for a quiet NaN, and clears it for a signaling NaN. Then the next
- highest bit of the mantissa is cleared for a quiet NaN, and set for a
- signaling NaN. Then the other bits of the mantissa are set to the
- lowest bits of this object's unsigned mantissa.</p>
+ (significand) for a quiet NaN, and clears it for a signaling NaN.
+ Then the next highest bit of the mantissa (significand) is cleared
+ for a quiet NaN, and set for a signaling NaN. Then the other bits of
+ the mantissa (significand) are set to the lowest bits of this
+ object's unsigned mantissa (significand).</p>
 
 **Returns:**
 
@@ -3192,7 +3215,8 @@ Converts this value to an arbitrary-precision integer. Any fractional part
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+* <code>ArithmeticException</code> - This object's value is infinity or
+ not-a-number (NaN).
 
 ### ToEIntegerExact
     public EInteger ToEIntegerExact()
@@ -3205,7 +3229,8 @@ Converts this value to an arbitrary-precision integer, checking whether the
 
 **Throws:**
 
-* <code>ArithmeticException</code> - This object's value is infinity or NaN.
+* <code>ArithmeticException</code> - This object's value is infinity or
+ not-a-number (NaN).
 
 * <code>ArithmeticException</code> - This object's value is not an exact integer.
 
@@ -3295,10 +3320,11 @@ Converts this value to a string, but without using exponential notation.
 Converts this value to its closest equivalent as a 32-bit floating-point
  number. The half-even rounding mode is used. <p>If this value is a
  NaN, sets the high bit of the 32-bit floating point number's mantissa
- for a quiet NaN, and clears it for a signaling NaN. Then the next
- highest bit of the mantissa is cleared for a quiet NaN, and set for a
- signaling NaN. Then the other bits of the mantissa are set to the
- lowest bits of this object's unsigned mantissa.</p>
+ (significand) for a quiet NaN, and clears it for a signaling NaN.
+ Then the next highest bit of the mantissa (significand) is cleared
+ for a quiet NaN, and set for a signaling NaN. Then the other bits of
+ the mantissa (significand) are set to the lowest bits of this
+ object's unsigned mantissa (significand).</p>
 
 **Returns:**
 
@@ -3324,9 +3350,9 @@ Converts this value to a string. Returns a value compatible with this
 
 ### Ulp
     public EDecimal Ulp()
-Returns the unit in the last place. The mantissa will be 1 and the exponent
- will be this number's exponent. Returns 1 with an exponent of 0 if
- this number is infinity or NaN.
+Returns the unit in the last place. The mantissa (significand) will be 1 and
+ the exponent will be this number's exponent. Returns 1 with an
+ exponent of 0 if this number is infinity or not-a-number (NaN).
 
 **Returns:**
 

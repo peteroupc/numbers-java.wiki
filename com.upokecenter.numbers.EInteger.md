@@ -171,7 +171,7 @@ Gets the number 10 as an arbitrary-precision integer.
 
 **Returns:**
 
-* A value not documented yet.
+* The number 10 as an arbitrary-precision integer.
 
 ### getZero
     public static EInteger getZero()
@@ -187,7 +187,8 @@ Gets a value indicating whether this value is even.
 
 **Returns:**
 
-* true if this value is even, otherwise, false.
+* <code>true</code> if this value is even; otherwise, <code>false</code>. true if
+ this value is even; otherwise, false.
 
 ### isPowerOfTwo
     public final boolean isPowerOfTwo()
@@ -195,7 +196,9 @@ Gets a value indicating whether this object&#x27;s value is a power of two.
 
 **Returns:**
 
-* true if this object's value is a power of two, otherwise, false.
+* <code>true</code> if this object&#x27;s value is a power of two;
+ otherwise, <code>false</code>. true if this object's value is a power of
+ two; otherwise, false .
 
 ### isZero
     public final boolean isZero()
@@ -203,7 +206,8 @@ Gets a value indicating whether this value is 0.
 
 **Returns:**
 
-* true if this value is 0, otherwise, false.
+* <code>true</code> if this value is 0; otherwise, <code>false</code>. true if
+ this value is 0; otherwise, false.
 
 ### signum
     public final int signum()
@@ -222,7 +226,7 @@ Initializes an arbitrary-precision integer from an array of bytes.
 
 * <code>bytes</code> - A byte array consisting of the two's-complement integer
  representation of the arbitrary-precision integer to create. The byte
- array is encoded using the following rules:<ul> <li>Positive numbers
+ array is encoded using the following rules: <ul> <li>Positive numbers
  have the first byte's highest bit cleared, and negative numbers have
  the bit set.</li> <li>The last byte contains the lowest 8-bits, the
  next-to-last contains the next lowest 8 bits, and so on. For example,
@@ -237,7 +241,7 @@ Initializes an arbitrary-precision integer from an array of bytes.
  example contains a cleared high bit in <code>0x31, 0x7b</code>, so an
  additional 0xFF is added at the start to ensure it's interpreted as
  negative.)</li></ul> <p>For little-endian, the byte order is reversed
- from the byte order just discussed.</p>
+ from the byte order just discussed.</p>.
 
 * <code>littleEndian</code> - If true, the byte order is little-endian, or
  least-significant-byte first. If false, the byte order is big-endian,
@@ -477,7 +481,7 @@ Returns whether this object's value can fit in a 32-bit signed integer.
 **Returns:**
 
 * true if this object's value is Integer.MIN_VALUE or greater, and
- Integer.MAX_VALUE or less, otherwise, false.
+ Integer.MAX_VALUE or less; otherwise, false .
 
 ### CanFitInInt64
     public boolean CanFitInInt64()
@@ -486,7 +490,7 @@ Returns whether this object's value can fit in a 64-bit signed integer.
 **Returns:**
 
 * true if this object's value is Long.MIN_VALUE or greater, and
- Long.MAX_VALUE or less, otherwise, false.
+ Long.MAX_VALUE or less; otherwise, false .
 
 ### compareTo
     public int compareTo(EInteger other)
@@ -566,7 +570,7 @@ Determines whether this object and another object are equal.
 
 **Returns:**
 
-* true if this object and another object are equal, otherwise, false.
+* true if this object and another object are equal; otherwise, false .
 
 ### Gcd
     public EInteger Gcd(EInteger bigintSecond)
@@ -639,7 +643,7 @@ Returns whether a bit is set in the two's-complement representation of this
 **Returns:**
 
 * true if a bit is set in the two's-complement representation of this
- object's value, otherwise, false.
+ object's value; otherwise, false .
 
 ### GetSignedBitLength
     public int GetSignedBitLength()
@@ -802,7 +806,7 @@ Finds the remainder that results when this instance is divided by the value
 
 **Returns:**
 
-* The remainder of the two objects.
+* The remainder of the two numbers.
 
 **Throws:**
 
